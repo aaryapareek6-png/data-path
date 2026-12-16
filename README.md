@@ -4,7 +4,13 @@
 
 I'm studying Applied Data Science & AI. I wanted one place to practise the whole data workflow, from a first `print()` to training and evaluating a model, in short daily lessons I could do on my laptop or phone. So I designed and built this app.
 
-<!-- LIVE_DEMO -->
+<p align="center">
+  <a href="https://pysqlmlclasses.netlify.app"><b>▶ Try it live: pysqlmlclasses.netlify.app</b></a>
+  <br />
+  <sub>Works on laptop and phone. No sign-up needed.</sub>
+  <br /><br />
+  <a href="https://github.com/aaryapareek6-png/data-path/actions/workflows/ci.yml"><img src="https://github.com/aaryapareek6-png/data-path/actions/workflows/ci.yml/badge.svg" alt="Lessons checked & build" /></a>
+</p>
 
 <p align="center">
   <img src="docs/screenshots/01-learning-path.png" width="24%" alt="Learning path with four tracks" />
