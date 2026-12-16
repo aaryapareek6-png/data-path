@@ -1,0 +1,638 @@
+{
+  "id": "sql-2",
+  "track": "sql",
+  "title": "Summaries",
+  "title_hi": "Summaries",
+  "subtitle": "Search text, count, add up and group",
+  "subtitle_hi": "Text dhoondho, gino, jodo aur group karo",
+  "lessons": [
+    {
+      "id": "sql-like-in",
+      "title": "LIKE, IN, BETWEEN",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🔎",
+        "title": "Search like a search bar",
+        "title_hi": "Search bar jaisa dhoondho",
+        "text": "When you type \"cab\" in a shop's search bar, it finds \"USB Cable\". You didn't type the full name! SQL can do partial matches too, and it has shortcuts for long OR lists.",
+        "text_hi": "Shop ke search bar mein \"cab\" type karo toh \"USB Cable\" mil jaata hai. Poora naam type nahi kiya! SQL bhi aadha match kar sakta hai, aur lambi OR lists ke shortcuts bhi hain."
+      },
+      "learn": [
+        {
+          "title": "LIKE with %",
+          "title_hi": "LIKE aur %",
+          "text": "`LIKE` matches a text pattern. `%` means \"any letters, or none\". So `'%Case'` means \"ends with Case\" and `'B%'` means \"starts with B\".",
+          "text_hi": "`LIKE` text pattern match karta hai. `%` ka matlab \"koi bhi letters, ya kuch nahi\". Toh `'%Case'` matlab \"Case pe khatam\" aur `'B%'` matlab \"B se shuru\".",
+          "code": "SELECT name FROM products WHERE name LIKE 'B%'"
+        },
+        {
+          "title": "Contains: % on both sides",
+          "title_hi": "Andar hai: dono taraf %",
+          "text": "Put `%` on both sides to find text anywhere in the value. In our database, LIKE doesn't care about capital letters.",
+          "text_hi": "Value mein kahin bhi text dhoondhne ke liye dono taraf `%` lagao. Hamare database mein LIKE capital letters ki parwah nahi karta.",
+          "code": "SELECT name FROM products WHERE name LIKE '%cab%'"
+        },
+        {
+          "title": "IN: a short OR list",
+          "title_hi": "IN: chhoti OR list",
+          "text": "`city IN ('Utrecht', 'Maastricht')` is the same as `city = 'Utrecht' OR city = 'Maastricht'`, just shorter.",
+          "text_hi": "`city IN ('Utrecht', 'Maastricht')` bilkul `city = 'Utrecht' OR city = 'Maastricht'` jaisa hai, bas chhota.",
+          "code": "SELECT name, city FROM customers WHERE city IN ('Utrecht', 'Maastricht')"
+        },
+        {
+          "title": "BETWEEN: a range",
+          "title_hi": "BETWEEN: ek range",
+          "text": "`price BETWEEN 10 AND 30` keeps values from 10 to 30. Both ends are included.",
+          "text_hi": "`price BETWEEN 10 AND 30` 10 se 30 tak ki values rakhta hai. Dono end shaamil hain.",
+          "code": "SELECT name, price FROM products WHERE price BETWEEN 10 AND 30"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `'%phone%'` match?",
+          "question_hi": "`'%phone%'` kya match karta hai?",
+          "options": ["Any text containing \"phone\"", "Only the word \"phone\"", "Text starting with \"phone\"", "Text ending with \"phone\""],
+          "answer": 0,
+          "explain": "`%` on both sides means anything can come before or after, so \"phone\" can be anywhere.",
+          "explain_hi": "Dono taraf `%` matlab aage-peeche kuch bhi aa sakta hai, toh \"phone\" kahin bhi ho sakta hai.",
+          "simpler": "% = \"whatever\". %phone% = whatever + phone + whatever.",
+          "simpler_hi": "% = \"kuch bhi\". %phone% = kuch bhi + phone + kuch bhi.",
+          "hints": ["Where are the % signs?", "Both sides = anywhere."],
+          "hints_hi": ["% signs kahan hain?", "Dono taraf = kahin bhi."]
+        },
+        {
+          "type": "predict",
+          "question": "Which names does this show?",
+          "question_hi": "Yeh kaunse names dikhayega?",
+          "code": "SELECT name FROM customers WHERE name LIKE '%a'",
+          "showTable": "customers",
+          "options": ["Emma\nSofia\nMia\nZara\nPriya", "Emma\nSofia", "Daan", "Liam\nNoah\nLucas\nOmar"],
+          "answer": 0,
+          "explain": "`'%a'` means \"ends with a\": Emma, Sofia, Mia, Zara and Priya.",
+          "explain_hi": "`'%a'` matlab \"a pe khatam\": Emma, Sofia, Mia, Zara aur Priya.",
+          "simpler": "Look only at each name's last letter.",
+          "simpler_hi": "Har naam ka sirf aakhri letter dekho.",
+          "hints": ["% is before the a.", "So the name must END with a."],
+          "hints_hi": ["% a se pehle hai.", "Toh naam a pe KHATAM hona chahiye."]
+        },
+        {
+          "type": "fill",
+          "question": "Show products in the Kitchen or Home categories.",
+          "question_hi": "Kitchen ya Home category ke products dikhao.",
+          "code": "SELECT name FROM products WHERE category ___ ('Kitchen', 'Home')",
+          "options": ["IN", "LIKE", "BETWEEN", "="],
+          "answers": ["IN"],
+          "explain": "`IN (…)` checks if the value is one of the items in the list.",
+          "explain_hi": "`IN (…)` check karta hai ki value list ke items mein se ek hai ya nahi.",
+          "simpler": "IN = \"is it one of these?\"",
+          "simpler_hi": "IN = \"kya yeh inme se ek hai?\"",
+          "hints": ["It checks a list of values.", "Two letters."],
+          "hints_hi": ["Values ki list check karta hai.", "Do letters."]
+        },
+        {
+          "type": "predict",
+          "question": "How many rows does this give?",
+          "question_hi": "Isse kitni rows milengi?",
+          "code": "SELECT name FROM customers WHERE age BETWEEN 20 AND 30",
+          "showTable": "customers",
+          "options": ["5 rows", "4 rows", "6 rows", "3 rows"],
+          "answer": 0,
+          "explain": "Emma 22, Sofia 28, Lucas 24, Daan 27, Priya 21. Noah (19) and Zara (31) are just outside.",
+          "explain_hi": "Emma 22, Sofia 28, Lucas 24, Daan 27, Priya 21. Noah (19) aur Zara (31) bas bahar hain.",
+          "simpler": "Count everyone aged 20, 21, … up to 30.",
+          "simpler_hi": "20 se 30 tak ki age wale sab gino.",
+          "hints": ["Both 20 and 30 would count.", "Check each age one by one."],
+          "hints_hi": ["20 aur 30 dono gine jaate.", "Har age ek-ek karke check karo."]
+        },
+        {
+          "type": "sql",
+          "question": "Find every product whose name **contains \"case\"** (any position). Show the **name**.",
+          "question_hi": "Har woh product dhoondho jiske naam mein **\"case\" ho** (kahin bhi). **name** dikhao.",
+          "starter": "SELECT name FROM products\nWHERE ",
+          "solution": "SELECT name FROM products\nWHERE name LIKE '%case%'",
+          "explain": "`LIKE '%case%'` finds Phone Case. Capital letters don't matter here.",
+          "explain_hi": "`LIKE '%case%'` Phone Case dhoondhta hai. Yahan capital letters matter nahi karte.",
+          "simpler": "% on both sides of the word.",
+          "simpler_hi": "Word ke dono taraf %.",
+          "hints": ["Use LIKE.", "WHERE name LIKE '%case%'"],
+          "hints_hi": ["LIKE use karo.", "WHERE name LIKE '%case%'"]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **name** and **city** of customers from **Amsterdam, Rotterdam or Eindhoven**. Use `IN`.",
+          "question_hi": "**Amsterdam, Rotterdam ya Eindhoven** ke customers ka **name** aur **city** dikhao. `IN` use karo.",
+          "starter": "SELECT name, city FROM customers\nWHERE ",
+          "solution": "SELECT name, city FROM customers\nWHERE city IN ('Amsterdam', 'Rotterdam', 'Eindhoven')",
+          "explain": "One `IN` list replaces three ORs. You get 6 customers.",
+          "explain_hi": "Ek `IN` list teen OR ki jagah leti hai. 6 customers milte hain.",
+          "simpler": "city IN ('…', '…', '…')",
+          "simpler_hi": "city IN ('…', '…', '…')",
+          "hints": ["Text in single quotes, separated by commas.", "WHERE city IN ('Amsterdam', 'Rotterdam', 'Eindhoven')"],
+          "hints_hi": ["Text single quotes mein, commas se alag.", "WHERE city IN ('Amsterdam', 'Rotterdam', 'Eindhoven')"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "💸 A customer has 10 to 30 euros to spend. Show the **name** and **price** of products in that range (10 and 30 included), cheapest first.",
+        "intro_hi": "💸 Ek customer ke paas kharchne ke liye 10 se 30 euro hain. Us range ke products ka **name** aur **price** dikhao (10 aur 30 shaamil), sasta pehle.",
+        "starter": "",
+        "solution": "SELECT name, price FROM products\nWHERE price BETWEEN 10 AND 30\nORDER BY price",
+        "ordered": true,
+        "alsoCorrect": ["SELECT name, price FROM products WHERE price >= 10 AND price <= 30 ORDER BY price"],
+        "explain": "BETWEEN 10 AND 30, then ORDER BY price: Water Bottle 12 … Desk Lamp 30.",
+        "explain_hi": "BETWEEN 10 AND 30, phir ORDER BY price: Water Bottle 12 … Desk Lamp 30.",
+        "simpler": "Filter the range, then sort.",
+        "simpler_hi": "Range filter karo, phir sort.",
+        "hints": ["WHERE price BETWEEN 10 AND 30", "ORDER BY price"],
+        "hints_hi": ["WHERE price BETWEEN 10 AND 30", "ORDER BY price"]
+      },
+      "recap": [
+        "`LIKE` matches patterns: `%` = any letters. `'%x%'` = contains x.",
+        "`IN ('a', 'b')` is a short way to write several ORs.",
+        "`BETWEEN a AND b` keeps a range, both ends included."
+      ],
+      "recap_hi": [
+        "`LIKE` pattern match karta hai: `%` = koi bhi letters. `'%x%'` = x hai andar.",
+        "`IN ('a', 'b')` kai OR likhne ka chhota tareeka hai.",
+        "`BETWEEN a AND b` range rakhta hai, dono end shaamil."
+      ]
+    },
+    {
+      "id": "sql-aggregates",
+      "title": "COUNT, SUM, AVG",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🧮",
+        "title": "One number that sums it up",
+        "title_hi": "Ek number jo sab bata de",
+        "text": "Your manager doesn't want 20 rows of orders. They want one answer: \"How many items did we sell?\" **Aggregate** functions squash many rows into one number.",
+        "text_hi": "Manager ko orders ki 20 rows nahi chahiye. Unhe ek jawab chahiye: \"Kitne items beche?\" **Aggregate** functions kai rows ko ek number mein daba dete hain."
+      },
+      "learn": [
+        {
+          "title": "COUNT: how many rows?",
+          "title_hi": "COUNT: kitni rows?",
+          "text": "`COUNT(*)` counts the rows. Add a WHERE to count only some of them.",
+          "text_hi": "`COUNT(*)` rows ginta hai. Sirf kuch ginni hon toh WHERE lagao.",
+          "code": "SELECT COUNT(*) FROM customers WHERE city = 'Amsterdam'"
+        },
+        {
+          "title": "SUM and AVG",
+          "title_hi": "SUM aur AVG",
+          "text": "`SUM(column)` adds up all the values. `AVG(column)` gives the average (the total divided by how many there are).",
+          "text_hi": "`SUM(column)` saari values jodta hai. `AVG(column)` average deta hai (total ko ginti se divide).",
+          "code": "SELECT SUM(quantity), AVG(quantity) FROM orders"
+        },
+        {
+          "title": "MIN and MAX",
+          "title_hi": "MIN aur MAX",
+          "text": "`MIN(column)` gives the smallest value and `MAX(column)` the biggest. Use `AS` to name the results nicely.",
+          "text_hi": "`MIN(column)` sabse chhoti value deta hai aur `MAX(column)` sabse badi. `AS` se results ko achha naam do.",
+          "code": "SELECT MIN(price) AS cheapest, MAX(price) AS priciest FROM products"
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match each function with what it gives.",
+          "question_hi": "Har function ko uske result se milao.",
+          "pairs": [
+            ["COUNT(*)", "how many rows"],
+            ["SUM(price)", "all prices added up"],
+            ["AVG(price)", "the average price"],
+            ["MAX(price)", "the highest price"]
+          ],
+          "explain": "These are the five aggregates (with MIN): they turn a column into one number.",
+          "explain_hi": "Yeh aggregates hain (MIN ke saath): column ko ek number bana dete hain.",
+          "simpler": "COUNT counts, SUM adds, AVG averages, MAX finds the top.",
+          "simpler_hi": "COUNT ginta, SUM jodta, AVG average, MAX top dhoondhta.",
+          "hints": ["AVG = average.", "MAX = maximum."],
+          "hints_hi": ["AVG = average.", "MAX = maximum."]
+        },
+        {
+          "type": "predict",
+          "code": "SELECT COUNT(*) FROM products WHERE category = 'Electronics'",
+          "showTable": "products",
+          "options": ["5", "4", "6", "12"],
+          "answer": 0,
+          "explain": "Wireless Mouse, Headphones, USB Cable, Phone Case, Laptop Stand: 5 rows.",
+          "explain_hi": "Wireless Mouse, Headphones, USB Cable, Phone Case, Laptop Stand: 5 rows.",
+          "simpler": "Count the rows with Electronics in the category column.",
+          "simpler_hi": "Category column mein Electronics wali rows gino.",
+          "hints": ["WHERE keeps only Electronics.", "Then COUNT counts them."],
+          "hints_hi": ["WHERE sirf Electronics rakhta hai.", "Phir COUNT unhe ginta hai."]
+        },
+        {
+          "type": "fill",
+          "question": "How many items are in stock across the whole shop?",
+          "question_hi": "Poori shop mein kitne items stock mein hain?",
+          "code": "SELECT ___(stock) FROM products",
+          "options": ["SUM", "COUNT", "AVG", "MAX"],
+          "answers": ["SUM"],
+          "explain": "We want to add up every stock number, so SUM. COUNT would just say 12 (the number of products).",
+          "explain_hi": "Har stock number jodna hai, toh SUM. COUNT sirf 12 bolta (products ki ginti).",
+          "simpler": "\"Add up\" = SUM.",
+          "simpler_hi": "\"Jodo\" = SUM.",
+          "hints": ["We're adding numbers together.", "Not COUNT: we don't want the number of rows."],
+          "hints_hi": ["Numbers jod rahe hain.", "COUNT nahi: rows ki ginti nahi chahiye."]
+        },
+        {
+          "type": "bug",
+          "question": "This should give the average price, but it errors. Tap the buggy line.",
+          "question_hi": "Yeh average price dena chahiye, par error deta hai. Bug wali line pe tap karo.",
+          "lines": ["SELECT AVERAGE(price)", "FROM products"],
+          "bugLine": 0,
+          "fixQuestion": "How do we fix line 1?",
+          "fixQuestion_hi": "Line 1 kaise theek karein?",
+          "fixOptions": ["SELECT AVG(price)", "SELECT MEAN(price)", "SELECT AVG price"],
+          "fixAnswer": 0,
+          "explain": "The SQL name is short: `AVG`. AVERAGE and MEAN don't exist in SQL.",
+          "explain_hi": "SQL mein naam chhota hai: `AVG`. AVERAGE aur MEAN SQL mein nahi hain.",
+          "simpler": "SQL likes short names: AVG, MIN, MAX.",
+          "simpler_hi": "SQL ko chhote naam pasand hain: AVG, MIN, MAX.",
+          "hints": ["The function name is wrong.", "It's three letters long."],
+          "hints_hi": ["Function ka naam galat hai.", "Teen letters ka hai."]
+        },
+        {
+          "type": "sql",
+          "question": "How many **items** were sold in total? Add up the **quantity** column of orders.",
+          "question_hi": "Kul kitne **items** bike? Orders ka **quantity** column jodo.",
+          "starter": "SELECT ",
+          "solution": "SELECT SUM(quantity) FROM orders",
+          "explain": "SUM(quantity) adds all 20 orders: 44 items.",
+          "explain_hi": "SUM(quantity) saare 20 orders jodta hai: 44 items.",
+          "simpler": "SELECT SUM(column) FROM table.",
+          "simpler_hi": "SELECT SUM(column) FROM table.",
+          "hints": ["Use SUM on quantity.", "SELECT SUM(quantity) FROM orders"],
+          "hints_hi": ["quantity pe SUM.", "SELECT SUM(quantity) FROM orders"]
+        },
+        {
+          "type": "sql",
+          "question": "What is the **average age** of customers from **Utrecht**?",
+          "question_hi": "**Utrecht** ke customers ki **average age** kya hai?",
+          "starter": "SELECT ",
+          "solution": "SELECT AVG(age) FROM customers WHERE city = 'Utrecht'",
+          "explain": "WHERE keeps Noah (19) and Daan (27), and AVG gives 23.",
+          "explain_hi": "WHERE Noah (19) aur Daan (27) rakhta hai, aur AVG 23 deta hai.",
+          "simpler": "First filter Utrecht, then average the ages.",
+          "simpler_hi": "Pehle Utrecht filter, phir ages ka average.",
+          "hints": ["AVG(age) with a WHERE.", "SELECT AVG(age) FROM customers WHERE city = 'Utrecht'"],
+          "hints_hi": ["WHERE ke saath AVG(age).", "SELECT AVG(age) FROM customers WHERE city = 'Utrecht'"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "📊 Make a mini price report. In **one** query show: the number of products as `products`, the cheapest price as `cheapest`, and the most expensive as `priciest`.",
+        "intro_hi": "📊 Chhoti price report banao. **Ek** query mein dikhao: products ki ginti `products` naam se, sabse sasti price `cheapest`, aur sabse mehengi `priciest`.",
+        "starter": "SELECT ",
+        "solution": "SELECT COUNT(*) AS products, MIN(price) AS cheapest, MAX(price) AS priciest FROM products",
+        "explain": "Three aggregates in one SELECT, separated by commas: 12, 3.5, 60.",
+        "explain_hi": "Ek SELECT mein teen aggregates, commas se alag: 12, 3.5, 60.",
+        "simpler": "COUNT, MIN and MAX, each with an AS name.",
+        "simpler_hi": "COUNT, MIN aur MAX, har ek AS naam ke saath.",
+        "hints": ["COUNT(*) AS products, MIN(price) AS cheapest, …", "SELECT COUNT(*) AS products, MIN(price) AS cheapest, MAX(price) AS priciest FROM products"],
+        "hints_hi": ["COUNT(*) AS products, MIN(price) AS cheapest, …", "SELECT COUNT(*) AS products, MIN(price) AS cheapest, MAX(price) AS priciest FROM products"]
+      },
+      "recap": [
+        "`COUNT(*)` counts rows. `SUM()` adds, `AVG()` averages.",
+        "`MIN()` and `MAX()` find the smallest and biggest values.",
+        "Combine with WHERE to summarise only some rows."
+      ],
+      "recap_hi": [
+        "`COUNT(*)` rows ginta. `SUM()` jodta, `AVG()` average.",
+        "`MIN()` aur `MAX()` sabse chhoti aur badi value.",
+        "WHERE ke saath sirf kuch rows ka summary."
+      ]
+    },
+    {
+      "id": "sql-groupby",
+      "title": "GROUP BY",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🗂️",
+        "title": "A summary for each group",
+        "title_hi": "Har group ka summary",
+        "text": "\"How many customers do we have **in each city**?\" You could run one COUNT per city… or let `GROUP BY` do all of them at once. This is the most-used trick in data analysis!",
+        "text_hi": "\"**Har city mein** kitne customers hain?\" Har city ke liye ek COUNT chala sakte ho… ya `GROUP BY` se sab ek saath. Data analysis ki sabse zyada use hone wali trick!"
+      },
+      "learn": [
+        {
+          "title": "GROUP BY makes piles",
+          "title_hi": "GROUP BY dher banata hai",
+          "text": "`GROUP BY city` puts all rows with the same city into one pile. Then COUNT, SUM or AVG runs once **per pile**.",
+          "text_hi": "`GROUP BY city` same city wali saari rows ek dher mein daalta hai. Phir COUNT, SUM ya AVG **har dher** ke liye ek baar chalta hai.",
+          "code": "SELECT city, COUNT(*) FROM customers GROUP BY city"
+        },
+        {
+          "title": "Show the group column too",
+          "title_hi": "Group wala column bhi dikhao",
+          "text": "Always SELECT the column you group by, or you won't know which number belongs to which group.",
+          "text_hi": "Jis column se group karo use hamesha SELECT karo, warna pata nahi chalega kaunsa number kis group ka hai.",
+          "code": "SELECT category, AVG(price) AS avg_price FROM products GROUP BY category"
+        },
+        {
+          "title": "Sort the groups",
+          "title_hi": "Groups sort karo",
+          "text": "ORDER BY comes after GROUP BY. You can sort by the summary, for example biggest total first.",
+          "text_hi": "ORDER BY, GROUP BY ke baad aata hai. Summary se sort kar sakte ho, jaise sabse bada total pehle.",
+          "code": "SELECT category, SUM(stock) AS total_stock FROM products\nGROUP BY category\nORDER BY total_stock DESC"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `GROUP BY category` do?",
+          "question_hi": "`GROUP BY category` kya karta hai?",
+          "options": ["Makes one group per category, then summarises each", "Sorts by category", "Deletes repeated categories", "Shows only one category"],
+          "answer": 0,
+          "explain": "GROUP BY collects rows with the same category so COUNT/SUM/AVG can run once per group.",
+          "explain_hi": "GROUP BY same category wali rows ikattha karta hai taaki COUNT/SUM/AVG har group pe ek baar chale.",
+          "simpler": "Sort your laundry into piles by colour, then count each pile.",
+          "simpler_hi": "Kapdon ko rang ke hisaab se dher mein baanto, phir har dher gino.",
+          "hints": ["Think of piles.", "One pile per category."],
+          "hints_hi": ["Dher socho.", "Har category ka ek dher."]
+        },
+        {
+          "type": "predict",
+          "question": "How many rows does this give?",
+          "question_hi": "Isse kitni rows milengi?",
+          "code": "SELECT city, COUNT(*) FROM customers GROUP BY city",
+          "showTable": "customers",
+          "options": ["5 rows", "10 rows", "1 row", "3 rows"],
+          "answer": 0,
+          "explain": "One row per city: Amsterdam, Rotterdam, Utrecht, Maastricht, Eindhoven.",
+          "explain_hi": "Har city ki ek row: Amsterdam, Rotterdam, Utrecht, Maastricht, Eindhoven.",
+          "simpler": "As many rows as there are different cities.",
+          "simpler_hi": "Jitni alag cities, utni rows.",
+          "hints": ["Each group becomes one row.", "How many different cities are there?"],
+          "hints_hi": ["Har group ek row banta hai.", "Kitni alag cities hain?"]
+        },
+        {
+          "type": "arrange",
+          "question": "Count the orders for each customer_id. Put the lines in order.",
+          "question_hi": "Har customer_id ke orders gino. Lines order mein lagao.",
+          "lines": ["SELECT customer_id, COUNT(*)", "FROM orders", "GROUP BY customer_id"],
+          "explain": "SELECT → FROM → GROUP BY. (Later: WHERE goes before GROUP BY, ORDER BY after.)",
+          "explain_hi": "SELECT → FROM → GROUP BY. (WHERE, GROUP BY se pehle; ORDER BY baad mein.)",
+          "simpler": "What → from where → how to group.",
+          "simpler_hi": "Kya → kahan se → kaise group karo.",
+          "hints": ["SELECT first.", "GROUP BY comes after FROM."],
+          "hints_hi": ["SELECT pehle.", "GROUP BY, FROM ke baad."]
+        },
+        {
+          "type": "predict",
+          "question": "Run this in your head: which category has the **most stock** in total?",
+          "question_hi": "Dimag mein chalao: kis category ka total **stock sabse zyada** hai?",
+          "code": "SELECT category FROM products\nGROUP BY category\nORDER BY SUM(stock) DESC\nLIMIT 1",
+          "showTable": "products",
+          "options": ["Stationery", "Electronics", "Kitchen", "Bags"],
+          "answer": 0,
+          "explain": "Stationery: Notebook 200 + Pen Set 150 = 350. Electronics comes second with 185.",
+          "explain_hi": "Stationery: Notebook 200 + Pen Set 150 = 350. Electronics 185 ke saath doosre number pe.",
+          "simpler": "Add the stock per category and pick the biggest pile.",
+          "simpler_hi": "Har category ka stock jodo aur sabse bada dher chuno.",
+          "hints": ["Notebook and Pen Set have lots of stock.", "Both are Stationery."],
+          "hints_hi": ["Notebook aur Pen Set ka stock bahut hai.", "Dono Stationery hain."]
+        },
+        {
+          "type": "sql",
+          "question": "Show each **category** and **how many products** it has.",
+          "question_hi": "Har **category** aur usme **kitne products** hain dikhao.",
+          "starter": "SELECT category, ",
+          "solution": "SELECT category, COUNT(*) FROM products GROUP BY category",
+          "explain": "GROUP BY category, and COUNT(*) per group. Electronics has 5.",
+          "explain_hi": "GROUP BY category, aur har group ka COUNT(*). Electronics mein 5.",
+          "simpler": "Same shape as card 1, with category.",
+          "simpler_hi": "Card 1 jaisa shape, category ke saath.",
+          "hints": ["COUNT(*) FROM products", "GROUP BY category"],
+          "hints_hi": ["COUNT(*) FROM products", "GROUP BY category"]
+        },
+        {
+          "type": "sql",
+          "question": "How many items did **each customer_id** buy? Show **customer_id** and the **SUM of quantity**.",
+          "question_hi": "**Har customer_id** ne kitne items khareede? **customer_id** aur **quantity ka SUM** dikhao.",
+          "starter": "SELECT customer_id, ",
+          "solution": "SELECT customer_id, SUM(quantity) FROM orders GROUP BY customer_id",
+          "explain": "Group the orders by customer_id and add up quantity in each group. Customer 9 bought 11!",
+          "explain_hi": "Orders ko customer_id se group karo aur har group ki quantity jodo. Customer 9 ne 11 khareede!",
+          "simpler": "One pile per customer, add up the quantities.",
+          "simpler_hi": "Har customer ka ek dher, quantities jodo.",
+          "hints": ["SUM(quantity) FROM orders", "GROUP BY customer_id"],
+          "hints_hi": ["SUM(quantity) FROM orders", "GROUP BY customer_id"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🏷️ Which categories are pricey? Show each **category** and its **average price** as `avg_price`, most expensive category first.",
+        "intro_hi": "🏷️ Kaunsi categories mehengi hain? Har **category** aur uski **average price** `avg_price` naam se dikhao, sabse mehengi category pehle.",
+        "starter": "",
+        "solution": "SELECT category, AVG(price) AS avg_price FROM products\nGROUP BY category\nORDER BY avg_price DESC",
+        "ordered": true,
+        "explain": "GROUP BY category, AVG(price), then ORDER BY avg_price DESC: Bags (45) is on top.",
+        "explain_hi": "GROUP BY category, AVG(price), phir ORDER BY avg_price DESC: Bags (45) sabse upar.",
+        "simpler": "Group → average → sort biggest first.",
+        "simpler_hi": "Group → average → bada pehle sort.",
+        "hints": ["SELECT category, AVG(price) AS avg_price FROM products GROUP BY category", "Add ORDER BY avg_price DESC"],
+        "hints_hi": ["SELECT category, AVG(price) AS avg_price FROM products GROUP BY category", "ORDER BY avg_price DESC jodo"]
+      },
+      "recap": [
+        "`GROUP BY col` makes one group per value of col.",
+        "COUNT / SUM / AVG then run once **per group**. SELECT the group column too!",
+        "Order: SELECT → FROM → WHERE → GROUP BY → ORDER BY → LIMIT."
+      ],
+      "recap_hi": [
+        "`GROUP BY col` col ki har value ka ek group banata hai.",
+        "COUNT / SUM / AVG phir **har group** pe chalte hain. Group column bhi SELECT karo!",
+        "Order: SELECT → FROM → WHERE → GROUP BY → ORDER BY → LIMIT."
+      ]
+    },
+    {
+      "id": "sql-having",
+      "title": "HAVING",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🎯",
+        "title": "Filter the groups",
+        "title_hi": "Groups filter karo",
+        "text": "\"Which cities have **more than one** customer?\" WHERE can't answer that, because the count only exists after grouping. For that we use `HAVING`.",
+        "text_hi": "\"Kin cities mein **ek se zyada** customers hain?\" WHERE iska jawab nahi de sakta, kyunki count grouping ke baad hi banta hai. Iske liye `HAVING` use karte hain."
+      },
+      "learn": [
+        {
+          "title": "HAVING filters groups",
+          "title_hi": "HAVING groups filter karta hai",
+          "text": "`HAVING` comes right after GROUP BY and keeps only the groups that match a rule. The rule can use COUNT, SUM or AVG.",
+          "text_hi": "`HAVING` GROUP BY ke theek baad aata hai aur sirf woh groups rakhta hai jo rule se match karein. Rule mein COUNT, SUM ya AVG ho sakta hai.",
+          "code": "SELECT city, COUNT(*) FROM customers\nGROUP BY city\nHAVING COUNT(*) > 1"
+        },
+        {
+          "title": "WHERE vs HAVING",
+          "title_hi": "WHERE vs HAVING",
+          "text": "**WHERE** filters single rows, **before** grouping. **HAVING** filters whole groups, **after** grouping. You can use both in one query.",
+          "text_hi": "**WHERE** grouping se **pehle** ek-ek row filter karta hai. **HAVING** grouping ke **baad** poore groups filter karta hai. Ek query mein dono use kar sakte ho.",
+          "code": "SELECT category, COUNT(*) FROM products\nWHERE price > 5\nGROUP BY category\nHAVING COUNT(*) >= 2"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "When do you need **HAVING** instead of WHERE?",
+          "question_hi": "WHERE ki jagah **HAVING** kab chahiye?",
+          "options": ["When the rule uses COUNT, SUM or AVG of a group", "When comparing text", "When sorting", "Never, they're the same"],
+          "answer": 0,
+          "explain": "Group totals only exist after GROUP BY, so rules about them go in HAVING.",
+          "explain_hi": "Group ke totals GROUP BY ke baad hi bante hain, toh unke rules HAVING mein.",
+          "simpler": "WHERE checks rows. HAVING checks piles.",
+          "simpler_hi": "WHERE rows check karta. HAVING dher check karta.",
+          "hints": ["Think about what exists before grouping.", "Counts per group come after GROUP BY."],
+          "hints_hi": ["Socho grouping se pehle kya hota hai.", "Har group ka count GROUP BY ke baad."]
+        },
+        {
+          "type": "predict",
+          "question": "Which cities does this show?",
+          "question_hi": "Yeh kaunsi cities dikhayega?",
+          "code": "SELECT city FROM customers\nGROUP BY city\nHAVING COUNT(*) >= 3",
+          "showTable": "customers",
+          "options": ["Amsterdam", "Amsterdam\nRotterdam", "Eindhoven", "Utrecht\nMaastricht"],
+          "answer": 0,
+          "explain": "Only Amsterdam has 3 customers. The others have 2 or 1.",
+          "explain_hi": "Sirf Amsterdam mein 3 customers hain. Baaki mein 2 ya 1.",
+          "simpler": "Count each city, keep the ones with 3 or more.",
+          "simpler_hi": "Har city gino, 3 ya zyada wali rakho.",
+          "hints": ["Count customers per city.", "Which city has 3?"],
+          "hints_hi": ["Har city ke customers gino.", "Kis city mein 3?"]
+        },
+        {
+          "type": "fill",
+          "question": "Show categories with an average price above 20.",
+          "question_hi": "Woh categories dikhao jinki average price 20 se upar hai.",
+          "code": "SELECT category, AVG(price) FROM products\nGROUP BY category\n___ AVG(price) > 20",
+          "options": ["HAVING", "WHERE", "AND", "ORDER BY"],
+          "answers": ["HAVING"],
+          "explain": "The rule is about a group's average, so it's HAVING. You get Electronics, Bags and Home.",
+          "explain_hi": "Rule group ke average ke baare mein hai, toh HAVING. Electronics, Bags aur Home milte hain.",
+          "simpler": "After GROUP BY, filter with HAVING.",
+          "simpler_hi": "GROUP BY ke baad HAVING se filter.",
+          "hints": ["It comes right after GROUP BY.", "Not WHERE: this is about groups."],
+          "hints_hi": ["GROUP BY ke theek baad aata hai.", "WHERE nahi: yeh groups ke baare mein hai."]
+        },
+        {
+          "type": "bug",
+          "question": "This gives an error \"misuse of aggregate\". Tap the buggy line.",
+          "question_hi": "Yeh error deta hai \"misuse of aggregate\". Bug wali line pe tap karo.",
+          "lines": ["SELECT city, COUNT(*) FROM customers", "GROUP BY city", "WHERE COUNT(*) > 1"],
+          "bugLine": 2,
+          "fixQuestion": "How do we fix line 3?",
+          "fixQuestion_hi": "Line 3 kaise theek karein?",
+          "fixOptions": ["HAVING COUNT(*) > 1", "WHERE COUNT > 1", "AND COUNT(*) > 1"],
+          "fixAnswer": 0,
+          "explain": "WHERE runs before the groups exist, so it can't use COUNT. Rules on counts belong in HAVING, after GROUP BY.",
+          "explain_hi": "WHERE groups banne se pehle chalta hai, toh COUNT use nahi kar sakta. Count ke rules HAVING mein, GROUP BY ke baad.",
+          "simpler": "You can't count the piles before you've made them.",
+          "simpler_hi": "Dher banne se pehle unhe gin nahi sakte.",
+          "hints": ["Can WHERE use COUNT?", "Group rules go in HAVING."],
+          "hints_hi": ["Kya WHERE COUNT use kar sakta hai?", "Group rules HAVING mein."]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **cities** that have **more than 1** customer, with the count.",
+          "question_hi": "Woh **cities** dikhao jinme **1 se zyada** customers hain, count ke saath.",
+          "starter": "SELECT city, COUNT(*) FROM customers\n",
+          "solution": "SELECT city, COUNT(*) FROM customers\nGROUP BY city\nHAVING COUNT(*) > 1",
+          "explain": "GROUP BY city, then HAVING COUNT(*) > 1: Amsterdam 3, Rotterdam 2, Utrecht 2, Maastricht 2.",
+          "explain_hi": "GROUP BY city, phir HAVING COUNT(*) > 1: Amsterdam 3, Rotterdam 2, Utrecht 2, Maastricht 2.",
+          "simpler": "Exactly card 1.",
+          "simpler_hi": "Bilkul card 1.",
+          "hints": ["GROUP BY city", "HAVING COUNT(*) > 1"],
+          "hints_hi": ["GROUP BY city", "HAVING COUNT(*) > 1"]
+        },
+        {
+          "type": "sql",
+          "question": "Which **customer_ids** placed **more than 2 orders**? Show customer_id and the count.",
+          "question_hi": "Kin **customer_ids** ne **2 se zyada orders** diye? customer_id aur count dikhao.",
+          "starter": "SELECT customer_id, COUNT(*) FROM orders\n",
+          "solution": "SELECT customer_id, COUNT(*) FROM orders\nGROUP BY customer_id\nHAVING COUNT(*) > 2",
+          "explain": "Customers 1 and 2 each have 3 orders.",
+          "explain_hi": "Customers 1 aur 2 ke 3-3 orders hain.",
+          "simpler": "Group the orders by customer, keep groups bigger than 2.",
+          "simpler_hi": "Orders ko customer se group karo, 2 se bade groups rakho.",
+          "hints": ["GROUP BY customer_id", "HAVING COUNT(*) > 2"],
+          "hints_hi": ["GROUP BY customer_id", "HAVING COUNT(*) > 2"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "📦 Find the **products that sold well**: show each **product_id** and its total **quantity** as `sold`, only when more than **5** were sold in total. Biggest first.",
+        "intro_hi": "📦 **Achhe bikne wale products** dhoondho: har **product_id** aur uski total **quantity** `sold` naam se dikhao, sirf jab kul **5** se zyada bike hon. Bada pehle.",
+        "starter": "",
+        "solution": "SELECT product_id, SUM(quantity) AS sold FROM orders\nGROUP BY product_id\nHAVING SUM(quantity) > 5\nORDER BY sold DESC",
+        "ordered": true,
+        "explain": "Product 4 (Notebook) sold 18 and product 3 (USB Cable) sold 5… which is not more than 5! So only the Notebook stays.",
+        "explain_hi": "Product 4 (Notebook) 18 bika aur product 3 (USB Cable) 5… jo 5 se zyada nahi! Toh sirf Notebook bachta hai.",
+        "simpler": "Group → add up → keep > 5 → sort.",
+        "simpler_hi": "Group → jodo → > 5 rakho → sort.",
+        "hints": ["SELECT product_id, SUM(quantity) AS sold FROM orders GROUP BY product_id", "HAVING SUM(quantity) > 5 ORDER BY sold DESC"],
+        "hints_hi": ["SELECT product_id, SUM(quantity) AS sold FROM orders GROUP BY product_id", "HAVING SUM(quantity) > 5 ORDER BY sold DESC"]
+      },
+      "recap": [
+        "`HAVING` filters **groups**, after GROUP BY.",
+        "WHERE = rows, before grouping. HAVING = groups, after grouping.",
+        "Rules with COUNT / SUM / AVG go in HAVING, never in WHERE."
+      ],
+      "recap_hi": [
+        "`HAVING` **groups** filter karta hai, GROUP BY ke baad.",
+        "WHERE = rows, grouping se pehle. HAVING = groups, grouping ke baad.",
+        "COUNT / SUM / AVG wale rules HAVING mein, WHERE mein kabhi nahi."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "📈",
+    "title": "Sales report",
+    "title_hi": "Sales report",
+    "story": "It's the monthly meeting and the boss wants numbers, fast. 📈 Build the sales report with LIKE, aggregates, GROUP BY and HAVING.",
+    "story_hi": "Monthly meeting hai aur boss ko numbers chahiye, jaldi. 📈 LIKE, aggregates, GROUP BY aur HAVING se sales report banao.",
+    "tasks": [
+      {
+        "type": "sql",
+        "intro": "\"How many orders did we get in **March 2024**?\" Dates look like `'2024-03-09'`. Use `LIKE '2024-03%'` on **order_date** and count the rows as `march_orders`.",
+        "intro_hi": "\"**March 2024** mein kitne orders aaye?\" Dates aisi dikhti hain `'2024-03-09'`. **order_date** pe `LIKE '2024-03%'` lagao aur rows `march_orders` naam se gino.",
+        "starter": "",
+        "solution": "SELECT COUNT(*) AS march_orders FROM orders WHERE order_date LIKE '2024-03%'",
+        "explain": "Dates starting with 2024-03 are March: 4 orders.",
+        "explain_hi": "2024-03 se shuru hone wali dates March hain: 4 orders.",
+        "simpler": "COUNT(*) with a LIKE filter.",
+        "simpler_hi": "LIKE filter ke saath COUNT(*).",
+        "hints": ["WHERE order_date LIKE '2024-03%'", "SELECT COUNT(*) AS march_orders FROM orders WHERE …"],
+        "hints_hi": ["WHERE order_date LIKE '2024-03%'", "SELECT COUNT(*) AS march_orders FROM orders WHERE …"]
+      },
+      {
+        "type": "sql",
+        "intro": "\"How many items did **each product_id** sell?\" Show **product_id** and total **quantity** as `sold`, best seller first.",
+        "intro_hi": "\"**Har product_id** ke kitne items bike?\" **product_id** aur total **quantity** `sold` naam se dikhao, best seller pehle.",
+        "starter": "",
+        "solution": "SELECT product_id, SUM(quantity) AS sold FROM orders\nGROUP BY product_id\nORDER BY sold DESC",
+        "explain": "GROUP BY product_id with SUM(quantity). The Notebook (4) wins with 18.",
+        "explain_hi": "GROUP BY product_id aur SUM(quantity). Notebook (4) 18 ke saath jeet-ta hai.",
+        "simpler": "Group → add → sort.",
+        "simpler_hi": "Group → jodo → sort.",
+        "hints": ["SUM(quantity) AS sold … GROUP BY product_id", "ORDER BY sold DESC"],
+        "hints_hi": ["SUM(quantity) AS sold … GROUP BY product_id", "ORDER BY sold DESC"]
+      },
+      {
+        "type": "sql",
+        "intro": "\"Which **categories** have an **average price above 20**?\" Show **category** and the average as `avg_price`.",
+        "intro_hi": "\"Kin **categories** ki **average price 20 se upar** hai?\" **category** aur average `avg_price` naam se dikhao.",
+        "starter": "",
+        "solution": "SELECT category, AVG(price) AS avg_price FROM products\nGROUP BY category\nHAVING AVG(price) > 20",
+        "explain": "HAVING AVG(price) > 20 keeps Electronics (28.6), Bags (45) and Home (30).",
+        "explain_hi": "HAVING AVG(price) > 20 se Electronics (28.6), Bags (45) aur Home (30) bachte hain.",
+        "simpler": "Group by category → average → keep the ones over 20.",
+        "simpler_hi": "Category se group → average → 20 se upar wale rakho.",
+        "hints": ["GROUP BY category", "HAVING AVG(price) > 20"],
+        "hints_hi": ["GROUP BY category", "HAVING AVG(price) > 20"]
+      }
+    ]
+  }
+}

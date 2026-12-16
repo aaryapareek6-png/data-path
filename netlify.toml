@@ -1,0 +1,14 @@
+# Used only if you connect Netlify to a GitHub repo (Option B in HOSTING.md).
+# With Netlify Drop (Option A) you upload the finished `dist` folder and this file is ignored.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The Python engine files never change for a given version: let browsers keep them.
+[[headers]]
+  for = "/pyodide/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

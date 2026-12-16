@@ -1,0 +1,685 @@
+{
+  "id": "pandas-2",
+  "track": "pandas",
+  "title": "Cleaning & Summarising",
+  "title_hi": "Safaai aur Summary",
+  "subtitle": "Missing values, new columns, text, and group-by",
+  "subtitle_hi": "Missing values, naye columns, text, aur group-by",
+  "lessons": [
+    {
+      "id": "pd-missing",
+      "title": "Missing values",
+      "minutes": 6,
+      "hook": {
+        "emoji": "🕳️",
+        "title": "Empty boxes everywhere",
+        "title_hi": "Har jagah khaali dabbe",
+        "text": "Real data has holes: a customer didn't give their city, a quantity was never typed in. pandas marks these as **NaN** (\"not a number\"). You have to find them and decide what to do.",
+        "text_hi": "Asli data mein chhed hote hain: customer ne city nahi di, quantity kabhi type nahi hui. pandas inhe **NaN** (\"not a number\") likhta hai. Tumhe inhe dhoondhna aur decide karna hai kya karna hai."
+      },
+      "learn": [
+        {
+          "title": "Spot the gaps",
+          "title_hi": "Khaali jagah dhoondho",
+          "text": "`df.isna()` marks every missing cell as True. Add `.sum()` and you get the **number of gaps per column**, because True counts as 1.",
+          "text_hi": "`df.isna()` har khaali cell ko True mark karta hai. `.sum()` lagao toh **har column mein gaps ki ginti** milti hai, kyunki True 1 count hota hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\nprint(df.isna().sum())",
+          "output": "order_id    0\ncustomer    0\nproduct     0\ncategory    0\nprice       0\nqty         1\ncity        2\ndtype: int64",
+          "liveTable": true,
+          "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" }
+        },
+        {
+          "title": "Fill or drop",
+          "title_hi": "Bharo ya hatao",
+          "text": "`fillna(value)` fills the gaps, e.g. `df['qty'].fillna(0)` or `df['city'].fillna('Unknown')`. `dropna()` removes every row that has **any** gap. Store the result, e.g. `df['qty'] = df['qty'].fillna(0)`, or nothing changes.",
+          "text_hi": "`fillna(value)` gaps bharta hai, jaise `df['qty'].fillna(0)` ya `df['city'].fillna('Unknown')`. `dropna()` har woh row hata deta hai jisme **koi bhi** gap ho. Result store karo, jaise `df['qty'] = df['qty'].fillna(0)`, warna kuch nahi badlega.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\nprint(len(df), len(df.dropna()))\ndf['qty'] = df['qty'].fillna(0)\nprint(df['qty'].sum())",
+          "output": "8 5\n27.0",
+          "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" }
+        },
+        {
+          "title": "Which choice is right?",
+          "title_hi": "Kaunsa choice sahi hai?",
+          "text": "Dropping is simple but throws away good data in the other columns. Filling keeps the rows, but the value must make sense: 0 for \"nothing sold\", the column's **mean** or **median** for a typical value, or a word like 'Unknown' for text.",
+          "text_hi": "Hatana aasaan hai par baaki columns ka achha data bhi phenk deta hai. Bharna rows rakhta hai, par value ka matlab banna chahiye: \"kuch nahi bika\" ke liye 0, typical value ke liye column ka **mean** ya **median**, ya text ke liye 'Unknown' jaisa shabd."
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\nprint(df['city'].isna().sum())",
+          "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" },
+          "options": ["2", "1", "0", "8"],
+          "answer": 0,
+          "explain": "Orders 2 and 7 have no city, so 2 gaps.",
+          "explain_hi": "Orders 2 aur 7 ki city nahi hai, toh 2 gaps.",
+          "simpler": "Count the empty cities.",
+          "simpler_hi": "Khaali cities gino.",
+          "hints": ["Look for lines ending with a comma.", "Card 1 shows it too."],
+          "hints_hi": ["Comma pe khatam hone wali lines dhoondho.", "Card 1 bhi dikhata hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "Why does `dropna()` leave only **5** of 8 rows?",
+          "question_hi": "`dropna()` 8 mein se sirf **5** rows kyun chhodta hai?",
+          "options": ["It removes every row with at least one gap (3 rows)", "It removes the last 3 rows", "It removes rows with the number 0", "It removes duplicate rows"],
+          "answer": 0,
+          "explain": "Order 2 (no city), order 3 (no qty) and order 7 (no city) each have a gap, so they all go.",
+          "explain_hi": "Order 2 (city nahi), order 3 (qty nahi) aur order 7 (city nahi) mein gap hai, toh teeno jaate hain.",
+          "simpler": "Any hole → row gone.",
+          "simpler_hi": "Koi bhi chhed → row gayi.",
+          "hints": ["Count the rows that have a gap.", "Card 2."],
+          "hints_hi": ["Gap wali rows gino.", "Card 2."]
+        },
+        {
+          "type": "fill",
+          "question": "Fill the missing cities with **'Unknown'** and count the Unknowns.",
+          "question_hi": "Khaali cities ko **'Unknown'** se bharo aur Unknowns gino.",
+          "code": "import pandas as pd\ndf = pd.read_csv('shop.csv')\ndf['city'] = df['city'].___('Unknown')\nprint(len(df[df['city'] == 'Unknown']))",
+          "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" },
+          "options": ["fillna", "dropna", "isna", "replace_all"],
+          "answers": ["fillna"],
+          "output": "2",
+          "explain": "fillna puts 'Unknown' into the 2 empty city cells.",
+          "explain_hi": "fillna 2 khaali city cells mein 'Unknown' daalta hai.",
+          "simpler": "fill + na = fill the gaps.",
+          "simpler_hi": "fill + na = gaps bharo.",
+          "hints": ["We want to fill, not drop.", "fill…"],
+          "hints_hi": ["Bharna hai, hatana nahi.", "fill…"]
+        },
+        {
+          "type": "bug",
+          "question": "The missing qty should become 0, but the total still ignores the fix. Tap the buggy line.",
+          "question_hi": "Khaali qty 0 banni chahiye, par fix save nahi ho raha. Galat line tap karo.",
+          "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" },
+          "lines": ["import pandas as pd", "df = pd.read_csv('shop.csv')", "df['qty'].fillna(0)", "print(df['qty'].isna().sum())"],
+          "bugLine": 2,
+          "fixOptions": ["df['qty'] = df['qty'].fillna(0)", "df['qty'].fillna(0).save()", "fillna(df['qty'], 0)"],
+          "fixAnswer": 0,
+          "output": "0",
+          "explain": "fillna gives back a **new** column; you have to store it with df['qty'] = …",
+          "explain_hi": "fillna ek **naya** column deta hai; use df['qty'] = … se store karna padta hai.",
+          "simpler": "No `=` → nothing saved.",
+          "simpler_hi": "`=` nahi → kuch save nahi.",
+          "hints": ["Card 2: store the result.", "Assign it back to the column."],
+          "hints_hi": ["Card 2: result store karo.", "Column mein wapas assign karo."]
+        },
+        {
+          "type": "mcq",
+          "question": "A few students' **sleep hours** are missing. Which fill makes the most sense?",
+          "question_hi": "Kuch students ke **sleep hours** missing hain. Kaunsa fill sabse sahi hai?",
+          "options": ["The median sleep hours of the class", "0 hours", "The word 'Unknown'", "24 hours"],
+          "answer": 0,
+          "explain": "0 hours would pretend they never slept. A typical value (median) is a fairer guess.",
+          "explain_hi": "0 hours se lagega woh kabhi soye hi nahi. Typical value (median) zyada sahi andaaza hai.",
+          "simpler": "Fill with a normal value, not a strange one.",
+          "simpler_hi": "Normal value se bharo, ajeeb se nahi.",
+          "hints": ["Card 3.", "Does 0 hours make sense?"],
+          "hints_hi": ["Card 3.", "Kya 0 hours ka matlab banta hai?"]
+        },
+        {
+          "type": "code",
+          "question": "Clean the shop data: fill missing **qty** with 0 and missing **city** with 'Unknown'. Store the total number of gaps left in `gaps_left`.",
+          "question_hi": "Shop data saaf karo: khaali **qty** ko 0 se aur khaali **city** ko 'Unknown' se bharo. Bache gaps ki kul ginti `gaps_left` mein rakho.",
+          "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\ndf['qty'] = df['qty'].fillna(0)\ndf['city'] = df['city'].fillna('Unknown')\ngaps_left = df.isna().sum().sum()\nprint(gaps_left)",
+          "tests": {
+            "output": "0",
+            "asserts": [
+              { "code": "df['qty'].sum() == 27", "msg": "Fill qty with 0 (the total should stay 27).", "msg_hi": "qty ko 0 se bharo (total 27 rehna chahiye)." },
+              { "code": "(df['city'] == 'Unknown').sum() == 2", "msg": "The 2 missing cities should become 'Unknown'.", "msg_hi": "2 khaali cities 'Unknown' banni chahiye." },
+              { "code": "gaps_left == 0", "msg": "`gaps_left` should be df.isna().sum().sum() = 0.", "msg_hi": "`gaps_left` df.isna().sum().sum() = 0 hona chahiye." }
+            ]
+          },
+          "explain": "Two fillna lines, each stored back. `.sum().sum()` adds the per-column counts into one number.",
+          "explain_hi": "Do fillna lines, dono wapas store. `.sum().sum()` har column ki ginti ko ek number mein jodta hai.",
+          "simpler": "Fill qty, fill city, count gaps.",
+          "simpler_hi": "qty bharo, city bharo, gaps gino.",
+          "hints": ["df['qty'] = df['qty'].fillna(0)", "gaps_left = df.isna().sum().sum()"],
+          "hints_hi": ["df['qty'] = df['qty'].fillna(0)", "gaps_left = df.isna().sum().sum()"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📚 Some students forgot to log their study hours in **study.csv**. Fill the missing `hours` with the column's **median** (`df['hours'].median()`), then store the new average in `avg`.",
+        "intro_hi": "📚 Kuch students **study.csv** mein apne study hours likhna bhool gaye. Khaali `hours` ko column ke **median** (`df['hours'].median()`) se bharo, phir naya average `avg` mein rakho.",
+        "files": { "study.csv": "name,hours\nAna,2\nBen,\nCy,4\nDev,3\nEla,\nFin,5\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('study.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('study.csv')\nmed = df['hours'].median()\ndf['hours'] = df['hours'].fillna(med)\navg = df['hours'].mean()\nprint(med, avg)",
+        "tests": {
+          "asserts": [
+            { "code": "df['hours'].isna().sum() == 0", "msg": "No hours should be missing any more.", "msg_hi": "Ab koi hours missing nahi hone chahiye." },
+            { "code": "abs(avg - 3.5) < 1e-9", "msg": "`avg` should be 3.5 (gaps filled with the median 3.5).", "msg_hi": "`avg` 3.5 hona chahiye (gaps median 3.5 se bhare)." }
+          ]
+        },
+        "explain": "The median of 2, 3, 4, 5 is 3.5. Filling both gaps with 3.5 gives (2 + 3.5 + 4 + 3 + 3.5 + 5) / 6 = 3.5.",
+        "explain_hi": "2, 3, 4, 5 ka median 3.5 hai. Dono gaps 3.5 se bharne par (2 + 3.5 + 4 + 3 + 3.5 + 5) / 6 = 3.5.",
+        "simpler": "Median first, then fillna(median), then mean.",
+        "simpler_hi": "Pehle median, phir fillna(median), phir mean.",
+        "hints": ["med = df['hours'].median()", "df['hours'] = df['hours'].fillna(med) then avg = df['hours'].mean()"],
+        "hints_hi": ["med = df['hours'].median()", "df['hours'] = df['hours'].fillna(med) phir avg = df['hours'].mean()"]
+      },
+      "recap": [
+        "Missing values show as **NaN**. `df.isna().sum()` counts them per column.",
+        "`fillna(value)` fills gaps; `dropna()` drops rows with any gap. Store the result with `=`!",
+        "Fill with something that makes sense: 0, mean/median, or 'Unknown'."
+      ],
+      "recap_hi": [
+        "Missing values **NaN** dikhte hain. `df.isna().sum()` har column mein ginta hai.",
+        "`fillna(value)` gaps bharta hai; `dropna()` gap wali rows hatata hai. Result `=` se store karo!",
+        "Aisi value se bharo jiska matlab bane: 0, mean/median, ya 'Unknown'."
+      ]
+    },
+    {
+      "id": "pd-columns",
+      "title": "New columns & types",
+      "minutes": 5,
+      "hook": {
+        "emoji": "➕",
+        "title": "Make the numbers you need",
+        "title_hi": "Jo numbers chahiye, banao",
+        "text": "The café file has price and qty, but the owner wants **revenue** (money earned). One line makes a whole new column, calculated for every row at once.",
+        "text_hi": "Café file mein price aur qty hai, par owner ko **revenue** (kamaaya paisa) chahiye. Ek line poora naya column banati hai, har row ke liye ek saath."
+      },
+      "learn": [
+        {
+          "title": "Column maths",
+          "title_hi": "Column maths",
+          "text": "`df['revenue'] = df['price'] * df['qty']` multiplies row by row and stores a new column. No loop needed: pandas does all rows at once.",
+          "text_hi": "`df['revenue'] = df['price'] * df['qty']` row by row guna karke naya column store karta hai. Loop nahi chahiye: pandas saari rows ek saath karta hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ndf['revenue'] = df['price'] * df['qty']\nprint(df[['item', 'revenue']].head(3))\nprint(df['revenue'].sum())",
+          "output": "        item  revenue\n0      Latte     42.0\n1        Tea     16.0\n2  Croissant     25.0\n242.5",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "Rename and drop",
+          "title_hi": "Rename aur drop",
+          "text": "`df.rename(columns={'qty': 'quantity'})` gives columns new names. `df.drop(columns=['day'])` removes columns. Both return a new table, so store it: `df = df.drop(columns=['day'])`.",
+          "text_hi": "`df.rename(columns={'qty': 'quantity'})` columns ko naye naam deta hai. `df.drop(columns=['day'])` columns hatata hai. Dono nayi table dete hain, toh store karo: `df = df.drop(columns=['day'])`."
+        },
+        {
+          "title": "Types: astype",
+          "title_hi": "Types: astype",
+          "text": "A column with a gap becomes **decimal** numbers (12.0 instead of 12). After filling the gaps, `astype(int)` turns it back into whole numbers. `astype(str)` turns numbers into text.",
+          "text_hi": "Gap wala column **decimal** numbers ban jaata hai (12 ki jagah 12.0). Gaps bharne ke baad `astype(int)` use wapas poore numbers banata hai. `astype(str)` numbers ko text banata hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\nprint(df['qty'].tolist()[:3])\ndf['qty'] = df['qty'].fillna(0).astype(int)\nprint(df['qty'].tolist()[:3])",
+          "output": "[4.0, 10.0, nan]\n[4, 10, 0]",
+          "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.DataFrame({'price': [2.0, 3.0], 'qty': [4, 5]})\ndf['total'] = df['price'] * df['qty']\nprint(df['total'].sum())",
+          "options": ["23.0", "14.0", "5.0", "[8.0, 15.0]"],
+          "answer": 0,
+          "explain": "Row by row: 2 × 4 = 8 and 3 × 5 = 15; together 23.0.",
+          "explain_hi": "Row by row: 2 × 4 = 8 aur 3 × 5 = 15; milke 23.0.",
+          "simpler": "Multiply each row, then add.",
+          "simpler_hi": "Har row guna karo, phir jodo.",
+          "hints": ["8 + 15", "Decimals because price has decimals."],
+          "hints_hi": ["8 + 15", "Price decimal hai isliye decimal."]
+        },
+        {
+          "type": "fill",
+          "question": "Rename `qty` to `quantity` and print the column names.",
+          "question_hi": "`qty` ko `quantity` naam do aur column names print karo.",
+          "code": "import pandas as pd\ndf = pd.DataFrame({'item': ['Tea'], 'qty': [3]})\ndf = df.___(columns={'qty': 'quantity'})\nprint(list(df.columns))",
+          "options": ["rename", "drop", "astype", "fillna"],
+          "answers": ["rename"],
+          "output": "['item', 'quantity']",
+          "explain": "rename takes a dictionary old name → new name.",
+          "explain_hi": "rename purana naam → naya naam ki dictionary leta hai.",
+          "simpler": "New name = rename.",
+          "simpler_hi": "Naya naam = rename.",
+          "hints": ["It changes names.", "Card 2."],
+          "hints_hi": ["Yeh naam badalta hai.", "Card 2."]
+        },
+        {
+          "type": "match",
+          "question": "Match each line with what it does.",
+          "question_hi": "Har line ko uske kaam se milao.",
+          "pairs": [
+            ["df['r'] = df['a'] * df['b']", "makes a new column"],
+            ["df.drop(columns=['a'])", "removes a column"],
+            ["df.rename(columns={'a': 'b'})", "changes a column name"],
+            ["df['a'].astype(int)", "turns values into whole numbers"]
+          ],
+          "explain": "New column with =, drop removes, rename renames, astype changes the type.",
+          "explain_hi": "= se naya column, drop hatata hai, rename naam badalta hai, astype type badalta hai.",
+          "simpler": "The method names say what they do.",
+          "simpler_hi": "Method ke naam hi kaam batate hain.",
+          "hints": ["astype = as type.", "drop = remove."],
+          "hints_hi": ["astype = as type.", "drop = hatao."]
+        },
+        {
+          "type": "bug",
+          "question": "This should remove the `day` column, but it's still there. Tap the buggy line.",
+          "question_hi": "Yeh `day` column hatana chahiye, par woh abhi bhi hai. Galat line tap karo.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "lines": ["import pandas as pd", "df = pd.read_csv('cafe.csv')", "df.drop(columns=['day'])", "print(list(df.columns))"],
+          "bugLine": 2,
+          "fixOptions": ["df = df.drop(columns=['day'])", "df.drop('day')", "drop(df, 'day')"],
+          "fixAnswer": 0,
+          "output": "['item', 'category', 'price', 'qty']",
+          "explain": "drop returns a new table; without `df = …` the old one stays the same.",
+          "explain_hi": "drop nayi table deta hai; `df = …` ke bina purani same rehti hai.",
+          "simpler": "Save it with `df =`.",
+          "simpler_hi": "`df =` se save karo.",
+          "hints": ["Same trap as fillna.", "Store the new table."],
+          "hints_hi": ["fillna wala hi jaal.", "Nayi table store karo."]
+        },
+        {
+          "type": "code",
+          "question": "Add a column `revenue` (price × qty) to the café data and a column `big` that is **True** when revenue is **over 30**. Store how many big rows there are in `n_big`.",
+          "question_hi": "Café data mein `revenue` (price × qty) column jodo aur ek `big` column jo revenue **30 se zyada** ho toh **True** ho. Kitni big rows hain, `n_big` mein rakho.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ndf['revenue'] = df['price'] * df['qty']\ndf['big'] = df['revenue'] > 30\nn_big = df['big'].sum()\nprint(n_big)",
+          "tests": {
+            "output": "3",
+            "asserts": [
+              { "code": "abs(df['revenue'].sum() - 242.5) < 1e-9", "msg": "revenue should be price × qty.", "msg_hi": "revenue price × qty hona chahiye." },
+              { "code": "list(df['big']) == [True, False, False, True, False, False, False, True, False]", "msg": "big should be revenue > 30.", "msg_hi": "big revenue > 30 hona chahiye." },
+              { "code": "n_big == 3", "msg": "`n_big` should be 3.", "msg_hi": "`n_big` 3 hona chahiye." }
+            ]
+          },
+          "explain": "A comparison also makes a column (of True/False), and summing it counts the Trues: the three Latte rows.",
+          "explain_hi": "Comparison bhi (True/False ka) column banata hai, aur sum karne se Trues gine jaate hain: teen Latte rows.",
+          "simpler": "revenue = price * qty; big = revenue > 30; count with sum().",
+          "simpler_hi": "revenue = price * qty; big = revenue > 30; sum() se gino.",
+          "hints": ["df['big'] = df['revenue'] > 30", "n_big = df['big'].sum()"],
+          "hints_hi": ["df['big'] = df['revenue'] > 30", "n_big = df['big'].sum()"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🧾 Tidy the shop table: fill missing qty with 0 and make it whole numbers, add `revenue` = price × qty, drop the `order_id` column, and store the **total revenue** in `total`.",
+        "intro_hi": "🧾 Shop table saaf karo: khaali qty ko 0 se bharo aur poore numbers banao, `revenue` = price × qty jodo, `order_id` column hatao, aur **kul revenue** `total` mein rakho.",
+        "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\ndf['qty'] = df['qty'].fillna(0).astype(int)\ndf['revenue'] = df['price'] * df['qty']\ndf = df.drop(columns=['order_id'])\ntotal = df['revenue'].sum()\nprint(total)",
+        "tests": {
+          "output": "89.5",
+          "asserts": [
+            { "code": "'order_id' not in df.columns", "msg": "Drop the order_id column (and store the result).", "msg_hi": "order_id column hatao (aur result store karo)." },
+            { "code": "df['qty'].tolist() == [4, 10, 0, 1, 5, 2, 3, 2]", "msg": "qty should be whole numbers with the gap as 0.", "msg_hi": "qty poore numbers ho aur gap 0 ho." },
+            { "code": "abs(total - 89.5) < 1e-9", "msg": "`total` should be 89.5.", "msg_hi": "`total` 89.5 hona chahiye." }
+          ]
+        },
+        "explain": "fillna(0).astype(int), then price × qty, then drop. 10 + 10 + 0 + 15 + 5 + 12 + 7.5 + 30 = 89.5.",
+        "explain_hi": "fillna(0).astype(int), phir price × qty, phir drop. 10 + 10 + 0 + 15 + 5 + 12 + 7.5 + 30 = 89.5.",
+        "simpler": "Four lines, one per step.",
+        "simpler_hi": "Chaar lines, har step ki ek.",
+        "hints": ["df['qty'] = df['qty'].fillna(0).astype(int)", "df['revenue'] = df['price'] * df['qty'], df = df.drop(columns=['order_id']), total = df['revenue'].sum()"],
+        "hints_hi": ["df['qty'] = df['qty'].fillna(0).astype(int)", "df['revenue'] = df['price'] * df['qty'], df = df.drop(columns=['order_id']), total = df['revenue'].sum()"]
+      },
+      "recap": [
+        "`df['new'] = df['a'] * df['b']` makes a new column, row by row, no loop.",
+        "`rename(columns={...})` and `drop(columns=[...])` return a new table: store it!",
+        "`astype(int)` / `astype(str)` change the type (fill gaps before making ints)."
+      ],
+      "recap_hi": [
+        "`df['new'] = df['a'] * df['b']` naya column banata hai, row by row, bina loop.",
+        "`rename(columns={...})` aur `drop(columns=[...])` nayi table dete hain: store karo!",
+        "`astype(int)` / `astype(str)` type badalte hain (int banane se pehle gaps bharo)."
+      ]
+    },
+    {
+      "id": "pd-text",
+      "title": "Text & mapping",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🔤",
+        "title": "\" ana \", \"ANA\", \"Ana\"",
+        "title_hi": "\" ana \", \"ANA\", \"Ana\"",
+        "text": "People type names in messy ways. To pandas, \" ana \" and \"Ana\" are different people! Let's clean text and translate codes into words.",
+        "text_hi": "Log naam messy tareeke se type karte hain. pandas ke liye \" ana \" aur \"Ana\" alag log hain! Chalo text saaf karein aur codes ko shabdon mein badlein."
+      },
+      "learn": [
+        {
+          "title": "The .str toolbox",
+          "title_hi": ".str toolbox",
+          "text": "Text columns have a `.str` toolbox with the string methods you know: `.str.strip()` removes spaces at the ends, `.str.lower()`, `.str.upper()` and `.str.title()` change capitals. You can chain them.",
+          "text_hi": "Text columns ke paas `.str` toolbox hai jisme tumhare jaane-pehchaane string methods hain: `.str.strip()` kinaaron ke spaces hatata hai, `.str.lower()`, `.str.upper()` aur `.str.title()` capitals badalte hain. Inhe chain kar sakte ho.",
+          "code": "import pandas as pd\n\nnames = pd.Series([' ana ', 'BEN', 'cy'])\nprint(names.str.strip().str.title().tolist())",
+          "output": "['Ana', 'Ben', 'Cy']"
+        },
+        {
+          "title": "Searching text",
+          "title_hi": "Text mein dhoondhna",
+          "text": "`df['item'].str.contains('Latte')` gives True where the text appears, so you can filter with it. `.str.startswith('C')` checks the beginning, like SQL `LIKE 'C%'`.",
+          "text_hi": "`df['item'].str.contains('Latte')` jahan text mile wahan True deta hai, toh isse filter kar sakte ho. `.str.startswith('C')` shuruaat check karta hai, SQL `LIKE 'C%'` jaisa."
+        },
+        {
+          "title": "map and apply",
+          "title_hi": "map aur apply",
+          "text": "`.map(dict)` translates values: `df['day'].map({'Mon': 'Monday', ...})`. `.apply(func)` runs **your own function** on every value, e.g. a function that turns a score into a grade.",
+          "text_hi": "`.map(dict)` values ko translate karta hai: `df['day'].map({'Mon': 'Monday', ...})`. `.apply(func)` har value pe **tumhara apna function** chalata hai, jaise score ko grade mein badalne wala function.",
+          "code": "import pandas as pd\n\ndef grade(score):\n    if score >= 80:\n        return 'A'\n    return 'B'\n\nscores = pd.Series([91, 72, 85])\nprint(scores.apply(grade).tolist())",
+          "output": "['A', 'B', 'A']"
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ns = pd.Series(['  Tea', 'LATTE '])\nprint(s.str.strip().str.lower().tolist())",
+          "options": ["['tea', 'latte']", "['  tea', 'latte ']", "['Tea', 'Latte']", "['TEA', 'LATTE']"],
+          "answer": 0,
+          "explain": "strip removes the outer spaces, then lower makes everything small letters.",
+          "explain_hi": "strip bahar ke spaces hatata hai, phir lower sab chhote letters banata hai.",
+          "simpler": "No spaces, all lowercase.",
+          "simpler_hi": "Spaces nahi, sab lowercase.",
+          "hints": ["Step 1: strip.", "Step 2: lower."],
+          "hints_hi": ["Step 1: strip.", "Step 2: lower."]
+        },
+        {
+          "type": "fill",
+          "question": "Count the café rows whose item **starts with 'C'**.",
+          "question_hi": "Café ki woh rows gino jinka item **'C' se shuru** hota hai.",
+          "code": "import pandas as pd\ndf = pd.read_csv('cafe.csv')\nprint(df['item'].str.___('C').sum())",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["startswith", "contains", "lower", "strip"],
+          "answers": ["startswith"],
+          "output": "2",
+          "explain": "Two Croissant rows start with C. Summing True/False counts them.",
+          "explain_hi": "Do Croissant rows C se shuru hoti hain. True/False ka sum unhe ginta hai.",
+          "simpler": "starts-with C?",
+          "simpler_hi": "C se shuru (starts-with)?",
+          "hints": ["It checks the beginning.", "Card 2."],
+          "hints_hi": ["Shuruaat check karta hai.", "Card 2."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndays = pd.Series(['Mon', 'Sat', 'Sun'])\nkind = days.map({'Mon': 'weekday', 'Sat': 'weekend', 'Sun': 'weekend'})\nprint((kind == 'weekend').sum())",
+          "options": ["2", "1", "3", "0"],
+          "answer": 0,
+          "explain": "map turns Sat and Sun into 'weekend', so 2.",
+          "explain_hi": "map Sat aur Sun ko 'weekend' banata hai, toh 2.",
+          "simpler": "Look each day up in the dictionary.",
+          "simpler_hi": "Har din dictionary mein dekho.",
+          "hints": ["map uses the dictionary.", "Count the weekends."],
+          "hints_hi": ["map dictionary use karta hai.", "Weekends gino."]
+        },
+        {
+          "type": "match",
+          "question": "Match each tool with its job.",
+          "question_hi": "Har tool ko uske kaam se milao.",
+          "pairs": [
+            [".str.strip()", "remove spaces at the ends"],
+            [".str.contains('x')", "True if the text has x"],
+            [".map({...})", "translate values with a dictionary"],
+            [".apply(func)", "run my own function on every value"]
+          ],
+          "explain": "strip cleans, contains searches, map translates, apply runs a function.",
+          "explain_hi": "strip saaf karta hai, contains dhoondhta hai, map translate karta hai, apply function chalata hai.",
+          "simpler": "map = dictionary, apply = function.",
+          "simpler_hi": "map = dictionary, apply = function.",
+          "hints": ["map needs a dict.", "apply needs a function."],
+          "hints_hi": ["map ko dict chahiye.", "apply ko function chahiye."]
+        },
+        {
+          "type": "code",
+          "question": "Clean the customer names: strip spaces and use title case. Store the cleaned column back into `df['name']` and the number of **different** names in `n_people` (use `.nunique()`).",
+          "question_hi": "Customer names saaf karo: spaces hatao aur title case karo. Saaf column wapas `df['name']` mein aur **alag** naamon ki ginti `n_people` mein rakho (`.nunique()` use karo).",
+          "starter": "import pandas as pd\n\ndf = pd.DataFrame({'name': [' ana', 'Ana ', 'BEN', 'ben', 'Cy']})\n",
+          "solution": "import pandas as pd\n\ndf = pd.DataFrame({'name': [' ana', 'Ana ', 'BEN', 'ben', 'Cy']})\ndf['name'] = df['name'].str.strip().str.title()\nn_people = df['name'].nunique()\nprint(df['name'].tolist(), n_people)",
+          "tests": {
+            "asserts": [
+              { "code": "df['name'].tolist() == ['Ana', 'Ana', 'Ben', 'Ben', 'Cy']", "msg": "Names should become Ana, Ana, Ben, Ben, Cy.", "msg_hi": "Naam Ana, Ana, Ben, Ben, Cy bane chahiye." },
+              { "code": "n_people == 3", "msg": "`n_people` should be 3.", "msg_hi": "`n_people` 3 hona chahiye." }
+            ]
+          },
+          "explain": "Before cleaning, pandas saw 5 different names. After strip + title there are only 3 real people.",
+          "explain_hi": "Safaai se pehle pandas 5 alag naam dekhta tha. strip + title ke baad sirf 3 asli log hain.",
+          "simpler": "Chain .str.strip().str.title(), then nunique().",
+          "simpler_hi": ".str.strip().str.title() chain karo, phir nunique().",
+          "hints": ["df['name'] = df['name'].str.strip().str.title()", "n_people = df['name'].nunique()"],
+          "hints_hi": ["df['name'] = df['name'].str.strip().str.title()", "n_people = df['name'].nunique()"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🎓 Turn exam scores into grades. Write `grade(score)`: **'A'** for 80+, **'B'** for 65–79, otherwise **'C'**. Add a column `grade` with `.apply(grade)` and store how many A's there are in `n_a`.",
+        "intro_hi": "🎓 Exam scores ko grades mein badlo. `grade(score)` likho: 80+ pe **'A'**, 65–79 pe **'B'**, warna **'C'**. `.apply(grade)` se `grade` column jodo aur kitne A hain, `n_a` mein rakho.",
+        "files": { "grades.csv": "name,score\nAna,78\nBen,91\nCy,65\nDev,88\nEla,95\nFin,52\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('grades.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('grades.csv')\n\ndef grade(score):\n    if score >= 80:\n        return 'A'\n    elif score >= 65:\n        return 'B'\n    return 'C'\n\ndf['grade'] = df['score'].apply(grade)\nn_a = (df['grade'] == 'A').sum()\nprint(df)",
+        "tests": {
+          "asserts": [
+            { "code": "df['grade'].tolist() == ['B', 'A', 'B', 'A', 'A', 'C']", "msg": "Grades should be B, A, B, A, A, C. Check 65 (B) and 52 (C).", "msg_hi": "Grades B, A, B, A, A, C hone chahiye. 65 (B) aur 52 (C) check karo." },
+            { "code": "n_a == 3", "msg": "`n_a` should be 3.", "msg_hi": "`n_a` 3 hona chahiye." }
+          ]
+        },
+        "explain": "Your function decides one score; apply runs it on every row. 91, 88 and 95 get an A.",
+        "explain_hi": "Tumhara function ek score decide karta hai; apply use har row pe chalata hai. 91, 88 aur 95 ko A.",
+        "simpler": "Write the if/elif function first, then apply it.",
+        "simpler_hi": "Pehle if/elif function likho, phir apply.",
+        "hints": ["def grade(score): if score >= 80: return 'A' elif score >= 65: return 'B' … return 'C'", "df['grade'] = df['score'].apply(grade) and n_a = (df['grade'] == 'A').sum()"],
+        "hints_hi": ["def grade(score): if score >= 80: return 'A' elif score >= 65: return 'B' … return 'C'", "df['grade'] = df['score'].apply(grade) aur n_a = (df['grade'] == 'A').sum()"]
+      },
+      "recap": [
+        "Text columns have `.str`: strip, lower, upper, title, contains, startswith.",
+        "`.map(dict)` translates values; `.apply(func)` runs your own function on each value.",
+        "Clean text **before** counting or grouping, or one person looks like many."
+      ],
+      "recap_hi": [
+        "Text columns ke paas `.str` hai: strip, lower, upper, title, contains, startswith.",
+        "`.map(dict)` values translate karta hai; `.apply(func)` har value pe tumhara function chalata hai.",
+        "Ginne ya group karne se **pehle** text saaf karo, warna ek insaan kai lagta hai."
+      ]
+    },
+    {
+      "id": "pd-groupby",
+      "title": "Group & summarise",
+      "minutes": 6,
+      "hook": {
+        "emoji": "📊",
+        "title": "Totals per group",
+        "title_hi": "Har group ka total",
+        "text": "\"How much did we sell per category? Per day?\" In SQL that's `GROUP BY`. In pandas it's `groupby`, and it's just as powerful.",
+        "text_hi": "\"Har category mein kitna bika? Har din?\" SQL mein yeh `GROUP BY` hai. pandas mein `groupby`, aur yeh utna hi powerful hai."
+      },
+      "learn": [
+        {
+          "title": "groupby → column → sum",
+          "title_hi": "groupby → column → sum",
+          "text": "`df.groupby('category')['qty'].sum()` splits the rows into groups by category, takes qty, and adds it up per group. The group names become the index.",
+          "text_hi": "`df.groupby('category')['qty'].sum()` rows ko category se groups mein baant-ta hai, qty leta hai, aur har group ka jod karta hai. Group ke naam index ban jaate hain.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.groupby('category')['qty'].sum())",
+          "output": "category\ncoffee    47\nfood      23\ntea       13\nName: qty, dtype: int64",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "Several summaries: agg",
+          "title_hi": "Kai summaries: agg",
+          "text": "`.agg(['sum', 'mean', 'count'])` gives several numbers per group at once, as columns. Other options: 'min', 'max', 'median'.",
+          "text_hi": "`.agg(['sum', 'mean', 'count'])` har group ke kai numbers ek saath deta hai, columns ki tarah. Aur options: 'min', 'max', 'median'.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.groupby('day')['qty'].agg(['sum', 'count']))",
+          "output": "     sum  count\nday            \nMon   30      3\nTue   27      3\nWed   26      3",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "Counting: value_counts",
+          "title_hi": "Ginti: value_counts",
+          "text": "`df['item'].value_counts()` counts how often each value appears, biggest first. It's the quick way to answer \"what is most common?\".",
+          "text_hi": "`df['item'].value_counts()` ginta hai har value kitni baar aati hai, sabse zyada pehle. \"Sabse common kya hai?\" ka jaldi jawab.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ncounts = df['item'].value_counts()\nprint(counts.index[0], counts.iloc[0])",
+          "output": "Latte 3",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ntotals = df.groupby('day')['qty'].sum()\nprint(totals['Mon'])",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["30", "12", "27", "3"],
+          "answer": 0,
+          "explain": "Monday's rows: 12 + 8 + 10 = 30. The result's index is the day, so totals['Mon'] works.",
+          "explain_hi": "Monday ki rows: 12 + 8 + 10 = 30. Result ka index din hai, toh totals['Mon'] chalta hai.",
+          "simpler": "Add up Monday's qty.",
+          "simpler_hi": "Monday ki qty jodo.",
+          "hints": ["Mon has 3 rows.", "12 + 8 + 10"],
+          "hints_hi": ["Mon ki 3 rows hain.", "12 + 8 + 10"]
+        },
+        {
+          "type": "mcq",
+          "question": "Which pandas line matches this SQL?\n`SELECT category, AVG(price) FROM cafe GROUP BY category`",
+          "question_hi": "Kaunsi pandas line is SQL se match karti hai?\n`SELECT category, AVG(price) FROM cafe GROUP BY category`",
+          "options": ["df.groupby('category')['price'].mean()", "df.groupby('price')['category'].mean()", "df['price'].mean()", "df.groupby('category').count()"],
+          "answer": 0,
+          "explain": "Group by category, take price, average (mean) per group.",
+          "explain_hi": "category se group, price lo, har group ka average (mean).",
+          "simpler": "GROUP BY → groupby, AVG → mean.",
+          "simpler_hi": "GROUP BY → groupby, AVG → mean.",
+          "hints": ["What do we group by?", "AVG in pandas is mean."],
+          "hints_hi": ["Kis se group kar rahe hain?", "pandas mein AVG = mean."]
+        },
+        {
+          "type": "arrange",
+          "question": "Arrange the lines to print the **revenue per category**.",
+          "question_hi": "**Har category ka revenue** print karne ke liye lines lagao.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "lines": ["import pandas as pd", "df = pd.read_csv('cafe.csv')", "df['revenue'] = df['price'] * df['qty']", "print(df.groupby('category')['revenue'].sum())"],
+          "output": "category\ncoffee    155.5\nfood       61.0\ntea        26.0\nName: revenue, dtype: float64",
+          "explain": "You need the revenue column before you can group it.",
+          "explain_hi": "Group karne se pehle revenue column chahiye.",
+          "simpler": "Read → make revenue → group.",
+          "simpler_hi": "Padho → revenue banao → group.",
+          "hints": ["Import and read first.", "Create revenue before groupby."],
+          "hints_hi": ["Pehle import aur padho.", "groupby se pehle revenue banao."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df['category'].value_counts().index[0])",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["coffee", "food", "tea", "Latte"],
+          "answer": 0,
+          "explain": "coffee appears 4 times, food 3, tea 2. value_counts puts the biggest first.",
+          "explain_hi": "coffee 4 baar, food 3, tea 2. value_counts sabse bada pehle rakhta hai.",
+          "simpler": "Most common category.",
+          "simpler_hi": "Sabse common category.",
+          "hints": ["Count rows per category.", "index[0] = the top one."],
+          "hints_hi": ["Har category ki rows gino.", "index[0] = sabse upar wala."]
+        },
+        {
+          "type": "code",
+          "question": "Per **category**, store the **average price** in `avg_price` (a Series) and the **number of rows** in `n_rows` (use `.count()` or `.size()`).",
+          "question_hi": "Har **category** ke liye **average price** `avg_price` (Series) mein aur **rows ki ginti** `n_rows` mein rakho (`.count()` ya `.size()` use karo).",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\navg_price = df.groupby('category')['price'].mean()\nn_rows = df.groupby('category')['price'].count()\nprint(avg_price)\nprint(n_rows)",
+          "tests": {
+            "asserts": [
+              { "code": "abs(avg_price['coffee'] - 3.25) < 1e-9 and abs(avg_price['tea'] - 2.0) < 1e-9", "msg": "avg_price: coffee 3.25, food 2.67, tea 2.0.", "msg_hi": "avg_price: coffee 3.25, food 2.67, tea 2.0." },
+              { "code": "dict(n_rows) == {'coffee': 4, 'food': 3, 'tea': 2}", "msg": "n_rows: coffee 4, food 3, tea 2.", "msg_hi": "n_rows: coffee 4, food 3, tea 2." }
+            ]
+          },
+          "explain": "Same groupby, two different summaries: mean() and count().",
+          "explain_hi": "Same groupby, do alag summaries: mean() aur count().",
+          "simpler": "groupby('category')['price'] then .mean() / .count().",
+          "simpler_hi": "groupby('category')['price'] phir .mean() / .count().",
+          "hints": ["avg_price = df.groupby('category')['price'].mean()", "n_rows = df.groupby('category')['price'].count()"],
+          "hints_hi": ["avg_price = df.groupby('category')['price'].mean()", "n_rows = df.groupby('category')['price'].count()"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📅 Which day earned the most? Add `revenue` (price × qty), make `per_day` = revenue summed per day, and store the best day's name in `best_day` (hint: `.idxmax()` gives the label of the biggest value).",
+        "intro_hi": "📅 Kis din sabse zyada kamaai hui? `revenue` (price × qty) jodo, `per_day` = har din ka revenue sum banao, aur best din ka naam `best_day` mein rakho (hint: `.idxmax()` sabse badi value ka label deta hai).",
+        "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ndf['revenue'] = df['price'] * df['qty']\nper_day = df.groupby('day')['revenue'].sum()\nbest_day = per_day.idxmax()\nprint(per_day)\nprint(best_day)",
+        "tests": {
+          "asserts": [
+            { "code": "dict(per_day) == {'Mon': 83.0, 'Tue': 83.5, 'Wed': 76.0}", "msg": "per_day should be Mon 83.0, Tue 83.5, Wed 76.0.", "msg_hi": "per_day Mon 83.0, Tue 83.5, Wed 76.0 hona chahiye." },
+            { "code": "best_day == 'Tue'", "msg": "`best_day` should be 'Tue' (just ahead of Monday!).", "msg_hi": "`best_day` 'Tue' hona chahiye (Monday se thoda aage!)." }
+          ]
+        },
+        "explain": "Mon 42 + 16 + 25 = 83, Tue 52.5 + 10 + 21 = 83.5, Wed 22.5 + 38.5 + 15 = 76. Tuesday wins by 50 cents.",
+        "explain_hi": "Mon 42 + 16 + 25 = 83, Tue 52.5 + 10 + 21 = 83.5, Wed 22.5 + 38.5 + 15 = 76. Tuesday 50 cent se jeeta.",
+        "simpler": "revenue → groupby('day') → idxmax().",
+        "simpler_hi": "revenue → groupby('day') → idxmax().",
+        "hints": ["per_day = df.groupby('day')['revenue'].sum()", "best_day = per_day.idxmax()"],
+        "hints_hi": ["per_day = df.groupby('day')['revenue'].sum()", "best_day = per_day.idxmax()"]
+      },
+      "recap": [
+        "`df.groupby('g')['col'].sum()` = SQL `GROUP BY g` with `SUM(col)`.",
+        "`.agg(['sum', 'mean', 'count'])` gives several summaries per group.",
+        "`value_counts()` counts each value; `idxmax()` gives the label of the biggest."
+      ],
+      "recap_hi": [
+        "`df.groupby('g')['col'].sum()` = SQL `GROUP BY g` aur `SUM(col)`.",
+        "`.agg(['sum', 'mean', 'count'])` har group ki kai summaries deta hai.",
+        "`value_counts()` har value ginta hai; `idxmax()` sabse bade ka label deta hai."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "🛒",
+    "title": "Shop sales report",
+    "title_hi": "Shop sales report",
+    "story": "The campus shop's sales file is messy: missing numbers, missing cities. 🛒 Clean it and build the report the manager wants.",
+    "story_hi": "Campus shop ki sales file messy hai: missing numbers, missing cities. 🛒 Ise saaf karo aur manager ki report banao.",
+    "tasks": [
+      {
+        "type": "mcq",
+        "intro": "One order has **no qty**. The manager says: \"If it's empty, nothing was sold.\" What should you do?",
+        "intro_hi": "Ek order ki **qty nahi** hai. Manager kehta hai: \"Khaali hai toh kuch nahi bika.\" Kya karoge?",
+        "options": ["Fill it with 0", "Drop every row with a gap", "Fill it with the mean qty", "Leave it; NaN is fine"],
+        "answer": 0,
+        "explain": "The manager told you what an empty qty means: 0 sold. Dropping would also throw away good data like the city.",
+        "explain_hi": "Manager ne bataya khaali qty ka matlab: 0 bika. Drop karne se city jaisa achha data bhi chala jaata.",
+        "simpler": "Empty = 0 here.",
+        "simpler_hi": "Yahan khaali = 0.",
+        "hints": ["What did the manager say?", "fillna(0)."],
+        "hints_hi": ["Manager ne kya kaha?", "fillna(0)."]
+      },
+      {
+        "type": "code",
+        "intro": "Clean it: fill qty with 0 and city with 'Unknown', add `revenue` = price × qty. Then store the revenue per **category** in `report`.",
+        "intro_hi": "Saaf karo: qty ko 0 se aur city ko 'Unknown' se bharo, `revenue` = price × qty jodo. Phir har **category** ka revenue `report` mein rakho.",
+        "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\ndf['qty'] = df['qty'].fillna(0)\ndf['city'] = df['city'].fillna('Unknown')\ndf['revenue'] = df['price'] * df['qty']\nreport = df.groupby('category')['revenue'].sum()\nprint(report)",
+        "tests": {
+          "asserts": [
+            { "code": "df['city'].isna().sum() == 0 and df['qty'].isna().sum() == 0", "msg": "Fill both gaps (qty with 0, city with 'Unknown').", "msg_hi": "Dono gaps bharo (qty 0 se, city 'Unknown' se)." },
+            { "code": "dict(report) == {'home': 45.0, 'kitchen': 12.0, 'stationery': 32.5}", "msg": "report should be home 45.0, kitchen 12.0, stationery 32.5.", "msg_hi": "report home 45.0, kitchen 12.0, stationery 32.5 hona chahiye." }
+          ]
+        },
+        "explain": "Clean → new column → groupby. Home (lamps) earns the most even though stationery has the most orders.",
+        "explain_hi": "Saaf → naya column → groupby. Stationery ke sabse zyada orders hain, phir bhi home (lamps) sabse zyada kamaata hai.",
+        "simpler": "Two fillna, one revenue, one groupby.",
+        "simpler_hi": "Do fillna, ek revenue, ek groupby.",
+        "hints": ["df['qty'] = df['qty'].fillna(0) and df['city'] = df['city'].fillna('Unknown')", "df['revenue'] = df['price'] * df['qty']; report = df.groupby('category')['revenue'].sum()"],
+        "hints_hi": ["df['qty'] = df['qty'].fillna(0) aur df['city'] = df['city'].fillna('Unknown')", "df['revenue'] = df['price'] * df['qty']; report = df.groupby('category')['revenue'].sum()"]
+      },
+      {
+        "type": "code",
+        "intro": "Last question: which **customer** spent the most in total? Store the revenue per customer in `per_customer` and the top customer's name in `top_customer`.",
+        "intro_hi": "Aakhri sawaal: kis **customer** ne kul sabse zyada kharch kiya? Har customer ka revenue `per_customer` mein aur top customer ka naam `top_customer` mein rakho.",
+        "files": { "shop.csv": "order_id,customer,product,category,price,qty,city\n1,Ana,Notebook,stationery,2.5,4,Delft\n2,Ben,Pen,stationery,1.0,10,\n3,Cy,Mug,kitchen,6.0,,Leiden\n4,Ana,Lamp,home,15.0,1,Delft\n5,Dev,Pen,stationery,1.0,5,Utrecht\n6,Ben,Mug,kitchen,6.0,2,Utrecht\n7,Ela,Notebook,stationery,2.5,3,\n8,Cy,Lamp,home,15.0,2,Leiden\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\ndf['qty'] = df['qty'].fillna(0)\ndf['revenue'] = df['price'] * df['qty']\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('shop.csv')\ndf['qty'] = df['qty'].fillna(0)\ndf['revenue'] = df['price'] * df['qty']\nper_customer = df.groupby('customer')['revenue'].sum()\ntop_customer = per_customer.idxmax()\nprint(per_customer)\nprint(top_customer)",
+        "tests": {
+          "asserts": [
+            { "code": "dict(per_customer) == {'Ana': 25.0, 'Ben': 22.0, 'Cy': 30.0, 'Dev': 5.0, 'Ela': 7.5}", "msg": "per_customer: Ana 25, Ben 22, Cy 30, Dev 5, Ela 7.5.", "msg_hi": "per_customer: Ana 25, Ben 22, Cy 30, Dev 5, Ela 7.5." },
+            { "code": "top_customer == 'Cy'", "msg": "`top_customer` should be 'Cy'.", "msg_hi": "`top_customer` 'Cy' hona chahiye." }
+          ]
+        },
+        "explain": "Cy bought 2 lamps (30) and a mug with no qty (0): 30 in total, the most. 🎉",
+        "explain_hi": "Cy ne 2 lamps (30) aur bina qty ka mug (0) liya: kul 30, sabse zyada. 🎉",
+        "simpler": "groupby('customer') then idxmax().",
+        "simpler_hi": "groupby('customer') phir idxmax().",
+        "hints": ["per_customer = df.groupby('customer')['revenue'].sum()", "top_customer = per_customer.idxmax()"],
+        "hints_hi": ["per_customer = df.groupby('customer')['revenue'].sum()", "top_customer = per_customer.idxmax()"]
+      }
+    ]
+  }
+}

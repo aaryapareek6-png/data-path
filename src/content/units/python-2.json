@@ -1,0 +1,756 @@
+{
+  "id": "python-2",
+  "track": "python",
+  "title": "Decisions & Lists",
+  "title_hi": "Faisle aur Lists",
+  "subtitle": "Make choices, store many things, repeat work",
+  "subtitle_hi": "Faisle lo, kai cheezein rakho, kaam repeat karo",
+  "lessons": [
+    {
+      "id": "py-if",
+      "title": "if / elif / else",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🚦",
+        "title": "Programs that make choices",
+        "title_hi": "Programs jo faisle lete hain",
+        "text": "Your phone shows \"Low battery!\" only when the battery is low. A shop gives a discount only if you spend enough. Programs make choices all the time. In Python, choices start with `if`.",
+        "text_hi": "Phone \"Low battery!\" sirf tab dikhata hai jab battery kam ho. Shop discount sirf tab deti hai jab tum kaafi kharch karo. Programs hamesha faisle lete hain. Python mein faisle `if` se shuru hote hain."
+      },
+      "learn": [
+        {
+          "title": "Comparing gives True or False",
+          "title_hi": "Compare karne se True ya False milta hai",
+          "text": "You can compare values with `>` `<` `>=` `<=` `==` and `!=`. The answer is always `True` or `False`. Careful: `==` asks \"is it equal?\", while `=` puts a value in a box.",
+          "text_hi": "Values ko `>` `<` `>=` `<=` `==` aur `!=` se compare kar sakte ho. Jawab hamesha `True` ya `False` hota hai. Dhyan do: `==` poochta hai \"kya barabar hai?\", jabki `=` dabbe mein value daalta hai.",
+          "code": "print(5 > 3)\nprint(4 == 5)\nprint(4 != 5)",
+          "output": "True\nFalse\nTrue"
+        },
+        {
+          "title": "if: do it only when True",
+          "title_hi": "if: sirf True hone pe karo",
+          "text": "`if` runs some lines only when the condition is `True`. End the `if` line with a colon `:`. The lines that belong to it start with 4 spaces, called **indentation**.",
+          "text_hi": "`if` kuch lines sirf tab chalata hai jab condition `True` ho. `if` wali line colon `:` pe khatam karo. Uske andar ki lines 4 spaces se shuru hoti hain, ise **indentation** kehte hain.",
+          "code": "battery = 15\nif battery < 20:\n    print(\"Low battery!\")\nprint(\"Done\")",
+          "output": "Low battery!\nDone"
+        },
+        {
+          "title": "else: otherwise",
+          "title_hi": "else: warna",
+          "text": "`else` runs when the `if` condition is `False`. Exactly one of the two parts runs, never both.",
+          "text_hi": "`else` tab chalta hai jab `if` ki condition `False` ho. Do mein se sirf ek hissa chalta hai, dono kabhi nahi.",
+          "code": "temperature = 12\nif temperature > 20:\n    print(\"T-shirt weather\")\nelse:\n    print(\"Take a jacket\")",
+          "output": "Take a jacket"
+        },
+        {
+          "title": "elif: more choices",
+          "title_hi": "elif: aur choices",
+          "text": "`elif` (short for \"else if\") checks another condition. Python checks from top to bottom and runs only the **first** part that is True.",
+          "text_hi": "`elif` (\"else if\" ka chhota roop) ek aur condition check karta hai. Python upar se neeche check karta hai aur sirf **pehla** True hissa chalata hai.",
+          "code": "score = 75\nif score >= 90:\n    print(\"Excellent\")\nelif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+          "output": "Pass"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `==` do?",
+          "question_hi": "`==` kya karta hai?",
+          "options": ["Asks if two values are equal", "Puts a value into a box", "Adds two numbers", "Makes text"],
+          "answer": 0,
+          "explain": "`==` compares and gives True or False. One `=` would put a value in a box instead.",
+          "explain_hi": "`==` compare karke True ya False deta hai. Ek `=` dabbe mein value daalta hai.",
+          "simpler": "One = means \"put in\". Two == means \"are they the same?\"",
+          "simpler_hi": "Ek = matlab \"andar daalo\". Do == matlab \"kya same hain?\"",
+          "hints": ["It's a question, not an action.", "Two equals signs = compare."],
+          "hints_hi": ["Yeh sawaal hai, kaam nahi.", "Do equals sign = compare."]
+        },
+        {
+          "type": "predict",
+          "code": "age = 17\nprint(age >= 18)",
+          "options": ["False", "True", "17", "18"],
+          "answer": 0,
+          "explain": "17 is not greater than or equal to 18, so the answer is False.",
+          "explain_hi": "17, 18 se bada ya barabar nahi hai, toh jawab False.",
+          "simpler": "Is 17 at least 18? No → False.",
+          "simpler_hi": "Kya 17 kam se kam 18 hai? Nahi → False.",
+          "hints": [">= means \"at least\".", "Is 17 at least 18?"],
+          "hints_hi": [">= matlab \"kam se kam\".", "Kya 17 kam se kam 18 hai?"]
+        },
+        {
+          "type": "fill",
+          "question": "Show **Charge your phone** when the battery is **below** 20.",
+          "question_hi": "Battery 20 se **kam** ho toh **Charge your phone** dikhao.",
+          "code": "battery = 10\nif battery ___ 20:\n    print(\"Charge your phone\")",
+          "options": ["<", ">", "=", "=="],
+          "answers": ["<"],
+          "output": "Charge your phone",
+          "explain": "`<` means \"less than\". 10 < 20 is True, so the message shows.",
+          "explain_hi": "`<` matlab \"se kam\". 10 < 20 True hai, toh message dikhta hai.",
+          "simpler": "The sign's open mouth eats the bigger number: 10 < 20.",
+          "simpler_hi": "Sign ka khula munh bade number ko khaata hai: 10 < 20.",
+          "hints": ["\"Below\" means less than.", "The less-than sign: <"],
+          "hints_hi": ["\"Kam\" matlab less than.", "Less-than sign: <"]
+        },
+        {
+          "type": "predict",
+          "code": "temperature = 25\nif temperature > 20:\n    print(\"T-shirt\")\nelse:\n    print(\"Jacket\")",
+          "options": ["T-shirt", "Jacket", "T-shirt\nJacket", "Nothing"],
+          "answer": 0,
+          "explain": "25 > 20 is True, so only the `if` part runs. The `else` part is skipped.",
+          "explain_hi": "25 > 20 True hai, toh sirf `if` wala hissa chalta hai. `else` skip.",
+          "simpler": "Only one side of if/else ever runs.",
+          "simpler_hi": "if/else mein sirf ek hi taraf chalti hai.",
+          "hints": ["Is 25 > 20?", "If True, else is skipped."],
+          "hints_hi": ["Kya 25 > 20?", "True hai toh else skip."]
+        },
+        {
+          "type": "arrange",
+          "question": "Show **Adult** if age is 18 or more, otherwise **Not yet**. Mind the spaces at the start!",
+          "question_hi": "Age 18 ya zyada ho toh **Adult**, warna **Not yet** dikhao. Shuru ke spaces dhyan se!",
+          "lines": ["age = 16", "if age >= 18:", "    print(\"Adult\")", "else:", "    print(\"Not yet\")"],
+          "output": "Not yet",
+          "explain": "First the box, then `if` with its indented line, then `else` with its indented line.",
+          "explain_hi": "Pehle dabba, phir `if` aur uski indented line, phir `else` aur uski indented line.",
+          "simpler": "Each indented line goes right under the line with the colon it belongs to.",
+          "simpler_hi": "Har indented line apni colon wali line ke theek neeche jaati hai.",
+          "hints": ["age = 16 comes first.", "Each print sits under its own if / else."],
+          "hints_hi": ["age = 16 sabse pehle.", "Har print apne if / else ke neeche."]
+        },
+        {
+          "type": "bug",
+          "question": "This crashes. Tap the buggy line.",
+          "question_hi": "Yeh crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["score = 100", "if score = 100:", "    print(\"Perfect!\")"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["if score == 100:", "if score = 100", "if score => 100:"],
+          "fixAnswer": 0,
+          "output": "Perfect!",
+          "explain": "To compare, use `==`. A single `=` is only for putting values in boxes.",
+          "explain_hi": "Compare ke liye `==`. Ek `=` sirf dabbe mein value daalne ke liye hai.",
+          "simpler": "if asks a question, so it needs the question sign ==.",
+          "simpler_hi": "if sawaal poochta hai, toh sawaal wala sign == chahiye.",
+          "hints": ["Look at the sign after score.", "Comparing needs two equals signs."],
+          "hints_hi": ["score ke baad ka sign dekho.", "Compare ke liye do equals sign."]
+        },
+        {
+          "type": "code",
+          "question": "`score` = 72. Use `if` and `else`: print **Pass** if the score is 50 or more, otherwise print **Fail**.",
+          "question_hi": "`score` = 72. `if` aur `else` use karo: score 50 ya zyada ho toh **Pass**, warna **Fail** print karo.",
+          "starter": "score = 72\n",
+          "solution": "score = 72\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+          "tests": {
+            "output": "Pass",
+            "mustContain": [
+              { "text": "if", "msg": "Use an if.", "msg_hi": "if use karo." },
+              { "text": "else:", "msg": "Use else: for the Fail part.", "msg_hi": "Fail wale hisse ke liye else: use karo." }
+            ]
+          },
+          "explain": "`if score >= 50:` with an indented `print(\"Pass\")`, then `else:` with an indented `print(\"Fail\")`.",
+          "explain_hi": "`if score >= 50:` aur andar `print(\"Pass\")`, phir `else:` aur andar `print(\"Fail\")`.",
+          "simpler": "Copy the shape of the jacket example: if … : / print / else: / print.",
+          "simpler_hi": "Jacket wale example ka shape copy karo: if … : / print / else: / print.",
+          "hints": ["if score >= 50:", "Indent each print with 4 spaces."],
+          "hints_hi": ["if score >= 50:", "Har print ke aage 4 spaces."]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🔋 Build a battery message. `battery` = 15. If it's more than 50, print **Good**. Else if it's more than 20, print **Okay**. Otherwise print **Charge now!** Use `if`, `elif` and `else`.",
+        "intro_hi": "🔋 Battery message banao. `battery` = 15. 50 se zyada ho toh **Good**. Warna 20 se zyada ho toh **Okay**. Warna **Charge now!** `if`, `elif` aur `else` use karo.",
+        "starter": "battery = 15\n",
+        "solution": "battery = 15\nif battery > 50:\n    print(\"Good\")\nelif battery > 20:\n    print(\"Okay\")\nelse:\n    print(\"Charge now!\")",
+        "tests": {
+          "output": "Charge now!",
+          "mustContain": [{ "text": "elif", "msg": "Use elif for the middle choice.", "msg_hi": "Beech wali choice ke liye elif use karo." }]
+        },
+        "explain": "15 is not > 50 and not > 20, so Python falls through to `else`.",
+        "explain_hi": "15 na 50 se zyada hai na 20 se, toh Python `else` tak pahunchta hai.",
+        "simpler": "Three doors: Good, Okay, Charge now. Python opens the first one that fits.",
+        "simpler_hi": "Teen darwaze: Good, Okay, Charge now. Python pehla fit hone wala kholta hai.",
+        "hints": ["if battery > 50: … elif battery > 20: … else: …", "Each print is indented with 4 spaces."],
+        "hints_hi": ["if battery > 50: … elif battery > 20: … else: …", "Har print 4 spaces andar."]
+      },
+      "recap": [
+        "`> < >= <= == !=` compare values and give True or False.",
+        "`if` runs indented lines only when True. `else` runs otherwise.",
+        "`elif` adds more choices. Only the first True part runs."
+      ],
+      "recap_hi": [
+        "`> < >= <= == !=` compare karke True ya False dete hain.",
+        "`if` andar ki lines sirf True pe chalata hai. Warna `else`.",
+        "`elif` se aur choices. Sirf pehla True hissa chalta hai."
+      ]
+    },
+    {
+      "id": "py-lists",
+      "title": "Lists",
+      "minutes": 5,
+      "hook": {
+        "emoji": "📝",
+        "title": "One box, many things",
+        "title_hi": "Ek dabba, kai cheezein",
+        "text": "Your to-do list, your playlist, your class's test scores… Life is full of lists. Making a new variable for each item would be crazy. Python has **lists** for this.",
+        "text_hi": "To-do list, playlist, class ke test scores… Zindagi lists se bhari hai. Har item ke liye naya variable banana pagalpan hoga. Iske liye Python mein **lists** hain."
+      },
+      "learn": [
+        {
+          "title": "Make a list with [ ]",
+          "title_hi": "[ ] se list banao",
+          "text": "A **list** keeps many values in order, inside square brackets `[ ]`. Separate the items with commas. `print()` shows the whole list, brackets and all.",
+          "text_hi": "**List** kai values ko order mein `[ ]` square brackets ke andar rakhti hai. Items ke beech comma lagao. `print()` poori list dikhata hai, brackets ke saath.",
+          "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits)",
+          "output": "['apple', 'banana', 'cherry']"
+        },
+        {
+          "title": "Counting starts at 0",
+          "title_hi": "Ginti 0 se shuru hoti hai",
+          "text": "Each item has a position number called an **index**. The first item is at index **0**, not 1! Use `list[index]` to get one item.",
+          "text_hi": "Har item ka ek position number hota hai, use **index** kehte hain. Pehla item index **0** pe hai, 1 pe nahi! Ek item lene ke liye `list[index]` likho.",
+          "visual": { "type": "list", "items": ["apple", "banana", "cherry"] },
+          "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])\nprint(fruits[2])",
+          "output": "apple\ncherry"
+        },
+        {
+          "title": "Add and count",
+          "title_hi": "Jodo aur gino",
+          "text": "`.append(item)` adds an item at the end of the list. `len(list)` tells you how many items it has.",
+          "text_hi": "`.append(item)` list ke end mein item jodta hai. `len(list)` batata hai list mein kitne items hain.",
+          "code": "shopping = [\"milk\", \"eggs\"]\nshopping.append(\"bread\")\nprint(shopping)\nprint(len(shopping))",
+          "output": "['milk', 'eggs', 'bread']\n3"
+        },
+        {
+          "title": "Change items and grab the last one",
+          "title_hi": "Items badlo aur aakhri lo",
+          "text": "Put a new value at an index with `=` to change an item. Index `-1` always means the **last** item.",
+          "text_hi": "Kisi index pe `=` se nayi value daalo toh item badal jata hai. Index `-1` ka matlab hamesha **aakhri** item.",
+          "code": "days = [\"Mon\", \"Tue\", \"Wed\"]\ndays[1] = \"Holiday\"\nprint(days)\nprint(days[-1])",
+          "output": "['Mon', 'Holiday', 'Wed']\nWed"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Which line makes a **list**?",
+          "question_hi": "Kaunsi line **list** banati hai?",
+          "options": ["colors = [\"red\", \"blue\"]", "colors = \"red\", \"blue\"", "colors = (red, blue)", "colors = red + blue"],
+          "answer": 0,
+          "monoOptions": true,
+          "explain": "Lists use square brackets `[ ]` with items separated by commas.",
+          "explain_hi": "Lists square brackets `[ ]` use karti hain, items ke beech comma.",
+          "simpler": "Square brackets = list. Remember: [ ] looks like a little shopping basket.",
+          "simpler_hi": "Square brackets = list. [ ] ek chhoti shopping basket jaisa dikhta hai.",
+          "hints": ["Look for the brackets.", "Lists use [ ]."],
+          "hints_hi": ["Brackets dekho.", "Lists [ ] use karti hain."]
+        },
+        {
+          "type": "predict",
+          "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[1])",
+          "options": ["green", "red", "blue", "1"],
+          "answer": 0,
+          "explain": "Index 0 is red, index 1 is **green**. Counting starts at 0!",
+          "explain_hi": "Index 0 red hai, index 1 **green**. Ginti 0 se shuru!",
+          "simpler": "Positions: red = 0, green = 1, blue = 2.",
+          "simpler_hi": "Positions: red = 0, green = 1, blue = 2.",
+          "hints": ["The first item is at index 0.", "So index 1 is the second item."],
+          "hints_hi": ["Pehla item index 0 pe.", "Toh index 1 doosra item hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Add **\"milk\"** to the end of the shopping list.",
+          "question_hi": "Shopping list ke end mein **\"milk\"** jodo.",
+          "code": "shopping = [\"bread\"]\nshopping.___(\"milk\")\nprint(shopping)",
+          "options": ["append", "add", "len", "print"],
+          "answers": ["append"],
+          "output": "['bread', 'milk']",
+          "explain": "`.append()` adds one item to the end of a list.",
+          "explain_hi": "`.append()` list ke end mein ek item jodta hai.",
+          "simpler": "append = \"stick it on the end\".",
+          "simpler_hi": "append = \"end mein chipka do\".",
+          "hints": ["It's the method from card 3.", "a-p-p-e-n-d"],
+          "hints_hi": ["Card 3 wala method.", "a-p-p-e-n-d"]
+        },
+        {
+          "type": "predict",
+          "code": "scores = [8, 6, 9, 7]\nprint(len(scores))",
+          "options": ["4", "3", "30", "9"],
+          "answer": 0,
+          "explain": "`len()` counts items: there are 4 numbers in the list.",
+          "explain_hi": "`len()` items ginta hai: list mein 4 numbers hain.",
+          "simpler": "len doesn't add the numbers. It just counts how many there are.",
+          "simpler_hi": "len numbers ko jodta nahi. Bas ginta hai kitne hain.",
+          "hints": ["len counts, it doesn't add.", "Count the commas + 1."],
+          "hints_hi": ["len ginta hai, jodta nahi.", "Commas gino + 1."]
+        },
+        {
+          "type": "bug",
+          "question": "This should show the **last** day, but it crashes. Tap the buggy line.",
+          "question_hi": "Yeh **aakhri** din dikhana chahiye, par crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["days = [\"Mon\", \"Tue\", \"Wed\"]", "print(days[3])"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["print(days[2])", "print(days[4])", "print(days(3))"],
+          "fixAnswer": 0,
+          "output": "Wed",
+          "explain": "With 3 items, the indexes are 0, 1 and 2. There is no index 3! (`days[-1]` would also work.)",
+          "explain_hi": "3 items ke indexes 0, 1, 2 hain. Index 3 hai hi nahi! (`days[-1]` bhi chalta.)",
+          "simpler": "3 items, but counting from 0 → the last one is number 2.",
+          "simpler_hi": "3 items, par ginti 0 se → aakhri number 2 hai.",
+          "hints": ["What are the indexes of 3 items?", "0, 1, 2."],
+          "hints_hi": ["3 items ke index kya hain?", "0, 1, 2."]
+        },
+        {
+          "type": "code",
+          "question": "Make a list `scores` with 7, 9 and 6. Then add 10 to the end with `.append()`, and print how many scores there are with `len()`.",
+          "question_hi": "`scores` list banao jisme 7, 9 aur 6 ho. Phir `.append()` se end mein 10 jodo, aur `len()` se print karo kitne scores hain.",
+          "starter": "scores = \n",
+          "solution": "scores = [7, 9, 6]\nscores.append(10)\nprint(len(scores))",
+          "tests": {
+            "output": "4",
+            "asserts": [{ "code": "scores == [7, 9, 6, 10]", "msg": "`scores` should end up as [7, 9, 6, 10].", "msg_hi": "`scores` aakhir mein [7, 9, 6, 10] hona chahiye." }]
+          },
+          "explain": "`[7, 9, 6]` → append 10 → 4 items, so `len` prints 4.",
+          "explain_hi": "`[7, 9, 6]` → 10 append → 4 items, toh `len` 4 print karta hai.",
+          "simpler": "Make the list, add one, count.",
+          "simpler_hi": "List banao, ek jodo, gino.",
+          "hints": ["scores = [7, 9, 6]", "scores.append(10) then print(len(scores))"],
+          "hints_hi": ["scores = [7, 9, 6]", "scores.append(10) phir print(len(scores))"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "✅ Your to-do list is `tasks` = [\"laundry\", \"groceries\", \"email\"]. Change \"email\" (the last one) to **\"call mum\"**, add **\"gym\"** at the end, then print the list.",
+        "intro_hi": "✅ Tumhari to-do list `tasks` = [\"laundry\", \"groceries\", \"email\"] hai. \"email\" (aakhri wala) ko **\"call mum\"** mein badlo, end mein **\"gym\"** jodo, phir list print karo.",
+        "starter": "tasks = [\"laundry\", \"groceries\", \"email\"]\n",
+        "solution": "tasks = [\"laundry\", \"groceries\", \"email\"]\ntasks[2] = \"call mum\"\ntasks.append(\"gym\")\nprint(tasks)",
+        "alsoCorrect": ["tasks = [\"laundry\", \"groceries\", \"email\"]\ntasks[-1] = \"call mum\"\ntasks.append(\"gym\")\nprint(tasks)"],
+        "tests": {
+          "output": "['laundry', 'groceries', 'call mum', 'gym']",
+          "asserts": [{ "code": "tasks == ['laundry', 'groceries', 'call mum', 'gym']", "msg": "The list should be: laundry, groceries, call mum, gym.", "msg_hi": "List honi chahiye: laundry, groceries, call mum, gym." }]
+        },
+        "explain": "`tasks[2] = \"call mum\"` (or `tasks[-1]`) changes it, then `.append(\"gym\")` adds to the end.",
+        "explain_hi": "`tasks[2] = \"call mum\"` (ya `tasks[-1]`) badalta hai, phir `.append(\"gym\")` end mein jodta hai.",
+        "simpler": "Change → add → print. Email is at index 2.",
+        "simpler_hi": "Badlo → jodo → print. Email index 2 pe hai.",
+        "hints": ["tasks[2] = \"call mum\"", "tasks.append(\"gym\") then print(tasks)"],
+        "hints_hi": ["tasks[2] = \"call mum\"", "tasks.append(\"gym\") phir print(tasks)"]
+      },
+      "recap": [
+        "A **list** holds many values in order: `[\"a\", \"b\"]`.",
+        "Indexes start at **0**. `list[0]` is the first item, `list[-1]` the last.",
+        "`.append()` adds to the end, `len()` counts the items."
+      ],
+      "recap_hi": [
+        "**List** kai values order mein rakhti hai: `[\"a\", \"b\"]`.",
+        "Index **0** se shuru. `list[0]` pehla item, `list[-1]` aakhri.",
+        "`.append()` end mein jodta hai, `len()` items ginta hai."
+      ]
+    },
+    {
+      "id": "py-loops",
+      "title": "Loops (for & while)",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🔁",
+        "title": "Let Python do the boring repeats",
+        "title_hi": "Bore karne wale repeats Python ko do",
+        "text": "Imagine sending \"Happy New Year\" to 200 friends one by one. 😩 Computers love repeating things and never get tired. A **loop** repeats code for you.",
+        "text_hi": "Socho 200 doston ko ek-ek karke \"Happy New Year\" bhejna. 😩 Computers ko repeat karna pasand hai aur woh thakte nahi. **Loop** tumhare liye code repeat karta hai."
+      },
+      "learn": [
+        {
+          "title": "for: once for each item",
+          "title_hi": "for: har item ke liye ek baar",
+          "text": "A `for` loop runs its indented lines once for every item in a list. Each time, the loop box (here `friend`) holds the next item.",
+          "text_hi": "`for` loop list ke har item ke liye apni indented lines ek baar chalata hai. Har baar loop ka dabba (yahan `friend`) agla item rakhta hai.",
+          "code": "friends = [\"Ana\", \"Ben\", \"Cy\"]\nfor friend in friends:\n    print(\"Hi\", friend)",
+          "output": "Hi Ana\nHi Ben\nHi Cy"
+        },
+        {
+          "title": "range(): repeat a number of times",
+          "title_hi": "range(): kuch baar repeat karo",
+          "text": "`range(3)` gives the numbers 0, 1, 2. So `for i in range(3):` repeats 3 times. It starts at 0, just like list indexes.",
+          "text_hi": "`range(3)` numbers 0, 1, 2 deta hai. Toh `for i in range(3):` 3 baar repeat hota hai. 0 se shuru, list index jaisa.",
+          "code": "for i in range(3):\n    print(\"Round\", i)",
+          "output": "Round 0\nRound 1\nRound 2"
+        },
+        {
+          "title": "Adding up in a loop",
+          "title_hi": "Loop mein jodna",
+          "text": "Start a box at 0 before the loop. Inside the loop, add each item to it. After the loop, the box holds the total.",
+          "text_hi": "Loop se pehle ek dabba 0 se shuru karo. Loop ke andar har item usme jodo. Loop ke baad dabbe mein total hoga.",
+          "code": "prices = [3, 5, 2]\ntotal = 0\nfor price in prices:\n    total = total + price\nprint(total)",
+          "output": "10"
+        },
+        {
+          "title": "while: repeat while True",
+          "title_hi": "while: jab tak True, repeat",
+          "text": "A `while` loop repeats as long as its condition is True. Something inside must change, or the loop never stops!",
+          "text_hi": "`while` loop tab tak repeat hota hai jab tak condition True ho. Andar kuch badalna zaroori hai, warna loop kabhi nahi rukega!",
+          "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
+          "output": "1\n2\n3"
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "for snack in [\"chips\", \"nuts\"]:\n    print(snack)",
+          "options": ["chips\nnuts", "chips", "snack\nsnack", "['chips', 'nuts']"],
+          "answer": 0,
+          "explain": "The loop runs once per item, and `snack` holds each item in turn.",
+          "explain_hi": "Loop har item ke liye ek baar chalta hai, aur `snack` baari-baari har item rakhta hai.",
+          "simpler": "Round 1: snack = chips. Round 2: snack = nuts.",
+          "simpler_hi": "Round 1: snack = chips. Round 2: snack = nuts.",
+          "hints": ["How many items are in the list?", "Each item is printed on its own line."],
+          "hints_hi": ["List mein kitne items hain?", "Har item alag line pe print hota hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "Which numbers does `range(4)` give?",
+          "question_hi": "`range(4)` kaunse numbers deta hai?",
+          "options": ["0, 1, 2, 3", "1, 2, 3, 4", "0, 1, 2, 3, 4", "4"],
+          "answer": 0,
+          "explain": "`range(4)` starts at 0 and stops **before** 4: 0, 1, 2, 3. That's 4 numbers.",
+          "explain_hi": "`range(4)` 0 se shuru hota hai aur 4 se **pehle** rukta hai: 0, 1, 2, 3. Kul 4 numbers.",
+          "simpler": "range(4) = 4 numbers, starting from 0.",
+          "simpler_hi": "range(4) = 4 numbers, 0 se shuru.",
+          "hints": ["It starts at 0.", "It stops before 4."],
+          "hints_hi": ["0 se shuru.", "4 se pehle rukta hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Greet every name in the list.",
+          "question_hi": "List ke har naam ko greet karo.",
+          "code": "names = [\"Ana\", \"Ben\"]\nfor name ___ names:\n    print(\"Hello\", name)",
+          "options": ["in", "on", "=", "of"],
+          "answers": ["in"],
+          "output": "Hello Ana\nHello Ben",
+          "explain": "The pattern is always `for item in list:`.",
+          "explain_hi": "Pattern hamesha `for item in list:` hota hai.",
+          "simpler": "Read it like English: for each name IN the names list.",
+          "simpler_hi": "English jaisa padho: for each name IN names list.",
+          "hints": ["for … ___ list:", "It's a small two-letter word."],
+          "hints_hi": ["for … ___ list:", "Do letter ka chhota word."]
+        },
+        {
+          "type": "predict",
+          "code": "total = 0\nfor n in [2, 4, 6]:\n    total = total + n\nprint(total)",
+          "options": ["12", "6", "0", "246"],
+          "answer": 0,
+          "explain": "0 + 2 = 2, then + 4 = 6, then + 6 = 12.",
+          "explain_hi": "0 + 2 = 2, phir + 4 = 6, phir + 6 = 12.",
+          "simpler": "The loop adds every number to the total box: 2 + 4 + 6.",
+          "simpler_hi": "Loop har number total dabbe mein jodta hai: 2 + 4 + 6.",
+          "hints": ["total starts at 0.", "Add 2, then 4, then 6."],
+          "hints_hi": ["total 0 se shuru.", "2 jodo, phir 4, phir 6."]
+        },
+        {
+          "type": "arrange",
+          "question": "Add up the prices with a loop and print the total (**10**). Mind the indentation!",
+          "question_hi": "Loop se prices jodo aur total (**10**) print karo. Indentation dhyan se!",
+          "lines": ["prices = [3, 5, 2]", "total = 0", "for price in prices:", "    total = total + price", "print(total)"],
+          "alsoAccept": [["total = 0", "prices = [3, 5, 2]", "for price in prices:", "    total = total + price", "print(total)"]],
+          "output": "10",
+          "explain": "Make the list and the 0 box, loop and add, and print **after** the loop (not indented).",
+          "explain_hi": "List aur 0 wala dabba banao, loop mein jodo, aur loop ke **baad** print karo (bina indent).",
+          "simpler": "Setup → loop → result.",
+          "simpler_hi": "Setup → loop → result.",
+          "hints": ["The indented line belongs inside the for.", "print is last and not indented."],
+          "hints_hi": ["Indented line for ke andar hai.", "print sabse last, bina indent."]
+        },
+        {
+          "type": "bug",
+          "question": "This loop crashes. Tap the buggy line.",
+          "question_hi": "Yeh loop crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["for i in range(3)", "    print(\"Hip hip hooray!\")"],
+          "bugLine": 0,
+          "fixQuestion": "How do we fix line 1?",
+          "fixQuestion_hi": "Line 1 kaise theek karein?",
+          "fixOptions": ["for i in range(3):", "for i in range 3:", "for range(3):"],
+          "fixAnswer": 0,
+          "output": "Hip hip hooray!\nHip hip hooray!\nHip hip hooray!",
+          "explain": "Like `if`, a `for` line must end with a colon `:`.",
+          "explain_hi": "`if` ki tarah, `for` line bhi colon `:` pe khatam honi chahiye.",
+          "simpler": "Colon = \"here comes the indented part\".",
+          "simpler_hi": "Colon = \"ab indented hissa aa raha hai\".",
+          "hints": ["Look at the end of line 1.", "Something is missing after range(3)."],
+          "hints_hi": ["Line 1 ka end dekho.", "range(3) ke baad kuch missing hai."]
+        },
+        {
+          "type": "code",
+          "question": "`prices` = [4, 7, 1, 8]. Use a **for loop** to add them up in a box `total`, then print `total`.",
+          "question_hi": "`prices` = [4, 7, 1, 8]. **for loop** se inhe `total` dabbe mein jodo, phir `total` print karo.",
+          "starter": "prices = [4, 7, 1, 8]\ntotal = 0\n",
+          "solution": "prices = [4, 7, 1, 8]\ntotal = 0\nfor price in prices:\n    total = total + price\nprint(total)",
+          "tests": {
+            "output": "20",
+            "asserts": [{ "code": "total == 20", "msg": "`total` should be 20.", "msg_hi": "`total` 20 hona chahiye." }],
+            "mustContain": [{ "text": "for ", "msg": "Use a for loop.", "msg_hi": "for loop use karo." }]
+          },
+          "explain": "Loop over the prices and add each one: 4 + 7 + 1 + 8 = 20.",
+          "explain_hi": "Prices pe loop chalao aur har ek jodo: 4 + 7 + 1 + 8 = 20.",
+          "simpler": "Same shape as card 3, just different numbers.",
+          "simpler_hi": "Card 3 jaisa shape, bas numbers alag.",
+          "hints": ["for price in prices:", "Inside: total = total + price. After: print(total)"],
+          "hints_hi": ["for price in prices:", "Andar: total = total + price. Baad mein: print(total)"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "💰 You save 25 euros every week for a 100-euro concert ticket. Start with `savings` = 0 and `weeks` = 0. Use a **while** loop: while savings < 100, add 25 to savings and 1 to weeks. Then print `weeks`.",
+        "intro_hi": "💰 Tum har hafte 25 euro bachate ho, 100 euro ke concert ticket ke liye. `savings` = 0 aur `weeks` = 0 se shuru karo. **while** loop: jab tak savings < 100, savings mein 25 aur weeks mein 1 jodo. Phir `weeks` print karo.",
+        "starter": "savings = 0\nweeks = 0\n",
+        "solution": "savings = 0\nweeks = 0\nwhile savings < 100:\n    savings = savings + 25\n    weeks = weeks + 1\nprint(weeks)",
+        "tests": {
+          "output": "4",
+          "asserts": [{ "code": "savings == 100 and weeks == 4", "msg": "At the end, savings should be 100 and weeks 4.", "msg_hi": "Aakhir mein savings 100 aur weeks 4 hone chahiye." }],
+          "mustContain": [{ "text": "while", "msg": "Use a while loop.", "msg_hi": "while loop use karo." }]
+        },
+        "explain": "25, 50, 75, 100: after 4 rounds savings is no longer < 100, so the loop stops.",
+        "explain_hi": "25, 50, 75, 100: 4 rounds ke baad savings < 100 nahi raha, toh loop ruk gaya.",
+        "simpler": "Keep adding 25 until you reach 100, and count how many times.",
+        "simpler_hi": "100 tak 25 jodte raho, aur gino kitni baar.",
+        "hints": ["while savings < 100:", "Inside (indented): savings = savings + 25 and weeks = weeks + 1"],
+        "hints_hi": ["while savings < 100:", "Andar (indented): savings = savings + 25 aur weeks = weeks + 1"]
+      },
+      "recap": [
+        "`for item in list:` runs the indented lines once per item.",
+        "`range(n)` gives 0 … n−1, so `for i in range(n)` repeats n times.",
+        "`while condition:` repeats while True. Change something inside so it stops!"
+      ],
+      "recap_hi": [
+        "`for item in list:` har item ke liye indented lines ek baar chalata hai.",
+        "`range(n)` 0 … n−1 deta hai, toh `for i in range(n)` n baar repeat.",
+        "`while condition:` True rehne tak repeat. Andar kuch badlo taaki ruke!"
+      ]
+    },
+    {
+      "id": "py-dicts",
+      "title": "Dictionaries",
+      "minutes": 5,
+      "hook": {
+        "emoji": "📒",
+        "title": "Look things up by name",
+        "title_hi": "Naam se cheezein dhoondho",
+        "text": "Your phone's contacts don't say \"number 37\". They say \"Mum → 06…\". You look things up by a **name**, not a position. Python's version of this is the **dictionary**.",
+        "text_hi": "Phone contacts \"number 37\" nahi kehte. Woh kehte hain \"Mum → 06…\". Tum **naam** se dhoondhte ho, position se nahi. Python mein iska roop hai **dictionary**."
+      },
+      "learn": [
+        {
+          "title": "Pairs of key: value",
+          "title_hi": "key: value ki jodiyan",
+          "text": "A **dictionary** (dict) stores pairs inside curly braces `{ }`. Each pair is a **key** (the label) and a **value**, joined with a colon.",
+          "text_hi": "**Dictionary** (dict) curly braces `{ }` mein jodiyan rakhti hai. Har jodi mein ek **key** (label) aur ek **value** hoti hai, colon se judi.",
+          "code": "prices = {\"tea\": 2, \"coffee\": 3}\nprint(prices)",
+          "output": "{'tea': 2, 'coffee': 3}"
+        },
+        {
+          "title": "Look up with [key]",
+          "title_hi": "[key] se dhoondho",
+          "text": "Write the dictionary name, then the key in square brackets. Keys are case-sensitive: \"Tea\" and \"tea\" are different keys.",
+          "text_hi": "Dictionary ka naam likho, phir square brackets mein key. Keys mein capital-small matter karta hai: \"Tea\" aur \"tea\" alag keys hain.",
+          "code": "prices = {\"tea\": 2, \"coffee\": 3}\nprint(prices[\"coffee\"])",
+          "output": "3"
+        },
+        {
+          "title": "Add or change a pair",
+          "title_hi": "Jodi jodo ya badlo",
+          "text": "`dict[key] = value` adds a new pair. If the key already exists, its value gets replaced.",
+          "text_hi": "`dict[key] = value` nayi jodi jodta hai. Agar key pehle se hai, toh uski value badal jaati hai.",
+          "code": "prices = {\"tea\": 2}\nprices[\"juice\"] = 4\nprices[\"tea\"] = 3\nprint(prices)",
+          "output": "{'tea': 3, 'juice': 4}"
+        },
+        {
+          "title": "Loop through a dictionary",
+          "title_hi": "Dictionary pe loop",
+          "text": "A `for` loop over a dictionary gives you each **key**. Use `dict[key]` inside the loop to get its value.",
+          "text_hi": "Dictionary pe `for` loop har **key** deta hai. Loop ke andar `dict[key]` se uski value lo.",
+          "code": "stock = {\"apples\": 10, \"pears\": 4}\nfor fruit in stock:\n    print(fruit, stock[fruit])",
+          "output": "apples 10\npears 4"
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match the bracket style with what it makes.",
+          "question_hi": "Bracket style ko uski cheez se milao.",
+          "pairs": [
+            ["[\"a\", \"b\"]", "list (by position)"],
+            ["{\"a\": 1}", "dictionary (by key)"],
+            ["\"a\"", "text (str)"],
+            ["prices[\"tea\"]", "look up a value by key"]
+          ],
+          "explain": "Square brackets make lists, curly braces with `key: value` make dictionaries.",
+          "explain_hi": "Square brackets se list, `key: value` wale curly braces se dictionary.",
+          "simpler": "[ ] = numbered shelf. { } = labelled drawers.",
+          "simpler_hi": "[ ] = numbered shelf. { } = label wale draws.",
+          "hints": ["Curly braces with a colon = dict.", "Square brackets after a name = look something up."],
+          "hints_hi": ["Colon wale curly braces = dict.", "Naam ke baad square brackets = kuch dhoondho."]
+        },
+        {
+          "type": "predict",
+          "code": "ages = {\"Ana\": 20, \"Ben\": 23}\nprint(ages[\"Ben\"])",
+          "options": ["23", "20", "Ben", "1"],
+          "answer": 0,
+          "explain": "The key \"Ben\" has the value 23.",
+          "explain_hi": "Key \"Ben\" ki value 23 hai.",
+          "simpler": "Find the label Ben → read what's next to it → 23.",
+          "simpler_hi": "Label Ben dhoondho → uske saath wala padho → 23.",
+          "hints": ["Look for the key \"Ben\".", "What's after the colon?"],
+          "hints_hi": ["Key \"Ben\" dhoondho.", "Colon ke baad kya hai?"]
+        },
+        {
+          "type": "mcq",
+          "question": "In `{\"tea\": 2}`, what is **\"tea\"**?",
+          "question_hi": "`{\"tea\": 2}` mein **\"tea\"** kya hai?",
+          "options": ["The key", "The value", "The index", "The list"],
+          "answer": 0,
+          "explain": "The part before the colon is the key. The part after is the value.",
+          "explain_hi": "Colon se pehle key, colon ke baad value.",
+          "simpler": "key = the label you search with, value = what you find.",
+          "simpler_hi": "key = jis label se dhoondhte ho, value = jo milta hai.",
+          "hints": ["Is it before or after the colon?", "Before the colon = key."],
+          "hints_hi": ["Colon se pehle hai ya baad?", "Colon se pehle = key."]
+        },
+        {
+          "type": "fill",
+          "question": "Add juice for 4 euros to the menu.",
+          "question_hi": "Menu mein 4 euro ka juice jodo.",
+          "code": "menu = {\"tea\": 2}\nmenu[___] = ___\nprint(menu)",
+          "options": ["\"juice\"", "4", "juice", "\"4\""],
+          "answers": ["\"juice\"", "4"],
+          "output": "{'tea': 2, 'juice': 4}",
+          "explain": "`menu[\"juice\"] = 4`: the key in brackets (with quotes, it's text) and the number after `=`.",
+          "explain_hi": "`menu[\"juice\"] = 4`: brackets mein key (quotes ke saath, text hai) aur `=` ke baad number.",
+          "simpler": "dict[label] = value. The label is text, so it needs quotes.",
+          "simpler_hi": "dict[label] = value. Label text hai, toh quotes chahiye.",
+          "hints": ["The key is text, so it needs quotes.", "The price is a number, no quotes."],
+          "hints_hi": ["Key text hai, toh quotes.", "Price number hai, bina quotes."]
+        },
+        {
+          "type": "bug",
+          "question": "This crashes with a KeyError. Tap the buggy line.",
+          "question_hi": "Yeh KeyError se crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["phone = {\"Sara\": \"0612\", \"Mo\": \"0634\"}", "print(phone[\"sara\"])"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["print(phone[\"Sara\"])", "print(phone[sara])", "print(phone[0])"],
+          "fixAnswer": 0,
+          "output": "0612",
+          "explain": "Keys are case-sensitive. The key is \"Sara\" with a capital S, not \"sara\".",
+          "explain_hi": "Keys case-sensitive hain. Key \"Sara\" hai capital S ke saath, \"sara\" nahi.",
+          "simpler": "The key must match exactly, like a password.",
+          "simpler_hi": "Key bilkul same honi chahiye, password jaisi.",
+          "hints": ["Compare the spelling of both Saras.", "Capital letters matter."],
+          "hints_hi": ["Dono Sara ki spelling milao.", "Capital letters matter karte hain."]
+        },
+        {
+          "type": "code",
+          "question": "Make `stock` = {\"apples\": 10, \"bananas\": 5}. Add **\"cherries\"** with 20, then print how many bananas there are.",
+          "question_hi": "`stock` = {\"apples\": 10, \"bananas\": 5} banao. **\"cherries\"** 20 ke saath jodo, phir print karo kitne bananas hain.",
+          "starter": "stock = {\"apples\": 10, \"bananas\": 5}\n",
+          "solution": "stock = {\"apples\": 10, \"bananas\": 5}\nstock[\"cherries\"] = 20\nprint(stock[\"bananas\"])",
+          "tests": {
+            "output": "5",
+            "asserts": [{ "code": "stock == {'apples': 10, 'bananas': 5, 'cherries': 20}", "msg": "`stock` should have apples 10, bananas 5 and cherries 20.", "msg_hi": "`stock` mein apples 10, bananas 5 aur cherries 20 hone chahiye." }]
+          },
+          "explain": "`stock[\"cherries\"] = 20` adds the pair; `stock[\"bananas\"]` looks up 5.",
+          "explain_hi": "`stock[\"cherries\"] = 20` jodi jodta hai; `stock[\"bananas\"]` 5 dhoondhta hai.",
+          "simpler": "One line to add, one line to look up and print.",
+          "simpler_hi": "Ek line jodne ki, ek line dhoondh ke print karne ki.",
+          "hints": ["stock[\"cherries\"] = 20", "print(stock[\"bananas\"])"],
+          "hints_hi": ["stock[\"cherries\"] = 20", "print(stock[\"bananas\"])"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📞 Print your contacts nicely. `contacts` = {\"Mum\": \"0611\", \"Sam\": \"0622\"}. Loop through it and print each one like **Mum: 0611**.",
+        "intro_hi": "📞 Apne contacts achhe se print karo. `contacts` = {\"Mum\": \"0611\", \"Sam\": \"0622\"}. Is pe loop chalao aur har ek aise print karo: **Mum: 0611**.",
+        "starter": "contacts = {\"Mum\": \"0611\", \"Sam\": \"0622\"}\n",
+        "solution": "contacts = {\"Mum\": \"0611\", \"Sam\": \"0622\"}\nfor name in contacts:\n    print(f\"{name}: {contacts[name]}\")",
+        "tests": {
+          "output": "Mum: 0611\nSam: 0622",
+          "mustContain": [{ "text": "for ", "msg": "Use a for loop.", "msg_hi": "for loop use karo." }]
+        },
+        "explain": "The loop gives each key (name); `contacts[name]` gives the number. An f-string formats the line.",
+        "explain_hi": "Loop har key (naam) deta hai; `contacts[name]` number deta hai. f-string line banati hai.",
+        "simpler": "for each name: print name, colon, number.",
+        "simpler_hi": "har naam ke liye: naam, colon, number print karo.",
+        "hints": ["for name in contacts:", "print(f\"{name}: {contacts[name]}\")"],
+        "hints_hi": ["for name in contacts:", "print(f\"{name}: {contacts[name]}\")"]
+      },
+      "recap": [
+        "A **dictionary** stores `key: value` pairs in `{ }`.",
+        "`d[key]` looks up a value. `d[key] = value` adds or changes a pair.",
+        "`for key in d:` loops over the keys. Keys are case-sensitive."
+      ],
+      "recap_hi": [
+        "**Dictionary** `{ }` mein `key: value` jodiyan rakhti hai.",
+        "`d[key]` value dhoondhta hai. `d[key] = value` jodi jodta ya badalta hai.",
+        "`for key in d:` keys pe loop. Keys case-sensitive hain."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "🎓",
+    "title": "Class grade report",
+    "title_hi": "Class grade report",
+    "story": "The teacher has a stack of test scores and zero time. 😅 Use if/else, lists, loops and dictionaries to build the class report automatically.",
+    "story_hi": "Teacher ke paas test scores ka dher hai aur time zero. 😅 if/else, lists, loops aur dictionaries se class report automatically banao.",
+    "tasks": [
+      {
+        "type": "code",
+        "intro": "Loop through `scores` and print each student as **Name: Pass** (50 or more) or **Name: Fail**.",
+        "intro_hi": "`scores` pe loop chalao aur har student ko print karo **Naam: Pass** (50 ya zyada) ya **Naam: Fail**.",
+        "starter": "scores = {\"Ana\": 82, \"Ben\": 45, \"Chen\": 67, \"Dev\": 91}\n",
+        "solution": "scores = {\"Ana\": 82, \"Ben\": 45, \"Chen\": 67, \"Dev\": 91}\nfor name in scores:\n    if scores[name] >= 50:\n        print(f\"{name}: Pass\")\n    else:\n        print(f\"{name}: Fail\")",
+        "tests": { "output": "Ana: Pass\nBen: Fail\nChen: Pass\nDev: Pass" },
+        "explain": "A loop over the dict, with if/else inside. The inner lines need 8 spaces.",
+        "explain_hi": "Dict pe loop, andar if/else. Andar wali lines ko 8 spaces chahiye.",
+        "simpler": "For each name → check the score → print Pass or Fail.",
+        "simpler_hi": "Har naam → score check → Pass ya Fail print.",
+        "hints": ["for name in scores:", "Inside: if scores[name] >= 50: … else: …"],
+        "hints_hi": ["for name in scores:", "Andar: if scores[name] >= 50: … else: …"]
+      },
+      {
+        "type": "code",
+        "intro": "Find the **highest** score. Start `best` = 0, loop through the names, and if a score is bigger than `best`, put it in `best`. Print `best`.",
+        "intro_hi": "**Sabse zyada** score dhoondho. `best` = 0 se shuru karo, naamon pe loop chalao, aur agar score `best` se bada ho toh use `best` mein rakho. `best` print karo.",
+        "starter": "scores = {\"Ana\": 82, \"Ben\": 45, \"Chen\": 67, \"Dev\": 91}\nbest = 0\n",
+        "solution": "scores = {\"Ana\": 82, \"Ben\": 45, \"Chen\": 67, \"Dev\": 91}\nbest = 0\nfor name in scores:\n    if scores[name] > best:\n        best = scores[name]\nprint(best)",
+        "tests": {
+          "output": "91",
+          "asserts": [{ "code": "best == 91", "msg": "`best` should end up as 91.", "msg_hi": "`best` aakhir mein 91 hona chahiye." }],
+          "mustContain": [{ "text": "for ", "msg": "Use a loop to find it.", "msg_hi": "Loop se dhoondho." }]
+        },
+        "explain": "Each time a bigger score shows up, `best` is replaced. After the loop it's 91.",
+        "explain_hi": "Jab bhi bada score aata hai, `best` badal jaata hai. Loop ke baad 91.",
+        "simpler": "Like holding the tallest person's height: swap only when someone is taller.",
+        "simpler_hi": "Sabse lambe insaan ki height pakde raho: tabhi badlo jab koi aur lamba ho.",
+        "hints": ["for name in scores: then if scores[name] > best:", "Inside the if: best = scores[name]"],
+        "hints_hi": ["for name in scores: phir if scores[name] > best:", "if ke andar: best = scores[name]"]
+      },
+      {
+        "type": "code",
+        "intro": "Make a list `passed` with the names of everyone who passed (50 or more). Start with an empty list `[]` and use `.append()`. Print the list.",
+        "intro_hi": "`passed` list banao jisme pass hone walon ke naam hon (50 ya zyada). Khaali list `[]` se shuru karo aur `.append()` use karo. List print karo.",
+        "starter": "scores = {\"Ana\": 82, \"Ben\": 45, \"Chen\": 67, \"Dev\": 91}\npassed = []\n",
+        "solution": "scores = {\"Ana\": 82, \"Ben\": 45, \"Chen\": 67, \"Dev\": 91}\npassed = []\nfor name in scores:\n    if scores[name] >= 50:\n        passed.append(name)\nprint(passed)",
+        "tests": {
+          "output": "['Ana', 'Chen', 'Dev']",
+          "asserts": [{ "code": "passed == ['Ana', 'Chen', 'Dev']", "msg": "`passed` should be ['Ana', 'Chen', 'Dev'].", "msg_hi": "`passed` ['Ana', 'Chen', 'Dev'] hona chahiye." }]
+        },
+        "explain": "Loop, check, append the names that pass, then print the list.",
+        "explain_hi": "Loop, check, pass walon ke naam append, phir list print.",
+        "simpler": "An empty basket. Drop a name in each time someone passes.",
+        "simpler_hi": "Khaali tokri. Jab bhi koi pass ho, naam daal do.",
+        "hints": ["for name in scores: then if scores[name] >= 50:", "Inside the if: passed.append(name)"],
+        "hints_hi": ["for name in scores: phir if scores[name] >= 50:", "if ke andar: passed.append(name)"]
+      }
+    ]
+  }
+}

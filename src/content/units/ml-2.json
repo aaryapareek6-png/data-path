@@ -1,0 +1,1120 @@
+{
+  "id": "ml-2",
+  "track": "ml",
+  "title": "Trees & Lines",
+  "title_hi": "Trees aur Lines",
+  "subtitle": "Coursebook Chapters 2–3: decision trees and linear regression",
+  "subtitle_hi": "Coursebook Chapters 2–3: decision trees aur linear regression",
+  "lessons": [
+    {
+      "id": "ml-trees",
+      "title": "Decision trees",
+      "minutes": 5,
+      "book": "Ch 2.1 · p. 17",
+      "hook": {
+        "emoji": "🌳",
+        "title": "20 questions, but for data",
+        "title_hi": "20 sawaal, par data ke liye",
+        "text": "\"Did you study more than 4 hours? No? Did you sleep at least 7 hours?\" A **decision tree** predicts by asking yes/no questions, one after another, like a flowchart.",
+        "text_hi": "\"4 ghante se zyada padhe? Nahi? Kam se kam 7 ghante soye?\" **Decision tree** haan/na sawaal ek ke baad ek poochh ke predict karta hai, flowchart ki tarah."
+      },
+      "learn": [
+        {
+          "title": "Questions and leaves",
+          "title_hi": "Sawaal aur leaves",
+          "text": "Each **node** asks one question about one feature. You follow the yes or no branch until you reach a **leaf**, which holds the prediction. The top node is called the **root**.",
+          "text_hi": "Har **node** ek feature ke baare mein ek sawaal poochhta hai. Haan ya na branch follow karo jab tak **leaf** na aaye, jisme prediction hoti hai. Sabse upar wale node ko **root** kehte hain.",
+          "chart": {
+            "type": "tree",
+            "title": "Will a student pass?",
+            "root": {
+              "q": "study hours ≥ 4?",
+              "yes": { "leaf": "pass", "note": "6 pass / 0 fail" },
+              "no": {
+                "q": "sleep hours ≥ 7?",
+                "yes": { "leaf": "pass", "note": "3 pass / 1 fail" },
+                "no": { "leaf": "fail", "note": "0 pass / 5 fail" }
+              }
+            }
+          }
+        },
+        {
+          "title": "Trees cut the space into boxes",
+          "title_hi": "Trees space ko boxes mein kaatte hain",
+          "text": "Every question draws a straight cut on one feature, like \"hours ≥ 4\". Together the cuts split the data into rectangle-shaped **regions**. Each region gets the most common label (classification) or the average value (regression) of its training points.",
+          "text_hi": "Har sawaal ek feature pe seedha cut lagata hai, jaise \"hours ≥ 4\". Saare cuts milke data ko rectangle jaise **regions** mein baant-te hain. Har region ko uske training points ka sabse common label (classification) ya average value (regression) milti hai.",
+          "chart": {
+            "type": "scatter",
+            "title": "The root question \"hours ≥ 4?\" is the dashed cut",
+            "xLabel": "study hours",
+            "yLabel": "sleep hours",
+            "xRange": [0, 8],
+            "yRange": [3, 10],
+            "vlines": [4],
+            "series": [
+              { "name": "fail", "points": [[1, 5], [2, 6], [3, 5.5], [1.5, 4], [2.5, 6.5]] },
+              { "name": "pass", "points": [[5, 6], [6, 7], [7, 5], [5.5, 8], [6.5, 9], [3, 8]] }
+            ]
+          }
+        },
+        {
+          "title": "Trees in scikit-learn",
+          "title_hi": "scikit-learn mein trees",
+          "text": "`DecisionTreeClassifier` predicts groups and `DecisionTreeRegressor` predicts numbers. They use the same `.fit()` and `.predict()` as every other model. `random_state=0` makes the result the same every time.",
+          "text_hi": "`DecisionTreeClassifier` groups predict karta hai aur `DecisionTreeRegressor` numbers. Dono mein wahi `.fit()` aur `.predict()` hai jo har model mein. `random_state=0` result ko har baar same rakhta hai.",
+          "code": "from sklearn.tree import DecisionTreeClassifier\n\nX = [[1, 5], [2, 6], [3, 5], [5, 6], [6, 7], [7, 5]]\ny = ['fail', 'fail', 'fail', 'pass', 'pass', 'pass']\ntree = DecisionTreeClassifier(random_state=0)\ntree.fit(X, y)\nprint(tree.predict([[6, 4]])[0])",
+          "output": "pass"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Use the tree from card 1. A student studied **2 hours** and slept **8 hours**. What does the tree predict?",
+          "question_hi": "Card 1 wala tree use karo. Student ne **2 ghante** padha aur **8 ghante** soya. Tree kya predict karta hai?",
+          "chart": {
+            "type": "tree",
+            "root": {
+              "q": "study hours ≥ 4?",
+              "yes": { "leaf": "pass" },
+              "no": { "q": "sleep hours ≥ 7?", "yes": { "leaf": "pass" }, "no": { "leaf": "fail" } }
+            }
+          },
+          "options": ["pass", "fail", "It can't decide", "0.5"],
+          "answer": 0,
+          "explain": "2 ≥ 4? No → go to the sleep question. 8 ≥ 7? Yes → leaf \"pass\".",
+          "explain_hi": "2 ≥ 4? Nahi → sleep wala sawaal. 8 ≥ 7? Haan → leaf \"pass\".",
+          "simpler": "Answer the questions from the top and follow the arrows.",
+          "simpler_hi": "Upar se sawaalon ke jawab do aur arrows follow karo.",
+          "hints": ["The first answer is no.", "Then check the sleep hours."],
+          "hints_hi": ["Pehla jawab nahi hai.", "Phir sleep hours check karo."]
+        },
+        {
+          "type": "match",
+          "question": "Match each part of a tree with its meaning.",
+          "question_hi": "Tree ke har hisse ko uske matlab se milao.",
+          "pairs": [
+            ["root", "the first question at the top"],
+            ["node", "a yes/no question on one feature"],
+            ["leaf", "the end, holding the prediction"],
+            ["region", "a box of the data space"]
+          ],
+          "explain": "Questions sit in nodes (the first one is the root), answers sit in leaves, and every leaf matches one region.",
+          "explain_hi": "Sawaal nodes mein hote hain (pehla root hai), jawab leaves mein, aur har leaf ek region se match karti hai.",
+          "simpler": "Root = start, leaf = end.",
+          "simpler_hi": "Root = shuruaat, leaf = ant.",
+          "hints": ["A leaf is where you stop.", "The root is at the very top."],
+          "hints_hi": ["Leaf pe ruk jaate ho.", "Root bilkul upar hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "You want a tree that predicts the **price** of a flat. Which class do you use?",
+          "question_hi": "Tumhe aisa tree chahiye jo flat ki **price** predict kare. Kaunsi class use karoge?",
+          "options": ["DecisionTreeRegressor", "DecisionTreeClassifier", "KNeighborsClassifier", "train_test_split"],
+          "answer": 0,
+          "explain": "A price is a number, so this is regression: DecisionTreeRegressor.",
+          "explain_hi": "Price ek number hai, toh regression: DecisionTreeRegressor.",
+          "simpler": "Number → Regressor.",
+          "simpler_hi": "Number → Regressor.",
+          "hints": ["Is a price a group or a number?", "Regression trees are \"Regressors\"."],
+          "hints_hi": ["Price group hai ya number?", "Regression trees \"Regressors\" hain."]
+        },
+        {
+          "type": "mcq",
+          "question": "A **regression** tree has a leaf with the training values **10, 12 and 14**. What does it predict for a new point in that leaf?",
+          "question_hi": "**Regression** tree ki ek leaf mein training values **10, 12 aur 14** hain. Us leaf ke naye point ke liye kya predict karega?",
+          "options": ["12", "14", "10", "36"],
+          "answer": 0,
+          "explain": "A regression leaf predicts the average of its training values: (10 + 12 + 14) / 3 = 12.",
+          "explain_hi": "Regression leaf apni training values ka average predict karti hai: (10 + 12 + 14) / 3 = 12.",
+          "simpler": "Regression leaf = average.",
+          "simpler_hi": "Regression leaf = average.",
+          "hints": ["Card 2: regression uses the average.", "36 / 3"],
+          "hints_hi": ["Card 2: regression average use karta hai.", "36 / 3"]
+        },
+        {
+          "type": "fill",
+          "question": "Create a classification tree.",
+          "question_hi": "Classification tree banao.",
+          "code": "from sklearn.tree import DecisionTreeClassifier\nX = [[1], [2], [8], [9]]\ny = ['fail', 'fail', 'pass', 'pass']\ntree = ___(random_state=0)\ntree.fit(X, y)\nprint(tree.predict([[7]])[0])",
+          "options": ["DecisionTreeClassifier", "DecisionTreeRegressor", "LinearRegression", "fit"],
+          "answers": ["DecisionTreeClassifier"],
+          "output": "pass",
+          "explain": "Pass/fail is a group, so we need the Classifier.",
+          "explain_hi": "Pass/fail ek group hai, toh Classifier chahiye.",
+          "simpler": "Groups → Classifier.",
+          "simpler_hi": "Groups → Classifier.",
+          "hints": ["It was imported on line 1.", "Pass/fail is classification."],
+          "hints_hi": ["Line 1 pe import hua hai.", "Pass/fail classification hai."]
+        },
+        {
+          "type": "code",
+          "question": "Café data: **[temperature, is_weekend]** → was it **busy**? Train a `DecisionTreeClassifier(random_state=0)` and store the prediction for a **28 °C weekend day** (`[28, 1]`) in `pred`.",
+          "question_hi": "Café data: **[temperature, is_weekend]** → kya **busy** tha? `DecisionTreeClassifier(random_state=0)` train karo aur **28 °C weekend din** (`[28, 1]`) ki prediction `pred` mein rakho.",
+          "starter": "from sklearn.tree import DecisionTreeClassifier\n\nX = [[10, 0], [12, 1], [25, 0], [30, 1], [27, 1], [8, 0]]\ny = ['quiet', 'quiet', 'quiet', 'busy', 'busy', 'quiet']\n",
+          "solution": "from sklearn.tree import DecisionTreeClassifier\n\nX = [[10, 0], [12, 1], [25, 0], [30, 1], [27, 1], [8, 0]]\ny = ['quiet', 'quiet', 'quiet', 'busy', 'busy', 'quiet']\ntree = DecisionTreeClassifier(random_state=0)\ntree.fit(X, y)\npred = tree.predict([[28, 1]])[0]\nprint(pred)",
+          "tests": {
+            "output": "busy",
+            "asserts": [{ "code": "pred == 'busy'", "msg": "`pred` should be the prediction for [28, 1] ('busy').", "msg_hi": "`pred` [28, 1] ki prediction honi chahiye ('busy')." }]
+          },
+          "explain": "Warm weekend days were busy in the data, so the tree predicts 'busy'.",
+          "explain_hi": "Data mein garam weekend din busy the, toh tree 'busy' predict karta hai.",
+          "simpler": "Create, fit, predict, like every model.",
+          "simpler_hi": "Banao, fit, predict, har model ki tarah.",
+          "hints": ["tree = DecisionTreeClassifier(random_state=0) then tree.fit(X, y)", "pred = tree.predict([[28, 1]])[0]"],
+          "hints_hi": ["tree = DecisionTreeClassifier(random_state=0) phir tree.fit(X, y)", "pred = tree.predict([[28, 1]])[0]"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🏠 Predict a flat's rent with a **regression** tree. Sizes `[[30], [35], [60], [65]]` m², rents `[600, 640, 1000, 1060]`. Use `DecisionTreeRegressor(max_depth=1, random_state=0)` (one question only) and store the prediction for **33 m²** in `pred`.",
+        "intro_hi": "🏠 **Regression** tree se flat ka kiraya predict karo. Sizes `[[30], [35], [60], [65]]` m², kiraye `[600, 640, 1000, 1060]`. `DecisionTreeRegressor(max_depth=1, random_state=0)` (sirf ek sawaal) use karo aur **33 m²** ki prediction `pred` mein rakho.",
+        "starter": "from sklearn.tree import DecisionTreeRegressor\n\n",
+        "solution": "from sklearn.tree import DecisionTreeRegressor\n\nX = [[30], [35], [60], [65]]\ny = [600, 640, 1000, 1060]\ntree = DecisionTreeRegressor(max_depth=1, random_state=0)\ntree.fit(X, y)\npred = tree.predict([[33]])[0]\nprint(pred)",
+        "tests": {
+          "asserts": [
+            { "code": "abs(pred - 620) < 0.01", "msg": "`pred` should be 620: the average rent of the two small flats.", "msg_hi": "`pred` 620 hona chahiye: do chhote flats ka average kiraya." },
+            { "code": "tree.get_depth() == 1", "msg": "Use max_depth=1.", "msg_hi": "max_depth=1 use karo." }
+          ]
+        },
+        "explain": "One question splits small flats from big ones. 33 m² lands in the small leaf, which predicts (600 + 640) / 2 = 620.",
+        "explain_hi": "Ek sawaal chhote aur bade flats alag karta hai. 33 m² chhoti leaf mein jaata hai, jo (600 + 640) / 2 = 620 predict karti hai.",
+        "simpler": "Regression leaf = average of its flats.",
+        "simpler_hi": "Regression leaf = uske flats ka average.",
+        "hints": ["X = [[30], [35], [60], [65]] and y = [600, 640, 1000, 1060]", "tree = DecisionTreeRegressor(max_depth=1, random_state=0), fit, then pred = tree.predict([[33]])[0]"],
+        "hints_hi": ["X = [[30], [35], [60], [65]] aur y = [600, 640, 1000, 1060]", "tree = DecisionTreeRegressor(max_depth=1, random_state=0), fit, phir pred = tree.predict([[33]])[0]"]
+      },
+      "recap": [
+        "A **decision tree** asks yes/no questions from the **root** down to a **leaf**.",
+        "Each question is a straight cut on one feature; together they make box-shaped **regions**.",
+        "Leaf prediction = most common label (classifier) or average (regressor)."
+      ],
+      "recap_hi": [
+        "**Decision tree** **root** se **leaf** tak haan/na sawaal poochhta hai.",
+        "Har sawaal ek feature pe seedha cut hai; milke box jaise **regions** bante hain.",
+        "Leaf prediction = sabse common label (classifier) ya average (regressor)."
+      ]
+    },
+    {
+      "id": "ml-impurity",
+      "title": "Gini & entropy",
+      "minutes": 6,
+      "book": "Ch 2.2 · p. 18",
+      "hook": {
+        "emoji": "🧺",
+        "title": "How mixed is the basket?",
+        "title_hi": "Tokri kitni mili-juli hai?",
+        "text": "A basket with only apples is \"pure\". A basket with half apples, half oranges is very mixed. Trees measure this mixing with a number called **impurity**, and they try to make it small.",
+        "text_hi": "Sirf apples wali tokri \"pure\" hai. Aadhe apples, aadhe oranges wali bahut mili-juli hai. Trees is milawat ko **impurity** naam ke number se naapte hain, aur use chhota karna chahte hain."
+      },
+      "learn": [
+        {
+          "title": "Class proportions",
+          "title_hi": "Class proportions",
+          "text": "First find the share **p** of each class in a node. With 8 pass and 2 fail students: p(pass) = 8/10 = 0.8 and p(fail) = 0.2. A node is **pure** when one class has p = 1.",
+          "text_hi": "Pehle node mein har class ka hissa **p** nikaalo. 8 pass aur 2 fail students: p(pass) = 8/10 = 0.8 aur p(fail) = 0.2. Node **pure** hai jab ek class ka p = 1 ho."
+        },
+        {
+          "title": "Gini index",
+          "title_hi": "Gini index",
+          "text": "**Gini = 1 − (sum of p²)**. For 0.8 / 0.2: 1 − (0.64 + 0.04) = 0.32. Gini is 0 for a pure node and 0.5 for a 50/50 mix of two classes, the worst case.",
+          "text_hi": "**Gini = 1 − (p² ka sum)**. 0.8 / 0.2 ke liye: 1 − (0.64 + 0.04) = 0.32. Pure node ka Gini 0 hai aur do classes ke 50/50 mix ka 0.5, sabse bura case.",
+          "code": "def gini(ps):\n    return 1 - sum(p * p for p in ps)\n\nprint(round(gini([0.8, 0.2]), 2))\nprint(gini([0.5, 0.5]))",
+          "output": "0.32\n0.5"
+        },
+        {
+          "title": "Entropy",
+          "title_hi": "Entropy",
+          "text": "**Entropy = −sum of p · log₂(p)** measures surprise (uncertainty) in **bits**. A pure node has entropy 0, and a 50/50 mix has 1 bit, the maximum for two classes. Gini and entropy usually pick the same splits.",
+          "text_hi": "**Entropy = −(p · log₂(p) ka sum)** surprise (uncertainty) ko **bits** mein naapta hai. Pure node ki entropy 0 hai, aur 50/50 mix ki 1 bit, do classes ke liye maximum. Gini aur entropy aksar same splits chunte hain.",
+          "code": "import math\n\np = [0.5, 0.5]\nprint(-sum(x * math.log2(x) for x in p))",
+          "output": "1.0"
+        }
+      ],
+      "practice": [
+        {
+          "type": "number",
+          "question": "A node has **6 pass** and **4 fail** students. What is **p(pass)**?",
+          "question_hi": "Node mein **6 pass** aur **4 fail** students hain. **p(pass)** kya hai?",
+          "answer": 0.6,
+          "calc": "print(6 / 10)",
+          "explain": "6 out of 10 = 0.6.",
+          "explain_hi": "10 mein se 6 = 0.6.",
+          "simpler": "Pass students divided by all students.",
+          "simpler_hi": "Pass students ko saare students se divide karo.",
+          "hints": ["There are 10 students in total.", "6 ÷ 10"],
+          "hints_hi": ["Total 10 students hain.", "6 ÷ 10"]
+        },
+        {
+          "type": "number",
+          "question": "Same node: p(pass) = **0.6**, p(fail) = **0.4**. What is the **Gini index**?",
+          "question_hi": "Wahi node: p(pass) = **0.6**, p(fail) = **0.4**. **Gini index** kya hai?",
+          "formula": "Gini = 1 − (0.6² + 0.4²)",
+          "answer": 0.48,
+          "calc": "print(1 - (0.6 ** 2 + 0.4 ** 2))",
+          "explain": "0.36 + 0.16 = 0.52, and 1 − 0.52 = 0.48.",
+          "explain_hi": "0.36 + 0.16 = 0.52, aur 1 − 0.52 = 0.48.",
+          "simpler": "Square both, add them, take it away from 1.",
+          "simpler_hi": "Dono ka square, jodo, 1 se ghatao.",
+          "hints": ["0.6² = 0.36 and 0.4² = 0.16", "1 − 0.52"],
+          "hints_hi": ["0.6² = 0.36 aur 0.4² = 0.16", "1 − 0.52"]
+        },
+        {
+          "type": "mcq",
+          "question": "Which node has **Gini = 0**?",
+          "question_hi": "Kis node ka **Gini = 0** hai?",
+          "options": ["10 pass, 0 fail", "5 pass, 5 fail", "8 pass, 2 fail", "6 pass, 4 fail"],
+          "answer": 0,
+          "explain": "Only one class means a pure node: 1 − 1² = 0.",
+          "explain_hi": "Sirf ek class matlab pure node: 1 − 1² = 0.",
+          "simpler": "No mixing at all = 0.",
+          "simpler_hi": "Bilkul milawat nahi = 0.",
+          "hints": ["Look for a pure node.", "Only one class."],
+          "hints_hi": ["Pure node dhoondho.", "Sirf ek class."]
+        },
+        {
+          "type": "number",
+          "question": "A node has p = **0.8 / 0.2**. What is its **entropy** in bits? Round to 2 decimals.",
+          "question_hi": "Node ka p = **0.8 / 0.2** hai. Iski **entropy** bits mein kya hai? 2 decimals tak round karo.",
+          "formula": "entropy = −(0.8 · log₂ 0.8 + 0.2 · log₂ 0.2)",
+          "answer": 0.72,
+          "decimals": 2,
+          "calc": "import math\nprint(-(0.8 * math.log2(0.8) + 0.2 * math.log2(0.2)))",
+          "explain": "log₂ 0.8 ≈ −0.322 and log₂ 0.2 ≈ −2.322. So −(0.8 × −0.322 + 0.2 × −2.322) = 0.258 + 0.464 ≈ 0.72 bits.",
+          "explain_hi": "log₂ 0.8 ≈ −0.322 aur log₂ 0.2 ≈ −2.322. Toh −(0.8 × −0.322 + 0.2 × −2.322) = 0.258 + 0.464 ≈ 0.72 bits.",
+          "simpler": "Use a calculator: log₂(0.8) = −0.322, log₂(0.2) = −2.322.",
+          "simpler_hi": "Calculator use karo: log₂(0.8) = −0.322, log₂(0.2) = −2.322.",
+          "hints": ["log₂ 0.8 ≈ −0.322 and log₂ 0.2 ≈ −2.322", "0.8 × 0.322 + 0.2 × 2.322"],
+          "hints_hi": ["log₂ 0.8 ≈ −0.322 aur log₂ 0.2 ≈ −2.322", "0.8 × 0.322 + 0.2 × 2.322"]
+        },
+        {
+          "type": "match",
+          "question": "Match each node with its impurity values.",
+          "question_hi": "Har node ko uski impurity values se milao.",
+          "pairs": [
+            ["pure (10 / 0)", "Gini 0, entropy 0"],
+            ["50/50 mix", "Gini 0.5, entropy 1 bit"],
+            ["80/20 mix", "Gini 0.32, entropy 0.72"]
+          ],
+          "explain": "Pure → 0; the 50/50 mix gives the maximum; the 80/20 mix is in between.",
+          "explain_hi": "Pure → 0; 50/50 mix maximum deta hai; 80/20 mix beech mein hai.",
+          "simpler": "More mixed = bigger numbers.",
+          "simpler_hi": "Zyada milawat = bade numbers.",
+          "hints": ["Pure is always 0.", "50/50 is the worst."],
+          "hints_hi": ["Pure hamesha 0.", "50/50 sabse bura."]
+        },
+        {
+          "type": "code",
+          "question": "Write `gini(counts)` that takes class **counts** (like `[8, 2]`), turns them into proportions and returns the Gini index. Then `print(round(gini([8, 2]), 2))`.",
+          "question_hi": "`gini(counts)` likho jo class **counts** (jaise `[8, 2]`) le, unhe proportions mein badle aur Gini index return kare. Phir `print(round(gini([8, 2]), 2))`.",
+          "starter": "def gini(counts):\n    total = sum(counts)\n    \n",
+          "solution": "def gini(counts):\n    total = sum(counts)\n    return 1 - sum((c / total) ** 2 for c in counts)\n\nprint(round(gini([8, 2]), 2))",
+          "tests": {
+            "output": "0.32",
+            "asserts": [
+              { "code": "abs(gini([5, 5]) - 0.5) < 1e-9", "msg": "gini([5, 5]) should be 0.5.", "msg_hi": "gini([5, 5]) 0.5 hona chahiye." },
+              { "code": "gini([7, 0]) == 0", "msg": "A pure node like [7, 0] should give 0.", "msg_hi": "[7, 0] jaisa pure node 0 dena chahiye." },
+              { "code": "abs(gini([3, 3, 3]) - 2/3) < 1e-9", "msg": "It should also work for 3 classes: gini([3, 3, 3]) ≈ 0.667.", "msg_hi": "3 classes ke liye bhi chalna chahiye: gini([3, 3, 3]) ≈ 0.667." }
+            ]
+          },
+          "explain": "Divide each count by the total to get p, square, add, and take it away from 1.",
+          "explain_hi": "Har count ko total se divide karke p lo, square karo, jodo, aur 1 se ghatao.",
+          "simpler": "Like card 2, but first turn counts into p = count / total.",
+          "simpler_hi": "Card 2 jaisa, par pehle counts ko p = count / total banao.",
+          "hints": ["p = c / total for each count c.", "return 1 - sum((c / total) ** 2 for c in counts)"],
+          "hints_hi": ["Har count c ke liye p = c / total.", "return 1 - sum((c / total) ** 2 for c in counts)"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🧮 Write `entropy(counts)` that returns the entropy in bits for class counts. **Skip zero counts** (a class with p = 0 adds nothing). Then print `round(entropy([8, 2]), 2)`.",
+        "intro_hi": "🧮 `entropy(counts)` likho jo class counts ki entropy bits mein return kare. **Zero counts chhod do** (p = 0 wali class kuch nahi jodti). Phir `round(entropy([8, 2]), 2)` print karo.",
+        "starter": "import math\n\ndef entropy(counts):\n    \n",
+        "solution": "import math\n\ndef entropy(counts):\n    total = sum(counts)\n    result = 0\n    for c in counts:\n        if c > 0:\n            p = c / total\n            result = result - p * math.log2(p)\n    return result\n\nprint(round(entropy([8, 2]), 2))",
+        "tests": {
+          "output": "0.72",
+          "asserts": [
+            { "code": "abs(entropy([5, 5]) - 1) < 1e-9", "msg": "entropy([5, 5]) should be 1.", "msg_hi": "entropy([5, 5]) 1 hona chahiye." },
+            { "code": "entropy([4, 0]) == 0", "msg": "entropy([4, 0]) should be 0. Did you skip zero counts?", "msg_hi": "entropy([4, 0]) 0 hona chahiye. Zero counts chhode?" }
+          ]
+        },
+        "explain": "For each non-zero class: p = c / total and subtract p · log₂(p). log₂(0) doesn't exist, which is why zero counts are skipped.",
+        "explain_hi": "Har non-zero class ke liye: p = c / total aur p · log₂(p) ghatao. log₂(0) exist nahi karta, isliye zero counts chhodte hain.",
+        "simpler": "A loop with an if c > 0 inside.",
+        "simpler_hi": "Loop jiske andar if c > 0 ho.",
+        "hints": ["total = sum(counts), then loop over counts with if c > 0:", "Inside: p = c / total and result = result - p * math.log2(p)"],
+        "hints_hi": ["total = sum(counts), phir counts pe loop with if c > 0:", "Andar: p = c / total aur result = result - p * math.log2(p)"]
+      },
+      "recap": [
+        "**Impurity** measures how mixed the classes in a node are. Pure = 0.",
+        "**Gini = 1 − Σp²** (max 0.5 for two classes).",
+        "**Entropy = −Σ p·log₂ p** in bits (max 1 for two classes)."
+      ],
+      "recap_hi": [
+        "**Impurity** naapti hai node mein classes kitni mili-juli hain. Pure = 0.",
+        "**Gini = 1 − Σp²** (do classes ke liye max 0.5).",
+        "**Entropy = −Σ p·log₂ p** bits mein (do classes ke liye max 1)."
+      ]
+    },
+    {
+      "id": "ml-cart",
+      "title": "Choosing the best split",
+      "minutes": 6,
+      "book": "Ch 2.3–2.4 · p. 21",
+      "hook": {
+        "emoji": "✂️",
+        "title": "Which question first?",
+        "title_hi": "Pehle kaunsa sawaal?",
+        "text": "\"Hours ≥ 4?\" or \"Sleep ≥ 7?\" A tree must pick its questions. The **CART** algorithm tries them all and keeps the one that makes the children the **least mixed**.",
+        "text_hi": "\"Hours ≥ 4?\" ya \"Sleep ≥ 7?\" Tree ko sawaal chunne padte hain. **CART** algorithm sab try karta hai aur woh rakhta hai jo children ko **sabse kam mila-jula** banaye."
+      },
+      "learn": [
+        {
+          "title": "Weighted impurity of a split",
+          "title_hi": "Split ki weighted impurity",
+          "text": "A split makes two children. Their impurities are **weighted by size**: a child with 6 of the 10 points counts 6/10. Weighted Gini = (n_left/n)·Gini_left + (n_right/n)·Gini_right.",
+          "text_hi": "Split do children banata hai. Unki impurities **size se weight** hoti hain: 10 mein se 6 points wala child 6/10 count karta hai. Weighted Gini = (n_left/n)·Gini_left + (n_right/n)·Gini_right."
+        },
+        {
+          "title": "CART: try everything, keep the best",
+          "title_hi": "CART: sab try karo, best rakho",
+          "text": "**CART** tries every feature and every threshold, and picks the split with the **lowest weighted impurity**. The drop in impurity from parent to children is the **gain** (with entropy it's called **information gain**). Then it repeats the same thing inside each child.",
+          "text_hi": "**CART** har feature aur har threshold try karta hai, aur **sabse kam weighted impurity** wala split chunta hai. Parent se children tak impurity ki girawat **gain** hai (entropy ke saath **information gain** kehte hain). Phir har child ke andar yahi dohraata hai."
+        },
+        {
+          "title": "Greedy, not perfect",
+          "title_hi": "Greedy, perfect nahi",
+          "text": "CART is **greedy**: it picks the best split right now and never goes back. This is fast, but it does not promise the best possible tree overall.",
+          "text_hi": "CART **greedy** hai: abhi ka best split chunta hai aur kabhi peeche nahi jaata. Yeh fast hai, par poore best tree ki guarantee nahi deta."
+        },
+        {
+          "title": "Words → numbers: one-hot encoding",
+          "title_hi": "Words → numbers: one-hot encoding",
+          "text": "Models need numbers, so a category like drink = tea / coffee becomes **one column per category** with a 1 or a 0. This is **one-hot encoding**. Columns come in alphabetical order: coffee, then tea.",
+          "text_hi": "Models ko numbers chahiye, toh drink = tea / coffee jaisi category **har category ka ek column** ban jaati hai, jisme 1 ya 0 hota hai. Yeh **one-hot encoding** hai. Columns alphabetical order mein aate hain: coffee, phir tea.",
+          "code": "from sklearn.preprocessing import OneHotEncoder\n\ndrinks = [['tea'], ['coffee'], ['tea']]\nprint(OneHotEncoder(sparse_output=False).fit_transform(drinks))",
+          "output": "[[0. 1.]\n [1. 0.]\n [0. 1.]]"
+        }
+      ],
+      "practice": [
+        {
+          "type": "number",
+          "question": "A split sends **4** of 10 points left (Gini **0**) and **6** right (Gini **0.28**). What is the **weighted Gini**? Round to 2 decimals.",
+          "question_hi": "Ek split 10 mein se **4** points left bhejta hai (Gini **0**) aur **6** right (Gini **0.28**). **Weighted Gini** kya hai? 2 decimals tak round karo.",
+          "formula": "weighted = 4/10 × 0 + 6/10 × 0.28",
+          "answer": 0.17,
+          "decimals": 2,
+          "calc": "print(0.4 * 0 + 0.6 * 0.28)",
+          "explain": "0.4 × 0 + 0.6 × 0.28 = 0.168 ≈ 0.17.",
+          "explain_hi": "0.4 × 0 + 0.6 × 0.28 = 0.168 ≈ 0.17.",
+          "simpler": "Each child's Gini times its share of points, then add.",
+          "simpler_hi": "Har child ka Gini uske points ke hisse se guna, phir jodo.",
+          "hints": ["The left part adds 0.", "0.6 × 0.28"],
+          "hints_hi": ["Left hissa 0 jodta hai.", "0.6 × 0.28"]
+        },
+        {
+          "type": "number",
+          "question": "The parent node had Gini **0.5**. After the split the weighted Gini is **0.17**. What is the **gain** (drop in impurity)?",
+          "question_hi": "Parent node ka Gini **0.5** tha. Split ke baad weighted Gini **0.17** hai. **Gain** (impurity ki girawat) kya hai?",
+          "formula": "gain = parent − weighted children",
+          "answer": 0.33,
+          "calc": "print(0.5 - 0.17)",
+          "explain": "0.5 − 0.17 = 0.33. A bigger gain means a better split.",
+          "explain_hi": "0.5 − 0.17 = 0.33. Bada gain = behtar split.",
+          "simpler": "Before minus after.",
+          "simpler_hi": "Pehle minus baad.",
+          "hints": ["Parent minus children.", "0.5 − 0.17"],
+          "hints_hi": ["Parent minus children.", "0.5 − 0.17"]
+        },
+        {
+          "type": "mcq",
+          "question": "Which split does CART choose?",
+          "question_hi": "CART kaunsa split chunega?",
+          "table": { "columns": ["split", "weighted Gini"], "rows": [["hours ≥ 4", 0.17], ["sleep ≥ 7", 0.42], ["age ≥ 20", 0.48]] },
+          "options": ["hours ≥ 4", "sleep ≥ 7", "age ≥ 20", "All three at once"],
+          "answer": 0,
+          "explain": "CART picks the lowest weighted impurity: 0.17.",
+          "explain_hi": "CART sabse kam weighted impurity chunta hai: 0.17.",
+          "simpler": "Lowest mixing wins.",
+          "simpler_hi": "Sabse kam milawat jeet-ti hai.",
+          "hints": ["Lower is better.", "Find the smallest number."],
+          "hints_hi": ["Kam behtar hai.", "Sabse chhota number dhoondho."]
+        },
+        {
+          "type": "mcq",
+          "question": "Why do we **weight** the children's impurity by their size?",
+          "question_hi": "Children ki impurity ko unke size se **weight** kyun karte hain?",
+          "options": ["So a tiny pure child can't make a bad split look great", "To make the numbers bigger", "Because Gini needs it to be positive", "It's only for regression"],
+          "answer": 0,
+          "explain": "Splitting off one single point gives a pure child, but that helps very little. Weighting by size keeps that honest.",
+          "explain_hi": "Sirf ek point alag karna pure child deta hai, par usse bahut kam fayda hai. Size se weight karna ise imaandaar rakhta hai.",
+          "simpler": "Big children matter more than tiny ones.",
+          "simpler_hi": "Bade children chhoton se zyada maayne rakhte hain.",
+          "hints": ["Imagine a child with just 1 point.", "It's pure, but does it help?"],
+          "hints_hi": ["1 point wala child socho.", "Pure hai, par kya madad karta hai?"]
+        },
+        {
+          "type": "predict",
+          "code": "from sklearn.preprocessing import OneHotEncoder\n\nsizes = [['small'], ['large'], ['medium']]\nprint(OneHotEncoder(sparse_output=False).fit_transform(sizes)[0])",
+          "options": ["[0. 0. 1.]", "[1. 0. 0.]", "[0. 1. 0.]", "[1. 1. 1.]"],
+          "answer": 0,
+          "explain": "Columns are alphabetical: large, medium, small. The first row is 'small', so its 1 is in the last column.",
+          "explain_hi": "Columns alphabetical hain: large, medium, small. Pehli row 'small' hai, toh uska 1 aakhri column mein hai.",
+          "simpler": "Sort the words A→Z, then put a 1 under 'small'.",
+          "simpler_hi": "Words ko A→Z sort karo, phir 'small' ke neeche 1 lagao.",
+          "hints": ["Alphabetical: large, medium, small.", "Row 0 is 'small'."],
+          "hints_hi": ["Alphabetical: large, medium, small.", "Row 0 'small' hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "CART is called **greedy**. What does that mean?",
+          "question_hi": "CART ko **greedy** kehte hain. Iska matlab?",
+          "options": ["It picks the best split now and never goes back", "It uses a lot of memory", "It always finds the best possible tree", "It only uses one feature"],
+          "answer": 0,
+          "explain": "Greedy = best choice at each step, without rethinking earlier steps. Fast, but no guarantee of the best whole tree.",
+          "explain_hi": "Greedy = har step pe best choice, pichhle steps dobara soche bina. Fast, par poore best tree ki guarantee nahi.",
+          "simpler": "Grab what looks best right now.",
+          "simpler_hi": "Jo abhi best dikhe, utha lo.",
+          "hints": ["Card 3.", "Does it ever go back?"],
+          "hints_hi": ["Card 3.", "Kya kabhi peeche jaata hai?"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🔎 Be CART for one split! Use your `gini` from last lesson. Parent = `[5, 5]`. Split A gives children `[4, 0]` and `[1, 5]`; split B gives `[3, 2]` and `[2, 3]`. Write `weighted(left, right)` and store the weighted Gini of A in `a` and of B in `b`.",
+        "intro_hi": "🔎 Ek split ke liye CART bano! Pichhle lesson ka `gini` use karo. Parent = `[5, 5]`. Split A children `[4, 0]` aur `[1, 5]` deta hai; split B `[3, 2]` aur `[2, 3]`. `weighted(left, right)` likho aur A ka weighted Gini `a` mein, B ka `b` mein rakho.",
+        "starter": "def gini(counts):\n    total = sum(counts)\n    return 1 - sum((c / total) ** 2 for c in counts)\n\ndef weighted(left, right):\n    n = sum(left) + sum(right)\n    \n",
+        "solution": "def gini(counts):\n    total = sum(counts)\n    return 1 - sum((c / total) ** 2 for c in counts)\n\ndef weighted(left, right):\n    n = sum(left) + sum(right)\n    return sum(left) / n * gini(left) + sum(right) / n * gini(right)\n\na = weighted([4, 0], [1, 5])\nb = weighted([3, 2], [2, 3])\nprint(round(a, 2), round(b, 2))",
+        "tests": {
+          "output": "0.17 0.48",
+          "asserts": [
+            { "code": "abs(a - 1/6) < 1e-9", "msg": "`a` should be about 0.17.", "msg_hi": "`a` lagbhag 0.17 hona chahiye." },
+            { "code": "abs(b - 0.48) < 1e-9", "msg": "`b` should be 0.48.", "msg_hi": "`b` 0.48 hona chahiye." }
+          ]
+        },
+        "explain": "Split A: 0.4 × 0 + 0.6 × 0.278 ≈ 0.17. Split B: both children are 0.48, so 0.48. CART chooses A.",
+        "explain_hi": "Split A: 0.4 × 0 + 0.6 × 0.278 ≈ 0.17. Split B: dono children 0.48, toh 0.48. CART A chunega.",
+        "simpler": "Share of left × Gini left + share of right × Gini right.",
+        "simpler_hi": "Left ka hissa × Gini left + right ka hissa × Gini right.",
+        "hints": ["return sum(left) / n * gini(left) + sum(right) / n * gini(right)", "a = weighted([4, 0], [1, 5]) and b = weighted([3, 2], [2, 3])"],
+        "hints_hi": ["return sum(left) / n * gini(left) + sum(right) / n * gini(right)", "a = weighted([4, 0], [1, 5]) aur b = weighted([3, 2], [2, 3])"]
+      },
+      "recap": [
+        "Score a split by its **weighted** child impurity: bigger children count more.",
+        "**CART** tries every feature and threshold and keeps the lowest one (biggest **gain**). It's **greedy**.",
+        "**One-hot encoding** turns a category into 0/1 columns, one per category."
+      ],
+      "recap_hi": [
+        "Split ko uski **weighted** child impurity se score karo: bade children zyada count hote hain.",
+        "**CART** har feature aur threshold try karke sabse kam wala rakhta hai (sabse bada **gain**). Yeh **greedy** hai.",
+        "**One-hot encoding** category ko 0/1 columns mein badalti hai, har category ka ek."
+      ]
+    },
+    {
+      "id": "ml-pruning",
+      "title": "Tree settings & pruning",
+      "minutes": 5,
+      "book": "Ch 2.5 · p. 24",
+      "hook": {
+        "emoji": "✂️",
+        "title": "A tree that never stops",
+        "title_hi": "Kabhi na rukne wala tree",
+        "text": "Left alone, a tree keeps asking questions until every leaf is pure, even if a leaf holds just **one** student. That's memorising, not learning. Let's trim it.",
+        "text_hi": "Akela chhodo toh tree tab tak sawaal poochhta hai jab tak har leaf pure na ho, chahe leaf mein sirf **ek** student ho. Yeh ratta hai, seekhna nahi. Chalo ise kaatein."
+      },
+      "learn": [
+        {
+          "title": "Full trees overfit",
+          "title_hi": "Poore trees overfit karte hain",
+          "text": "A fully grown tree usually gets **100% training accuracy**. That looks great but proves nothing: it has learned the noise. **Watch out**: never judge a model by its training score.",
+          "text_hi": "Poora bada tree aksar **100% training accuracy** paata hai. Achha dikhta hai par kuch saabit nahi karta: usne noise seekh liya. **Savdhaan**: model ko kabhi training score se judge mat karo.",
+          "code": "from sklearn.tree import DecisionTreeClassifier\n\nX = [[1], [2], [3], [4], [5], [6]]\ny = [0, 1, 0, 1, 1, 1]\ntree = DecisionTreeClassifier(random_state=0).fit(X, y)\nprint(tree.score(X, y))",
+          "output": "1.0"
+        },
+        {
+          "title": "Hyperparameters",
+          "title_hi": "Hyperparameters",
+          "text": "**Hyperparameters** are settings you choose **before** training. `max_depth` limits how many questions deep the tree goes. `min_samples_leaf` says how many training points every leaf must hold at least.",
+          "text_hi": "**Hyperparameters** woh settings hain jo training se **pehle** chunte ho. `max_depth` limit karta hai tree kitne sawaal gehra jaaye. `min_samples_leaf` batata hai har leaf mein kam se kam kitne training points hon.",
+          "code": "from sklearn.tree import DecisionTreeClassifier\n\nX = [[1], [2], [3], [4], [5], [6]]\ny = [0, 1, 0, 1, 1, 1]\ntree = DecisionTreeClassifier(max_depth=1, random_state=0).fit(X, y)\nprint(tree.get_depth(), tree.get_n_leaves())",
+          "output": "1 2"
+        },
+        {
+          "title": "Pruning",
+          "title_hi": "Pruning",
+          "text": "**Pruning** means cutting back branches that don't help on new data. You can stop early (max_depth, min_samples_leaf) or grow the full tree and cut it later (`ccp_alpha`, cost-complexity pruning). Choose these settings with **validation** data.",
+          "text_hi": "**Pruning** matlab woh branches kaatna jo naye data pe madad nahi karti. Jaldi ruk sakte ho (max_depth, min_samples_leaf) ya poora tree ugaa ke baad mein kaat sakte ho (`ccp_alpha`, cost-complexity pruning). Yeh settings **validation** data se chuno."
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "A full tree scores **100%** on training data and **62%** on test data. What's happening?",
+          "question_hi": "Poora tree training data pe **100%** aur test data pe **62%** score karta hai. Kya ho raha hai?",
+          "options": ["It overfits; limit it with max_depth or min_samples_leaf", "It underfits; make it deeper", "It's perfect", "The test data is broken"],
+          "answer": 0,
+          "explain": "A huge gap between training and test is the classic sign of overfitting. Limiting the tree helps.",
+          "explain_hi": "Training aur test ke beech bada farak overfitting ki nishaani hai. Tree ko limit karna madad karta hai.",
+          "simpler": "Great on old data, bad on new = overfit.",
+          "simpler_hi": "Purane pe badhiya, naye pe kharab = overfit.",
+          "hints": ["Compare the two numbers.", "Card 1."],
+          "hints_hi": ["Dono numbers compare karo.", "Card 1."]
+        },
+        {
+          "type": "match",
+          "question": "Match each setting with what it does.",
+          "question_hi": "Har setting ko uske kaam se milao.",
+          "pairs": [
+            ["max_depth=3", "at most 3 questions from root to leaf"],
+            ["min_samples_leaf=5", "every leaf holds at least 5 points"],
+            ["ccp_alpha", "cuts back a grown tree"],
+            ["no limits", "grows until every leaf is pure"]
+          ],
+          "explain": "max_depth and min_samples_leaf stop early; ccp_alpha prunes afterwards; no limits = a full (overfitting) tree.",
+          "explain_hi": "max_depth aur min_samples_leaf jaldi rokte hain; ccp_alpha baad mein kaatta hai; koi limit nahi = poora (overfit) tree.",
+          "simpler": "Depth = height limit. Leaf = minimum size.",
+          "simpler_hi": "Depth = height limit. Leaf = minimum size.",
+          "hints": ["\"depth\" is about levels.", "\"samples_leaf\" is about points per leaf."],
+          "hints_hi": ["\"depth\" levels ke baare mein hai.", "\"samples_leaf\" har leaf ke points ke baare mein."]
+        },
+        {
+          "type": "mcq",
+          "question": "Is `max_depth` a **parameter learned from data** or a **hyperparameter**?",
+          "question_hi": "`max_depth` **data se seekha parameter** hai ya **hyperparameter**?",
+          "options": ["A hyperparameter, chosen before training", "A parameter learned by .fit()", "A metric", "A type of data"],
+          "answer": 0,
+          "explain": "You set max_depth yourself before training. The questions and thresholds inside the tree are what .fit() learns.",
+          "explain_hi": "max_depth tum khud training se pehle set karte ho. Tree ke andar ke sawaal aur thresholds .fit() seekhta hai.",
+          "simpler": "You choose it, the data doesn't.",
+          "simpler_hi": "Tum chunte ho, data nahi.",
+          "hints": ["Who sets it?", "Card 2."],
+          "hints_hi": ["Ise kaun set karta hai?", "Card 2."]
+        },
+        {
+          "type": "predict",
+          "code": "from sklearn.tree import DecisionTreeClassifier\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [0, 0, 1, 0, 1, 1, 0, 1]\ntree = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X, y)\nprint(tree.get_depth())",
+          "options": ["2", "8", "1", "3"],
+          "answer": 0,
+          "explain": "max_depth=2 stops the tree after 2 levels of questions.",
+          "explain_hi": "max_depth=2 tree ko 2 levels ke sawaalon ke baad rok deta hai.",
+          "simpler": "The limit is 2, and the data is messy enough to use it.",
+          "simpler_hi": "Limit 2 hai, aur data itna messy hai ki use poora use kare.",
+          "hints": ["Look at max_depth.", "The tree can't go deeper than that."],
+          "hints_hi": ["max_depth dekho.", "Tree usse gehra nahi ja sakta."]
+        },
+        {
+          "type": "mcq",
+          "question": "How should you pick the best `max_depth`?",
+          "question_hi": "Best `max_depth` kaise chunna chahiye?",
+          "options": ["Try a few values and compare their validation scores", "Pick the one with the best training score", "Pick the one with the best test score", "Always use the biggest"],
+          "answer": 0,
+          "explain": "Training score always prefers the deepest tree, and using the test score is leakage. Validation data is the fair judge.",
+          "explain_hi": "Training score hamesha sabse gehra tree pasand karta hai, aur test score use karna leakage hai. Validation data imaandaar judge hai.",
+          "simpler": "Settings are chosen on validation data.",
+          "simpler_hi": "Settings validation data pe chuni jaati hain.",
+          "hints": ["Remember the three piles of data.", "Not training, not test."],
+          "hints_hi": ["Data ke teen dher yaad karo.", "Na training, na test."]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🌿 Compare two trees on the same split. Fit `full` with no limits and `small` with `max_depth=2` (both `random_state=0`) on the training part. Store their **test** scores in `full_test` and `small_test`.",
+        "intro_hi": "🌿 Same split pe do trees compare karo. Training hisse pe `full` bina limit aur `small` `max_depth=2` ke saath fit karo (dono `random_state=0`). Unke **test** scores `full_test` aur `small_test` mein rakho.",
+        "starter": "from sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX = [[h, s] for h in range(1, 9) for s in (5, 6, 7, 8)]\ny = [1 if h + s / 2 >= 7 else 0 for h in range(1, 9) for s in (5, 6, 7, 8)]\ny[3] = 1\ny[20] = 0\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n",
+        "solution": "from sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX = [[h, s] for h in range(1, 9) for s in (5, 6, 7, 8)]\ny = [1 if h + s / 2 >= 7 else 0 for h in range(1, 9) for s in (5, 6, 7, 8)]\ny[3] = 1\ny[20] = 0\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\nfull = DecisionTreeClassifier(random_state=0).fit(X_train, y_train)\nsmall = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_train, y_train)\nfull_test = full.score(X_test, y_test)\nsmall_test = small.score(X_test, y_test)\nprint(full_test, small_test)",
+        "tests": {
+          "asserts": [
+            { "code": "full.get_depth() > 2 and small.get_depth() <= 2", "msg": "`full` needs no limits and `small` needs max_depth=2.", "msg_hi": "`full` bina limit aur `small` max_depth=2 ke saath hona chahiye." },
+            { "code": "full_test == full.score(X_test, y_test) and small_test == small.score(X_test, y_test)", "msg": "Store the **test** scores: .score(X_test, y_test).", "msg_hi": "**Test** scores rakho: .score(X_test, y_test)." }
+          ],
+          "mustContain": [{ "text": "fit(X_train, y_train)", "msg": "Fit both trees on the training part.", "msg_hi": "Dono trees training hisse pe fit karo." }]
+        },
+        "explain": "The full tree learns the two noisy labels too. Compare the two printed test scores: the deeper tree is not automatically better on new data.",
+        "explain_hi": "Poora tree do noisy labels bhi seekh leta hai. Dono printed test scores compare karo: gehra tree naye data pe apne aap behtar nahi hota.",
+        "simpler": "Two trees, fit both, score both on test.",
+        "simpler_hi": "Do trees, dono fit, dono test pe score.",
+        "hints": ["full = DecisionTreeClassifier(random_state=0).fit(X_train, y_train)", "small = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_train, y_train), then .score(X_test, y_test) for each"],
+        "hints_hi": ["full = DecisionTreeClassifier(random_state=0).fit(X_train, y_train)", "small = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_train, y_train), phir dono ka .score(X_test, y_test)"]
+      },
+      "recap": [
+        "Unlimited trees reach 100% training accuracy and **overfit**. Never trust the training score.",
+        "**Hyperparameters** like `max_depth` and `min_samples_leaf` are chosen before training.",
+        "**Pruning** (stopping early or `ccp_alpha`) keeps trees simple. Tune with validation data."
+      ],
+      "recap_hi": [
+        "Bina limit ke trees 100% training accuracy paate hain aur **overfit** karte hain. Training score pe bharosa mat karo.",
+        "`max_depth` aur `min_samples_leaf` jaise **hyperparameters** training se pehle chune jaate hain.",
+        "**Pruning** (jaldi rukna ya `ccp_alpha`) trees ko simple rakhti hai. Validation data se tune karo."
+      ]
+    },
+    {
+      "id": "ml-multireg",
+      "title": "Many features at once",
+      "minutes": 5,
+      "book": "Ch 3.1–3.2 · p. 28",
+      "hook": {
+        "emoji": "☕",
+        "title": "Weather isn't the only thing",
+        "title_hi": "Sirf mausam hi nahi",
+        "text": "Café sales depend on the temperature **and** on whether it's the weekend. **Multiple linear regression** gives every feature its own weight.",
+        "text_hi": "Café sales temperature **aur** weekend hai ya nahi, dono pe depend karti hain. **Multiple linear regression** har feature ko apna weight deta hai."
+      },
+      "learn": [
+        {
+          "title": "One weight per feature",
+          "title_hi": "Har feature ka ek weight",
+          "text": "**ŷ = w₀ + w₁·x₁ + w₂·x₂ + …** Example: sales = 20 + 2·temperature + 15·weekend. On a 25 °C weekend day: 20 + 50 + 15 = 85 coffees.",
+          "text_hi": "**ŷ = w₀ + w₁·x₁ + w₂·x₂ + …** Example: sales = 20 + 2·temperature + 15·weekend. 25 °C weekend din pe: 20 + 50 + 15 = 85 coffees."
+        },
+        {
+          "title": "The design matrix",
+          "title_hi": "Design matrix",
+          "text": "Put all examples in a table **X**: one row per example, one column per feature. Add a first column of **1s** so that w₀ fits in too; then all predictions are **ŷ = X·w** (a matrix times a vector).",
+          "text_hi": "Saare examples ek table **X** mein rakho: har example ki ek row, har feature ka ek column. Pehla column **1s** ka jodo taaki w₀ bhi fit ho; tab saari predictions **ŷ = X·w** hain (matrix times vector).",
+          "table": { "columns": ["1", "temperature", "weekend"], "rows": [[1, 10, 0], [1, 15, 1], [1, 25, 1]] }
+        },
+        {
+          "title": "In scikit-learn",
+          "title_hi": "scikit-learn mein",
+          "text": "Give each row of X two numbers instead of one. `coef_` now holds one weight per feature, in the same order as the columns. scikit-learn adds the column of 1s for you (that's `intercept_`).",
+          "text_hi": "X ki har row mein ek ki jagah do numbers do. `coef_` mein ab har feature ka ek weight hai, columns ke same order mein. 1s ka column scikit-learn khud jodta hai (woh `intercept_` hai).",
+          "code": "from sklearn.linear_model import LinearRegression\n\nX = [[10, 0], [15, 1], [20, 0], [25, 1], [30, 0]]\ny = [40, 65, 60, 85, 80]\nmodel = LinearRegression().fit(X, y)\nprint(round(model.coef_[0], 2), round(model.coef_[1], 2), round(model.intercept_, 2))",
+          "output": "2.0 15.0 20.0"
+        }
+      ],
+      "practice": [
+        {
+          "type": "number",
+          "question": "sales = **20 + 2·temperature + 15·weekend**. Predict sales for a **18 °C weekday** (weekend = 0).",
+          "question_hi": "sales = **20 + 2·temperature + 15·weekend**. **18 °C weekday** (weekend = 0) ki sales predict karo.",
+          "formula": "20 + 2 × 18 + 15 × 0",
+          "answer": 56,
+          "calc": "print(20 + 2 * 18 + 15 * 0)",
+          "explain": "20 + 36 + 0 = 56 coffees.",
+          "explain_hi": "20 + 36 + 0 = 56 coffees.",
+          "simpler": "Weekday means the weekend part adds nothing.",
+          "simpler_hi": "Weekday matlab weekend wala hissa kuch nahi jodta.",
+          "hints": ["2 × 18 = 36", "20 + 36"],
+          "hints_hi": ["2 × 18 = 36", "20 + 36"]
+        },
+        {
+          "type": "mcq",
+          "question": "In sales = 20 + 2·temperature + **15·weekend**, what does the **15** mean?",
+          "question_hi": "sales = 20 + 2·temperature + **15·weekend** mein **15** ka matlab?",
+          "options": ["At the same temperature, a weekend day sells 15 more", "15 coffees are sold every day", "Weekends are 15 °C warmer", "There are 15 weekend days"],
+          "answer": 0,
+          "explain": "A weight is the change in ŷ when that feature goes up by 1 and the others stay the same. Weekend goes from 0 to 1 → +15.",
+          "explain_hi": "Weight ŷ ka badlaav hai jab woh feature 1 badhe aur baaki same rahein. Weekend 0 se 1 → +15.",
+          "simpler": "Weekend bonus = 15 coffees.",
+          "simpler_hi": "Weekend bonus = 15 coffees.",
+          "hints": ["Weekend is 0 or 1.", "What changes when it becomes 1?"],
+          "hints_hi": ["Weekend 0 ya 1 hai.", "1 hone pe kya badalta hai?"]
+        },
+        {
+          "type": "mcq",
+          "question": "Why does the design matrix get a **column of 1s**?",
+          "question_hi": "Design matrix mein **1s ka column** kyun jodte hain?",
+          "options": ["So the intercept w₀ is part of X·w", "To count the rows", "To make it square", "Because features can't be 0"],
+          "answer": 0,
+          "explain": "1 × w₀ = w₀, so the intercept is added to every prediction in the matrix form ŷ = X·w.",
+          "explain_hi": "1 × w₀ = w₀, toh matrix form ŷ = X·w mein intercept har prediction mein jud jaata hai.",
+          "simpler": "The 1s carry w₀ along.",
+          "simpler_hi": "1s w₀ ko saath le jaate hain.",
+          "hints": ["What is 1 × w₀?", "It's about the intercept."],
+          "hints_hi": ["1 × w₀ kya hai?", "Baat intercept ki hai."]
+        },
+        {
+          "type": "number",
+          "question": "Row of X = **[1, 10, 0]** and weights w = **[20, 2, 15]**. What is ŷ = row · w?",
+          "question_hi": "X ki row = **[1, 10, 0]** aur weights w = **[20, 2, 15]**. ŷ = row · w kya hai?",
+          "formula": "1×20 + 10×2 + 0×15",
+          "answer": 40,
+          "calc": "print(1 * 20 + 10 * 2 + 0 * 15)",
+          "explain": "Multiply matching numbers and add: 20 + 20 + 0 = 40.",
+          "explain_hi": "Matching numbers guna karke jodo: 20 + 20 + 0 = 40.",
+          "simpler": "First × first + second × second + third × third.",
+          "simpler_hi": "Pehla × pehla + doosra × doosra + teesra × teesra.",
+          "hints": ["1 × 20 = 20, 10 × 2 = 20", "0 × 15 = 0"],
+          "hints_hi": ["1 × 20 = 20, 10 × 2 = 20", "0 × 15 = 0"]
+        },
+        {
+          "type": "code",
+          "question": "Rent from **[size m², rooms]**. Fit a `LinearRegression` and store the predicted rent for **50 m², 2 rooms** in `pred`.",
+          "question_hi": "**[size m², rooms]** se kiraya. `LinearRegression` fit karo aur **50 m², 2 rooms** ka predicted kiraya `pred` mein rakho.",
+          "starter": "from sklearn.linear_model import LinearRegression\n\nX = [[30, 1], [40, 1], [45, 2], [60, 2], [70, 3]]\ny = [700, 850, 975, 1200, 1400]\n",
+          "solution": "from sklearn.linear_model import LinearRegression\n\nX = [[30, 1], [40, 1], [45, 2], [60, 2], [70, 3]]\ny = [700, 850, 975, 1200, 1400]\nmodel = LinearRegression().fit(X, y)\npred = model.predict([[50, 2]])[0]\nprint(round(pred))",
+          "tests": {
+            "output": "1050",
+            "asserts": [{ "code": "abs(pred - 1050) < 0.5", "msg": "`pred` should be about 1050.", "msg_hi": "`pred` lagbhag 1050 hona chahiye." }]
+          },
+          "explain": "The data follows rent = 250 + 15·size + 25·rooms, so 250 + 750 + 50 = 1050.",
+          "explain_hi": "Data rent = 250 + 15·size + 25·rooms follow karta hai, toh 250 + 750 + 50 = 1050.",
+          "simpler": "Same as before, but each row has two numbers.",
+          "simpler_hi": "Pehle jaisa, bas har row mein do numbers.",
+          "hints": ["model = LinearRegression().fit(X, y)", "pred = model.predict([[50, 2]])[0]"],
+          "hints_hi": ["model = LinearRegression().fit(X, y)", "pred = model.predict([[50, 2]])[0]"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📚 Exam score from **[study hours, hours slept]**. Fit a `LinearRegression`, then store the weight for study hours in `w_study` and for sleep in `w_sleep`.",
+        "intro_hi": "📚 **[study hours, hours slept]** se exam score. `LinearRegression` fit karo, phir study hours ka weight `w_study` mein aur sleep ka `w_sleep` mein rakho.",
+        "starter": "from sklearn.linear_model import LinearRegression\n\nX = [[2, 6], [4, 7], [5, 5], [6, 8], [8, 7]]\ny = [54, 65, 63, 76, 81]\n",
+        "solution": "from sklearn.linear_model import LinearRegression\n\nX = [[2, 6], [4, 7], [5, 5], [6, 8], [8, 7]]\ny = [54, 65, 63, 76, 81]\nmodel = LinearRegression().fit(X, y)\nw_study = model.coef_[0]\nw_sleep = model.coef_[1]\nprint(round(w_study, 1), round(w_sleep, 1))",
+        "tests": {
+          "output": "4.0 3.0",
+          "asserts": [
+            { "code": "abs(w_study - 4) < 0.01", "msg": "`w_study` is model.coef_[0] (about 4).", "msg_hi": "`w_study` model.coef_[0] hai (lagbhag 4)." },
+            { "code": "abs(w_sleep - 3) < 0.01", "msg": "`w_sleep` is model.coef_[1] (about 3).", "msg_hi": "`w_sleep` model.coef_[1] hai (lagbhag 3)." }
+          ]
+        },
+        "explain": "Each extra study hour adds about 4 points and each extra hour of sleep about 3, with the other feature held the same.",
+        "explain_hi": "Har extra study hour lagbhag 4 points jodta hai aur har extra neend ka ghanta lagbhag 3, doosra feature same rakhte hue.",
+        "simpler": "coef_[0] = first column, coef_[1] = second column.",
+        "simpler_hi": "coef_[0] = pehla column, coef_[1] = doosra column.",
+        "hints": ["model = LinearRegression().fit(X, y)", "w_study = model.coef_[0] and w_sleep = model.coef_[1]"],
+        "hints_hi": ["model = LinearRegression().fit(X, y)", "w_study = model.coef_[0] aur w_sleep = model.coef_[1]"]
+      },
+      "recap": [
+        "**Multiple regression**: ŷ = w₀ + w₁x₁ + w₂x₂ + … — one weight per feature.",
+        "A weight = change in ŷ when that feature goes up by 1 and the others stay the same.",
+        "**Design matrix X**: rows = examples, columns = features (+ a column of 1s), so ŷ = X·w."
+      ],
+      "recap_hi": [
+        "**Multiple regression**: ŷ = w₀ + w₁x₁ + w₂x₂ + … — har feature ka ek weight.",
+        "Weight = ŷ ka badlaav jab woh feature 1 badhe aur baaki same rahein.",
+        "**Design matrix X**: rows = examples, columns = features (+ 1s ka column), toh ŷ = X·w."
+      ]
+    },
+    {
+      "id": "ml-normal",
+      "title": "Solving for the weights",
+      "minutes": 6,
+      "book": "Ch 3.3–3.6 · p. 31",
+      "hook": {
+        "emoji": "🧩",
+        "title": "No guessing needed",
+        "title_hi": "Guess karne ki zaroorat nahi",
+        "text": "How does `.fit()` find the best weights? For linear regression there's a direct formula, the **normal equations**. Let's see the idea (no proofs, promise).",
+        "text_hi": "`.fit()` best weights kaise dhoondhta hai? Linear regression ke liye seedha formula hai, **normal equations**. Chalo idea dekhte hain (proof nahi, promise)."
+      },
+      "learn": [
+        {
+          "title": "numpy: arrays and @",
+          "title_hi": "numpy: arrays aur @",
+          "text": "**numpy** is Python's maths library: `np.array` makes a vector or matrix. `A.T` flips rows and columns (the **transpose**), and `A @ B` multiplies matrices.",
+          "text_hi": "**numpy** Python ki maths library hai: `np.array` vector ya matrix banata hai. `A.T` rows aur columns palat-ta hai (**transpose**), aur `A @ B` matrices multiply karta hai.",
+          "code": "import numpy as np\n\nX = np.array([[1, 10], [1, 20]])\nw = np.array([5, 2])\nprint(X @ w)\nprint(X.T)",
+          "output": "[25 45]\n[[ 1  1]\n [10 20]]"
+        },
+        {
+          "title": "The normal equations",
+          "title_hi": "Normal equations",
+          "text": "The weights with the smallest squared error solve **XᵀX·w = Xᵀy**. When XᵀX can be inverted, **w = (XᵀX)⁻¹·Xᵀy**. This is what least squares computes in one go.",
+          "text_hi": "Sabse chhote squared error wale weights **XᵀX·w = Xᵀy** solve karte hain. Jab XᵀX invert ho sakta hai, **w = (XᵀX)⁻¹·Xᵀy**. Least squares ek baar mein yahi nikaalta hai.",
+          "code": "import numpy as np\n\nX = np.array([[1, 1], [1, 2], [1, 3]])\ny = np.array([3, 5, 7])\nw = np.linalg.inv(X.T @ X) @ X.T @ y\nprint(np.round(w, 2))",
+          "output": "[1. 2.]"
+        },
+        {
+          "title": "When the inverse doesn't exist",
+          "title_hi": "Jab inverse exist na kare",
+          "text": "If two columns carry the same information (e.g. price in euros **and** in cents), XᵀX cannot be inverted and there's no single answer. The **pseudo-inverse** X⁺, computed with the **SVD** (a way to split a matrix into simple pieces), still gives the least-squares solution with the smallest weights.",
+          "text_hi": "Agar do columns same information rakhte hain (jaise price euros **aur** cents mein), toh XᵀX invert nahi hota aur ek akela jawab nahi hai. **Pseudo-inverse** X⁺, jo **SVD** (matrix ko simple tukdon mein todne ka tareeka) se nikalta hai, phir bhi sabse chhote weights wala least-squares solution deta hai.",
+          "code": "import numpy as np\n\nX = np.array([[1, 1], [1, 2], [1, 3]])\ny = np.array([3, 5, 7])\nw = np.linalg.pinv(X) @ y\nprint(np.allclose(w, [1, 2]))",
+          "output": "True"
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import numpy as np\n\nX = np.array([[1, 3], [1, 5]])\nw = np.array([10, 2])\nprint(X @ w)",
+          "options": ["[16 20]", "[13 15]", "[10 2]", "[30 50]"],
+          "answer": 0,
+          "explain": "Row 1: 1×10 + 3×2 = 16. Row 2: 1×10 + 5×2 = 20.",
+          "explain_hi": "Row 1: 1×10 + 3×2 = 16. Row 2: 1×10 + 5×2 = 20.",
+          "simpler": "Each row times w, like the design-matrix exercise.",
+          "simpler_hi": "Har row times w, design-matrix exercise jaisa.",
+          "hints": ["Do one row at a time.", "1×10 + 3×2"],
+          "hints_hi": ["Ek baar mein ek row.", "1×10 + 3×2"]
+        },
+        {
+          "type": "predict",
+          "code": "import numpy as np\n\nA = np.array([[1, 2, 3]])\nprint(A.T.shape)",
+          "options": ["(3, 1)", "(1, 3)", "(3, 3)", "(1, 1)"],
+          "answer": 0,
+          "explain": "A has 1 row and 3 columns. The transpose has 3 rows and 1 column.",
+          "explain_hi": "A mein 1 row aur 3 columns hain. Transpose mein 3 rows aur 1 column.",
+          "simpler": "Transpose swaps the two numbers of the shape.",
+          "simpler_hi": "Transpose shape ke dono numbers palat deta hai.",
+          "hints": ["shape = (rows, columns).", "Transpose swaps them."],
+          "hints_hi": ["shape = (rows, columns).", "Transpose unhe palat-ta hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "What do the **normal equations** give you?",
+          "question_hi": "**Normal equations** kya dete hain?",
+          "options": ["The weights with the smallest sum of squared errors", "The test accuracy", "The best k for kNN", "The Gini index"],
+          "answer": 0,
+          "explain": "Solving XᵀX·w = Xᵀy gives the least-squares weights directly.",
+          "explain_hi": "XᵀX·w = Xᵀy solve karne se seedhe least-squares weights milte hain.",
+          "simpler": "A formula for the best line.",
+          "simpler_hi": "Best line ka formula.",
+          "hints": ["It's about linear regression.", "Least squares."],
+          "hints_hi": ["Linear regression ke baare mein.", "Least squares."]
+        },
+        {
+          "type": "mcq",
+          "question": "Your features include height in **cm** and height in **metres**. What goes wrong?",
+          "question_hi": "Tumhare features mein height **cm** mein aur **metres** mein dono hain. Kya galat hota hai?",
+          "options": ["XᵀX can't be inverted; use the pseudo-inverse", "Nothing", "The model becomes a tree", "The data becomes one-hot"],
+          "answer": 0,
+          "explain": "One column is just 100 × the other, so they carry the same information. Many weight combinations fit equally well; the pseudo-inverse picks the smallest one.",
+          "explain_hi": "Ek column doosre ka bas 100 guna hai, toh same information. Kai weight combinations barabar fit karte hain; pseudo-inverse sabse chhota chunta hai.",
+          "simpler": "Two columns saying the same thing confuse the formula.",
+          "simpler_hi": "Same baat kehne wale do columns formula ko confuse karte hain.",
+          "hints": ["Card 3.", "Same information twice."],
+          "hints_hi": ["Card 3.", "Same information do baar."]
+        },
+        {
+          "type": "fill",
+          "question": "Solve least squares with the pseudo-inverse.",
+          "question_hi": "Pseudo-inverse se least squares solve karo.",
+          "code": "import numpy as np\nX = np.array([[1, 0], [1, 1], [1, 2]])\ny = np.array([1, 3, 5])\nw = np.linalg.___(X) @ y\nprint(np.allclose(w, [1, 2]))",
+          "options": ["pinv", "inv", "T", "svd"],
+          "answers": ["pinv"],
+          "output": "True",
+          "explain": "`np.linalg.pinv(X)` is the pseudo-inverse X⁺, and X⁺·y gives the weights.",
+          "explain_hi": "`np.linalg.pinv(X)` pseudo-inverse X⁺ hai, aur X⁺·y weights deta hai.",
+          "simpler": "p-inv = pseudo-inverse.",
+          "simpler_hi": "p-inv = pseudo-inverse.",
+          "hints": ["\"p\" for pseudo.", "Card 3."],
+          "hints_hi": ["\"p\" pseudo ke liye.", "Card 3."]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🧮 Café data: temperatures `[10, 20, 30]`, sales `[25, 45, 65]`. Build the design matrix `X` (a column of 1s, then the temperature) as a numpy array and compute `w` with the **normal equations**.",
+        "intro_hi": "🧮 Café data: temperatures `[10, 20, 30]`, sales `[25, 45, 65]`. Design matrix `X` (1s ka column, phir temperature) numpy array ki tarah banao aur **normal equations** se `w` nikaalo.",
+        "starter": "import numpy as np\n\ny = np.array([25, 45, 65])\n",
+        "solution": "import numpy as np\n\ny = np.array([25, 45, 65])\nX = np.array([[1, 10], [1, 20], [1, 30]])\nw = np.linalg.inv(X.T @ X) @ X.T @ y\nprint(np.round(w, 2))",
+        "tests": {
+          "asserts": [
+            { "code": "np.array(X).shape == (3, 2)", "msg": "X should have 3 rows and 2 columns: [1, temperature].", "msg_hi": "X mein 3 rows aur 2 columns hone chahiye: [1, temperature]." },
+            { "code": "np.allclose(w, [5, 2])", "msg": "`w` should be [5, 2]: sales = 5 + 2·temperature.", "msg_hi": "`w` [5, 2] hona chahiye: sales = 5 + 2·temperature." }
+          ]
+        },
+        "explain": "w = (XᵀX)⁻¹Xᵀy = [5, 2], so sales = 5 + 2·temperature. `np.linalg.pinv(X) @ y` gives the same answer.",
+        "explain_hi": "w = (XᵀX)⁻¹Xᵀy = [5, 2], toh sales = 5 + 2·temperature. `np.linalg.pinv(X) @ y` bhi same jawab deta hai.",
+        "simpler": "Copy the formula from card 2 with your own X.",
+        "simpler_hi": "Card 2 ka formula apne X ke saath copy karo.",
+        "hints": ["X = np.array([[1, 10], [1, 20], [1, 30]])", "w = np.linalg.inv(X.T @ X) @ X.T @ y"],
+        "hints_hi": ["X = np.array([[1, 10], [1, 20], [1, 30]])", "w = np.linalg.inv(X.T @ X) @ X.T @ y"]
+      },
+      "recap": [
+        "numpy: `np.array`, `.T` (transpose), `@` (matrix multiply).",
+        "**Normal equations**: XᵀX·w = Xᵀy → w = (XᵀX)⁻¹Xᵀy.",
+        "If XᵀX can't be inverted, the **pseudo-inverse** (via SVD, `np.linalg.pinv`) still works."
+      ],
+      "recap_hi": [
+        "numpy: `np.array`, `.T` (transpose), `@` (matrix multiply).",
+        "**Normal equations**: XᵀX·w = Xᵀy → w = (XᵀX)⁻¹Xᵀy.",
+        "Agar XᵀX invert na ho, **pseudo-inverse** (SVD se, `np.linalg.pinv`) phir bhi chalta hai."
+      ]
+    },
+    {
+      "id": "ml-evalreg",
+      "title": "How good is a regression?",
+      "minutes": 6,
+      "book": "Ch 3.7 · p. 43",
+      "hook": {
+        "emoji": "📏",
+        "title": "Off by how much?",
+        "title_hi": "Kitna galat?",
+        "text": "Precision and recall are for groups. For numbers, we ask: **how far off** are the predictions, on average? And how much better is the model than just guessing the average?",
+        "text_hi": "Precision aur recall groups ke liye hain. Numbers ke liye poochhte hain: predictions average mein **kitni door** hain? Aur model sirf average guess karne se kitna behtar hai?"
+      },
+      "learn": [
+        {
+          "title": "MSE: mean squared error",
+          "title_hi": "MSE: mean squared error",
+          "text": "**MSE** = the average of (real − predicted)². Errors of −1, 0 and 2 give (1 + 0 + 4) / 3 ≈ 1.67. Smaller is better, and its square root (**RMSE**) is back in the original units.",
+          "text_hi": "**MSE** = (asli − predicted)² ka average. Errors −1, 0 aur 2 se (1 + 0 + 4) / 3 ≈ 1.67. Chhota behtar hai, aur iska square root (**RMSE**) wapas original units mein hota hai.",
+          "code": "from sklearn.metrics import mean_squared_error\n\nreal = [10, 12, 15]\npred = [11, 12, 13]\nprint(round(mean_squared_error(real, pred), 2))",
+          "output": "1.67"
+        },
+        {
+          "title": "R²: compared with guessing the mean",
+          "title_hi": "R²: mean guess karne se tulna",
+          "text": "**R² = 1 − (sum of squared errors) / (sum of squared distances to the mean of y)**. R² = 1 is perfect, 0 is no better than always guessing the average, and below 0 is worse than that.",
+          "text_hi": "**R² = 1 − (squared errors ka sum) / (y ke mean se squared dooriyon ka sum)**. R² = 1 perfect hai, 0 matlab hamesha average guess karne se behtar nahi, aur 0 se kam usse bhi bura.",
+          "code": "from sklearn.metrics import r2_score\n\nreal = [2, 4, 6]\npred = [3, 4, 5]\nprint(r2_score(real, pred))",
+          "output": "0.75"
+        },
+        {
+          "title": "Reading the weights",
+          "title_hi": "Weights padhna",
+          "text": "A weight tells you how much ŷ changes per unit of that feature, **with the others held fixed**. Weights only compare fairly when the features are on the same scale. And a weight shows a pattern in the data, not proof that one thing **causes** the other.",
+          "text_hi": "Weight batata hai us feature ki har unit pe ŷ kitna badalta hai, **baaki ko same rakhte hue**. Weights tabhi sahi compare hote hain jab features same scale pe hon. Aur weight data ka pattern dikhata hai, yeh saboot nahi ki ek cheez doosri ko **cause** karti hai."
+        }
+      ],
+      "practice": [
+        {
+          "type": "number",
+          "question": "Real sales **[20, 30, 40]**, predicted **[22, 30, 37]**. What is the **MSE**? Round to 2 decimals.",
+          "question_hi": "Asli sales **[20, 30, 40]**, predicted **[22, 30, 37]**. **MSE** kya hai? 2 decimals tak round karo.",
+          "formula": "MSE = ((20−22)² + (30−30)² + (40−37)²) / 3",
+          "answer": 4.33,
+          "decimals": 2,
+          "calc": "print(((20 - 22) ** 2 + (30 - 30) ** 2 + (40 - 37) ** 2) / 3)",
+          "explain": "Errors −2, 0, 3 → squares 4, 0, 9 → 13 / 3 ≈ 4.33.",
+          "explain_hi": "Errors −2, 0, 3 → squares 4, 0, 9 → 13 / 3 ≈ 4.33.",
+          "simpler": "Square each error, add, divide by 3.",
+          "simpler_hi": "Har error ka square, jodo, 3 se divide.",
+          "hints": ["Squares: 4, 0, 9.", "13 / 3"],
+          "hints_hi": ["Squares: 4, 0, 9.", "13 / 3"]
+        },
+        {
+          "type": "number",
+          "question": "Real **[1, 3, 5]** (mean 3), predicted **[2, 3, 4]**. What is **R²**?",
+          "question_hi": "Asli **[1, 3, 5]** (mean 3), predicted **[2, 3, 4]**. **R²** kya hai?",
+          "formula": "R² = 1 − (1 + 0 + 1) / (4 + 0 + 4)",
+          "answer": 0.75,
+          "calc": "print(1 - (1 + 0 + 1) / (4 + 0 + 4))",
+          "explain": "Squared errors: 1 + 0 + 1 = 2. Squared distances to the mean 3: 4 + 0 + 4 = 8. R² = 1 − 2/8 = 0.75.",
+          "explain_hi": "Squared errors: 1 + 0 + 1 = 2. Mean 3 se squared dooriyan: 4 + 0 + 4 = 8. R² = 1 − 2/8 = 0.75.",
+          "simpler": "Errors on top, spread around the mean on the bottom.",
+          "simpler_hi": "Upar errors, neeche mean ke aas-paas ka phailaav.",
+          "hints": ["Top: 2. Bottom: 8.", "1 − 0.25"],
+          "hints_hi": ["Upar: 2. Neeche: 8.", "1 − 0.25"]
+        },
+        {
+          "type": "mcq",
+          "question": "A model has **R² = 0**. What does that mean?",
+          "question_hi": "Model ka **R² = 0** hai. Iska matlab?",
+          "options": ["It's no better than always predicting the average", "It's perfect", "It has zero errors", "It predicts 0 every time"],
+          "answer": 0,
+          "explain": "R² compares with the 'always guess the mean' model. 0 means equally good, i.e. useless.",
+          "explain_hi": "R² 'hamesha mean guess karo' model se tulna karta hai. 0 matlab barabar, yaani bekaar.",
+          "simpler": "R² 0 = no better than a lazy guess.",
+          "simpler_hi": "R² 0 = aalsi guess se behtar nahi.",
+          "hints": ["Card 2.", "What does it compare with?"],
+          "hints_hi": ["Card 2.", "Kisse tulna karta hai?"]
+        },
+        {
+          "type": "mcq",
+          "question": "Ice-cream sales have a big weight in a model that predicts sunburn cases. Does ice cream **cause** sunburn?",
+          "question_hi": "Sunburn cases predict karne wale model mein ice-cream sales ka weight bada hai. Kya ice cream sunburn **cause** karti hai?",
+          "options": ["No; both rise on sunny days. A weight is a pattern, not a cause", "Yes, the weight proves it", "Only if R² = 1", "Only for children"],
+          "answer": 0,
+          "explain": "Sunny weather drives both. Regression weights show patterns in the data, not causes.",
+          "explain_hi": "Dhoop dono ko badhati hai. Regression weights data ke patterns dikhate hain, causes nahi.",
+          "simpler": "Together ≠ because of.",
+          "simpler_hi": "Saath hona ≠ wajah hona.",
+          "hints": ["What do sunny days do?", "Card 3."],
+          "hints_hi": ["Dhoop wale din kya karte hain?", "Card 3."]
+        },
+        {
+          "type": "match",
+          "question": "Match each metric with its meaning.",
+          "question_hi": "Har metric ko uske matlab se milao.",
+          "pairs": [
+            ["MSE", "average squared error"],
+            ["RMSE", "error in the original units"],
+            ["R² = 1", "perfect predictions"],
+            ["R² < 0", "worse than guessing the mean"]
+          ],
+          "explain": "MSE averages squared errors, RMSE takes its square root, R² compares with the mean.",
+          "explain_hi": "MSE squared errors ka average, RMSE uska square root, R² mean se tulna.",
+          "simpler": "MSE/RMSE: smaller is better. R²: bigger is better.",
+          "simpler_hi": "MSE/RMSE: chhota behtar. R²: bada behtar.",
+          "hints": ["R = root.", "R² can be negative."],
+          "hints_hi": ["R = root.", "R² negative ho sakta hai."]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📊 Evaluate a café model on test days. Store `mean_squared_error(real, pred)` in `mse` and `r2_score(real, pred)` in `r2`.",
+        "intro_hi": "📊 Test days pe café model evaluate karo. `mean_squared_error(real, pred)` ko `mse` mein aur `r2_score(real, pred)` ko `r2` mein rakho.",
+        "starter": "from sklearn.metrics import mean_squared_error, r2_score\n\nreal = [40, 55, 60, 80]\npred = [42, 52, 63, 79]\n",
+        "solution": "from sklearn.metrics import mean_squared_error, r2_score\n\nreal = [40, 55, 60, 80]\npred = [42, 52, 63, 79]\nmse = mean_squared_error(real, pred)\nr2 = r2_score(real, pred)\nprint(mse, round(r2, 3))",
+        "tests": {
+          "asserts": [
+            { "code": "abs(mse - 5.75) < 1e-9", "msg": "`mse` should be 5.75.", "msg_hi": "`mse` 5.75 hona chahiye." },
+            { "code": "abs(r2 - (1 - 23 / 818.75)) < 1e-9", "msg": "`r2` should be r2_score(real, pred) ≈ 0.972.", "msg_hi": "`r2` r2_score(real, pred) ≈ 0.972 hona chahiye." }
+          ]
+        },
+        "explain": "Errors 2, −3, 3, −1 → MSE = (4 + 9 + 9 + 1) / 4 = 5.75. R² ≈ 0.97: much better than guessing the average.",
+        "explain_hi": "Errors 2, −3, 3, −1 → MSE = (4 + 9 + 9 + 1) / 4 = 5.75. R² ≈ 0.97: average guess karne se bahut behtar.",
+        "simpler": "Two function calls: real first, predicted second.",
+        "simpler_hi": "Do function calls: pehle asli, phir predicted.",
+        "hints": ["mse = mean_squared_error(real, pred)", "r2 = r2_score(real, pred)"],
+        "hints_hi": ["mse = mean_squared_error(real, pred)", "r2 = r2_score(real, pred)"]
+      },
+      "recap": [
+        "**MSE** = average squared error (smaller is better); **RMSE** is in the original units.",
+        "**R²**: 1 = perfect, 0 = as good as guessing the mean, below 0 = worse.",
+        "A weight = effect with the others held fixed. A pattern, **not** proof of cause."
+      ],
+      "recap_hi": [
+        "**MSE** = squared error ka average (chhota behtar); **RMSE** original units mein.",
+        "**R²**: 1 = perfect, 0 = mean guess jitna, 0 se kam = bura.",
+        "Weight = baaki ko same rakhte hue asar. Pattern hai, cause ka **saboot nahi**."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "☕",
+    "title": "Café sales predictor",
+    "title_hi": "Café sales predictor",
+    "story": "The café near your campus wants to know how many coffees to prepare. ☕ Build the model, read it, and check if it's any good.",
+    "story_hi": "Campus ke paas wala café jaanna chahta hai kitni coffees taiyaar karein. ☕ Model banao, use padho, aur check karo ki woh achha hai ya nahi.",
+    "tasks": [
+      {
+        "type": "number",
+        "intro": "The owner's rule of thumb is sales = **30 + 1.5·temperature + 20·weekend**. How many coffees for a **20 °C Saturday**?",
+        "intro_hi": "Owner ka andaaza hai sales = **30 + 1.5·temperature + 20·weekend**. **20 °C Saturday** ke liye kitni coffees?",
+        "formula": "30 + 1.5 × 20 + 20 × 1",
+        "answer": 80,
+        "calc": "print(30 + 1.5 * 20 + 20 * 1)",
+        "explain": "30 + 30 + 20 = 80 coffees.",
+        "explain_hi": "30 + 30 + 20 = 80 coffees.",
+        "simpler": "Saturday is a weekend day, so weekend = 1.",
+        "simpler_hi": "Saturday weekend hai, toh weekend = 1.",
+        "hints": ["1.5 × 20 = 30", "30 + 30 + 20"],
+        "hints_hi": ["1.5 × 20 = 30", "30 + 30 + 20"]
+      },
+      {
+        "type": "mcq",
+        "intro": "A tree gets **R² = 1.00** on the training days and **R² = 0.41** on test days. A linear model gets **0.88** on training and **0.86** on test. Which do you give the café?",
+        "intro_hi": "Ek tree training days pe **R² = 1.00** aur test days pe **R² = 0.41** paata hai. Linear model training pe **0.88** aur test pe **0.86**. Café ko kaunsa doge?",
+        "options": ["The linear model: it does better on new days", "The tree: it's perfect on training", "Either, they're equal", "Neither, R² must be 1"],
+        "answer": 0,
+        "explain": "The tree overfits (perfect training, poor test). The linear model is far better on new data, which is what the café cares about.",
+        "explain_hi": "Tree overfit karta hai (training perfect, test kharab). Linear model naye data pe kahin behtar hai, aur café ko wahi chahiye.",
+        "simpler": "Judge by the test score.",
+        "simpler_hi": "Test score se judge karo.",
+        "hints": ["Ignore the training numbers.", "Compare 0.41 and 0.86."],
+        "hints_hi": ["Training numbers ignore karo.", "0.41 aur 0.86 compare karo."]
+      },
+      {
+        "type": "code",
+        "intro": "Build it: features **[temperature, weekend]**. Split with `test_size=0.25, random_state=0`, fit a `LinearRegression` on the training part, and store the **test R²** (`model.score(X_test, y_test)`) in `r2`.",
+        "intro_hi": "Banao: features **[temperature, weekend]**. `test_size=0.25, random_state=0` se split karo, training hisse pe `LinearRegression` fit karo, aur **test R²** (`model.score(X_test, y_test)`) `r2` mein rakho.",
+        "starter": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\n\nX = [[8, 0], [12, 1], [15, 0], [18, 1], [20, 0], [22, 1], [25, 0], [28, 1]]\ny = [42, 69, 52, 78, 61, 86, 66, 93]\n",
+        "solution": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\n\nX = [[8, 0], [12, 1], [15, 0], [18, 1], [20, 0], [22, 1], [25, 0], [28, 1]]\ny = [42, 69, 52, 78, 61, 86, 66, 93]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\nmodel = LinearRegression().fit(X_train, y_train)\nr2 = model.score(X_test, y_test)\nprint(round(r2, 2))",
+        "tests": {
+          "asserts": [
+            { "code": "len(X_test) == 2", "msg": "Use test_size=0.25 (2 test days).", "msg_hi": "test_size=0.25 use karo (2 test days)." },
+            { "code": "abs(r2 - model.score(X_test, y_test)) < 1e-9 and r2 > 0.9", "msg": "`r2` should be model.score(X_test, y_test) (above 0.9 here).", "msg_hi": "`r2` model.score(X_test, y_test) hona chahiye (yahan 0.9 se upar)." }
+          ],
+          "mustContain": [{ "text": "fit(X_train, y_train)", "msg": "Fit on the training part only.", "msg_hi": "Sirf training hisse pe fit karo." }]
+        },
+        "explain": "For regression models, `.score()` returns R². The data is nearly linear, so the test R² is high.",
+        "explain_hi": "Regression models ke liye `.score()` R² deta hai. Data lagbhag linear hai, toh test R² high hai.",
+        "simpler": "Split → fit(train) → score(test).",
+        "simpler_hi": "Split → fit(train) → score(test).",
+        "hints": ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)", "model = LinearRegression().fit(X_train, y_train) then r2 = model.score(X_test, y_test)"],
+        "hints_hi": ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)", "model = LinearRegression().fit(X_train, y_train) phir r2 = model.score(X_test, y_test)"]
+      }
+    ]
+  }
+}

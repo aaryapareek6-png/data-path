@@ -1,0 +1,862 @@
+{
+  "id": "pandas-1",
+  "track": "pandas",
+  "title": "Tables in Python",
+  "title_hi": "Python mein Tables",
+  "subtitle": "Series, DataFrames, reading CSVs, picking and filtering",
+  "subtitle_hi": "Series, DataFrames, CSV padhna, chunna aur filter karna",
+  "lessons": [
+    {
+      "id": "pd-intro",
+      "title": "Meet pandas",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🐼",
+        "title": "Spreadsheets, but in code",
+        "title_hi": "Spreadsheets, par code mein",
+        "text": "You already know lists and dictionaries. **pandas** turns them into proper tables with rows and columns, like a spreadsheet you can control with one line of code.",
+        "text_hi": "Tum lists aur dictionaries jaante ho. **pandas** unhe asli tables mein badalta hai, rows aur columns ke saath, jaise ek spreadsheet jise ek line code se control kar sakte ho."
+      },
+      "learn": [
+        {
+          "title": "import pandas as pd",
+          "title_hi": "import pandas as pd",
+          "text": "pandas is a **module** (a toolbox), like `math`. Everyone imports it with the short name **pd**, so you write `pd.something`.",
+          "text_hi": "pandas ek **module** (toolbox) hai, `math` jaisa. Sab ise chhote naam **pd** se import karte hain, toh tum `pd.something` likhte ho."
+        },
+        {
+          "title": "A Series: one column",
+          "title_hi": "Series: ek column",
+          "text": "A **Series** is one column of values with labels on the left, called the **index**. By default the index is 0, 1, 2 …, just like list positions.",
+          "text_hi": "**Series** values ka ek column hai jiske left mein labels hote hain, unhe **index** kehte hain. Default index 0, 1, 2 … hota hai, bilkul list positions jaisa.",
+          "code": "import pandas as pd\n\nprices = pd.Series([3.5, 2.0, 2.5])\nprint(prices)",
+          "output": "0    3.5\n1    2.0\n2    2.5\ndtype: float64"
+        },
+        {
+          "title": "A DataFrame: a whole table",
+          "title_hi": "DataFrame: poori table",
+          "text": "A **DataFrame** is a table. The easiest way to make one is from a dictionary: each key becomes a **column name** and each list becomes that column.",
+          "text_hi": "**DataFrame** ek table hai. Banane ka sabse aasaan tareeka dictionary hai: har key **column ka naam** banti hai aur har list woh column.",
+          "code": "import pandas as pd\n\nmenu = pd.DataFrame({'item': ['Latte', 'Tea', 'Muffin'], 'price': [3.5, 2.0, 3.0]})\nprint(menu)",
+          "output": "     item  price\n0   Latte    3.5\n1     Tea    2.0\n2  Muffin    3.0",
+          "liveTable": true
+        },
+        {
+          "title": "Size and column names",
+          "title_hi": "Size aur column names",
+          "text": "`df.shape` gives (rows, columns) and `len(df)` gives the number of rows. `list(df.columns)` gives the column names as a normal list. (**df** is the usual short name for a DataFrame.)",
+          "text_hi": "`df.shape` (rows, columns) deta hai aur `len(df)` rows ki ginti. `list(df.columns)` column names ko normal list ki tarah deta hai. (**df** DataFrame ka aam chhota naam hai.)",
+          "code": "import pandas as pd\n\nmenu = pd.DataFrame({'item': ['Latte', 'Tea', 'Muffin'], 'price': [3.5, 2.0, 3.0]})\nprint(menu.shape)\nprint(list(menu.columns))",
+          "output": "(3, 2)\n['item', 'price']"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What is the difference between a **Series** and a **DataFrame**?",
+          "question_hi": "**Series** aur **DataFrame** mein kya farak hai?",
+          "options": ["A Series is one column; a DataFrame is a whole table", "A Series is a table; a DataFrame is one value", "They are exactly the same", "A Series can only hold text"],
+          "answer": 0,
+          "explain": "A Series is a single labelled column. A DataFrame puts several columns side by side.",
+          "explain_hi": "Series ek labelled column hai. DataFrame kai columns ko saath-saath rakhta hai.",
+          "simpler": "Series = one column. DataFrame = many columns.",
+          "simpler_hi": "Series = ek column. DataFrame = kai columns.",
+          "hints": ["Look at cards 2 and 3.", "Which one has many columns?"],
+          "hints_hi": ["Card 2 aur 3 dekho.", "Kisme kai columns hain?"]
+        },
+        {
+          "type": "fill",
+          "question": "Import pandas with its usual short name.",
+          "question_hi": "pandas ko uske aam chhote naam se import karo.",
+          "code": "import pandas as ___\ns = ___.Series([1, 2, 3])\nprint(len(s))",
+          "options": ["pd", "pd", "pandas", "df"],
+          "answers": ["pd", "pd"],
+          "output": "3",
+          "explain": "`import pandas as pd` gives the toolbox the short name pd, so you write pd.Series.",
+          "explain_hi": "`import pandas as pd` toolbox ko chhota naam pd deta hai, toh tum pd.Series likhte ho.",
+          "simpler": "pandas → pd, everywhere.",
+          "simpler_hi": "pandas → pd, har jagah.",
+          "hints": ["Two letters.", "The same name goes in both blanks."],
+          "hints_hi": ["Do letters.", "Dono blanks mein same naam."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.DataFrame({'name': ['Ana', 'Ben', 'Cy', 'Dev'], 'age': [19, 21, 20, 22], 'city': ['Delft', 'Utrecht', 'Delft', 'Leiden']})\nprint(df.shape)",
+          "options": ["(4, 3)", "(3, 4)", "4", "(4, 4)"],
+          "answer": 0,
+          "explain": "4 students (rows) and 3 columns: name, age, city. Rows always come first.",
+          "explain_hi": "4 students (rows) aur 3 columns: name, age, city. Rows hamesha pehle aati hain.",
+          "simpler": "(rows, columns).",
+          "simpler_hi": "(rows, columns).",
+          "hints": ["Count the names: that's the rows.", "Count the keys: that's the columns."],
+          "hints_hi": ["Names gino: yeh rows hain.", "Keys gino: yeh columns hain."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ns = pd.Series([10, 20, 30])\nprint(s.sum(), s.max())",
+          "options": ["60 30", "30 60", "3 30", "[10, 20, 30]"],
+          "answer": 0,
+          "explain": "A Series has handy maths: sum() adds everything (60) and max() finds the biggest (30).",
+          "explain_hi": "Series mein handy maths hai: sum() sab jodta hai (60) aur max() sabse bada dhoondhta hai (30).",
+          "simpler": "10 + 20 + 30 = 60. Biggest = 30.",
+          "simpler_hi": "10 + 20 + 30 = 60. Sabse bada = 30.",
+          "hints": ["sum adds them up.", "max is the largest value."],
+          "hints_hi": ["sum sab jodta hai.", "max sabse badi value hai."]
+        },
+        {
+          "type": "match",
+          "question": "Match each piece of code with what it gives.",
+          "question_hi": "Har code ko uske result se milao.",
+          "pairs": [
+            ["df.shape", "(rows, columns)"],
+            ["len(df)", "number of rows"],
+            ["list(df.columns)", "the column names"],
+            ["pd.Series([…])", "a single column"]
+          ],
+          "explain": "shape is both sizes, len is only the rows, columns are the names, Series is one column.",
+          "explain_hi": "shape dono sizes, len sirf rows, columns naam hain, Series ek column.",
+          "simpler": "shape = size, columns = names.",
+          "simpler_hi": "shape = size, columns = naam.",
+          "hints": ["len counts rows.", "shape has two numbers."],
+          "hints_hi": ["len rows ginta hai.", "shape mein do numbers."]
+        },
+        {
+          "type": "code",
+          "question": "Make a DataFrame `students` with columns **name** (`'Ana'`, `'Ben'`, `'Cy'`) and **score** (`78`, `91`, `65`). Then print its shape.",
+          "question_hi": "DataFrame `students` banao jisme columns **name** (`'Ana'`, `'Ben'`, `'Cy'`) aur **score** (`78`, `91`, `65`) hon. Phir uska shape print karo.",
+          "starter": "import pandas as pd\n\n",
+          "solution": "import pandas as pd\n\nstudents = pd.DataFrame({'name': ['Ana', 'Ben', 'Cy'], 'score': [78, 91, 65]})\nprint(students.shape)",
+          "tests": {
+            "output": "(3, 2)",
+            "asserts": [
+              { "code": "list(students.columns) == ['name', 'score']", "msg": "The columns should be named 'name' and 'score'.", "msg_hi": "Columns ke naam 'name' aur 'score' hone chahiye." },
+              { "code": "list(students['score']) == [78, 91, 65]", "msg": "The scores should be 78, 91, 65 in that order.", "msg_hi": "Scores 78, 91, 65 isi order mein hone chahiye." }
+            ]
+          },
+          "explain": "A dictionary of lists → pd.DataFrame(...). 3 students and 2 columns gives (3, 2).",
+          "explain_hi": "Lists ki dictionary → pd.DataFrame(...). 3 students aur 2 columns se (3, 2).",
+          "simpler": "Copy card 3, change the names and numbers.",
+          "simpler_hi": "Card 3 copy karo, naam aur numbers badlo.",
+          "hints": ["students = pd.DataFrame({'name': [...], 'score': [...]})", "print(students.shape)"],
+          "hints_hi": ["students = pd.DataFrame({'name': [...], 'score': [...]})", "print(students.shape)"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "☕ Make a Series `sales` with the café's coffees sold this week: `[12, 15, 9, 11, 20]`. Store the **total** in `total` and the **average** (`.mean()`) in `avg`.",
+        "intro_hi": "☕ Is hafte café ki bikti coffees ki Series `sales` banao: `[12, 15, 9, 11, 20]`. **Total** `total` mein aur **average** (`.mean()`) `avg` mein rakho.",
+        "starter": "import pandas as pd\n\n",
+        "solution": "import pandas as pd\n\nsales = pd.Series([12, 15, 9, 11, 20])\ntotal = sales.sum()\navg = sales.mean()\nprint(total, avg)",
+        "tests": {
+          "asserts": [
+            { "code": "total == 67", "msg": "`total` should be 67.", "msg_hi": "`total` 67 hona chahiye." },
+            { "code": "abs(avg - 13.4) < 1e-9", "msg": "`avg` should be 13.4 (use .mean()).", "msg_hi": "`avg` 13.4 hona chahiye (.mean() use karo)." }
+          ]
+        },
+        "explain": "12 + 15 + 9 + 11 + 20 = 67, and 67 / 5 = 13.4.",
+        "explain_hi": "12 + 15 + 9 + 11 + 20 = 67, aur 67 / 5 = 13.4.",
+        "simpler": "Series, then .sum() and .mean().",
+        "simpler_hi": "Series, phir .sum() aur .mean().",
+        "hints": ["sales = pd.Series([12, 15, 9, 11, 20])", "total = sales.sum() and avg = sales.mean()"],
+        "hints_hi": ["sales = pd.Series([12, 15, 9, 11, 20])", "total = sales.sum() aur avg = sales.mean()"]
+      },
+      "recap": [
+        "`import pandas as pd` — pandas is the table toolbox.",
+        "A **Series** is one labelled column; a **DataFrame** is a table (make it from a dict of lists).",
+        "`df.shape` = (rows, columns), `len(df)` = rows, `df.columns` = names."
+      ],
+      "recap_hi": [
+        "`import pandas as pd` — pandas tables ka toolbox hai.",
+        "**Series** ek labelled column hai; **DataFrame** table hai (lists ki dict se banao).",
+        "`df.shape` = (rows, columns), `len(df)` = rows, `df.columns` = naam."
+      ]
+    },
+    {
+      "id": "pd-read",
+      "title": "Reading a CSV",
+      "minutes": 5,
+      "hook": {
+        "emoji": "📄",
+        "title": "Real data lives in files",
+        "title_hi": "Asli data files mein rehta hai",
+        "text": "The café keeps its sales in a file called **cafe.csv**. In the Python track you read CSVs line by line. pandas does it in **one line**.",
+        "text_hi": "Café apni sales **cafe.csv** file mein rakhta hai. Python track mein tumne CSV line by line padha tha. pandas yeh **ek line** mein karta hai."
+      },
+      "learn": [
+        {
+          "title": "pd.read_csv",
+          "title_hi": "pd.read_csv",
+          "text": "`pd.read_csv('cafe.csv')` reads the whole file into a DataFrame. The first line of the file becomes the column names. Numbers become real numbers automatically.",
+          "text_hi": "`pd.read_csv('cafe.csv')` poori file ko DataFrame mein padh leta hai. File ki pehli line column names ban jaati hai. Numbers apne aap asli numbers ban jaate hain.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.shape)",
+          "output": "(9, 5)",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "A first look: head and tail",
+          "title_hi": "Pehli nazar: head aur tail",
+          "text": "`df.head()` shows the first 5 rows and `df.head(3)` the first 3. `df.tail()` shows the last rows. Always look at your data before doing anything else.",
+          "text_hi": "`df.head()` pehli 5 rows dikhata hai aur `df.head(3)` pehli 3. `df.tail()` aakhri rows dikhata hai. Kuch bhi karne se pehle hamesha apna data dekho.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.head(3))",
+          "output": "   day       item category  price  qty\n0  Mon      Latte   coffee    3.5   12\n1  Mon        Tea      tea    2.0    8\n2  Mon  Croissant     food    2.5   10",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "Quick numbers: describe",
+          "title_hi": "Jaldi numbers: describe",
+          "text": "`df.describe()` gives count, mean, std (spread), min, max and the quartiles for every number column. It's a one-line summary of your data.",
+          "text_hi": "`df.describe()` har number column ke liye count, mean, std (phailaav), min, max aur quartiles deta hai. Yeh data ka ek-line summary hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.describe().round(2))",
+          "output": "       price    qty\ncount   9.00   9.00\nmean    2.78   9.22\nstd     0.62   3.15\nmin     2.00   5.00\n25%     2.50   7.00\n50%     2.50   9.00\n75%     3.50  11.00\nmax     3.50  15.00",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Where do the **column names** come from when you use `pd.read_csv`?",
+          "question_hi": "`pd.read_csv` use karne par **column names** kahan se aate hain?",
+          "options": ["The first line of the file", "You must always type them", "The last line of the file", "pandas makes them up"],
+          "answer": 0,
+          "explain": "The header line (the first line) of a CSV holds the names, and pandas uses it.",
+          "explain_hi": "CSV ki header line (pehli line) mein naam hote hain, aur pandas use use karta hai.",
+          "simpler": "First line = names.",
+          "simpler_hi": "Pehli line = naam.",
+          "hints": ["Look at the first line of cafe.csv.", "Card 1."],
+          "hints_hi": ["cafe.csv ki pehli line dekho.", "Card 1."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(len(df.head()))",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["5", "9", "3", "1"],
+          "answer": 0,
+          "explain": "head() without a number shows the first 5 rows.",
+          "explain_hi": "Bina number ke head() pehli 5 rows dikhata hai.",
+          "simpler": "The default is 5.",
+          "simpler_hi": "Default 5 hai.",
+          "hints": ["Card 2.", "No number in the brackets."],
+          "hints_hi": ["Card 2.", "Brackets mein koi number nahi."]
+        },
+        {
+          "type": "fill",
+          "question": "Read the café file and show its **last 2** rows' count.",
+          "question_hi": "Café file padho aur uski **aakhri 2** rows ki ginti dikhao.",
+          "code": "import pandas as pd\ndf = pd.___('cafe.csv')\nprint(len(df.___(2)))",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["read_csv", "tail", "head", "open"],
+          "answers": ["read_csv", "tail"],
+          "output": "2",
+          "explain": "read_csv loads the file; tail(2) takes the last 2 rows.",
+          "explain_hi": "read_csv file load karta hai; tail(2) aakhri 2 rows leta hai.",
+          "simpler": "head = start, tail = end.",
+          "simpler_hi": "head = shuru, tail = ant.",
+          "hints": ["Last rows = tail.", "Reading = read_csv."],
+          "hints_hi": ["Aakhri rows = tail.", "Padhna = read_csv."]
+        },
+        {
+          "type": "mcq",
+          "question": "In the `describe()` output from card 3, what is the **highest** qty sold in one row?",
+          "question_hi": "Card 3 ke `describe()` output mein ek row mein sabse **zyada** qty kitni biki?",
+          "options": ["15", "9.22", "9", "5"],
+          "answer": 0,
+          "explain": "The max row of the qty column says 15.",
+          "explain_hi": "qty column ki max row 15 kehti hai.",
+          "simpler": "Look at the max row.",
+          "simpler_hi": "max row dekho.",
+          "hints": ["Highest = max.", "Look in the qty column."],
+          "hints_hi": ["Sabse zyada = max.", "qty column mein dekho."]
+        },
+        {
+          "type": "match",
+          "question": "Match each `describe()` row with its meaning.",
+          "question_hi": "`describe()` ki har row ko uske matlab se milao.",
+          "pairs": [
+            ["count", "how many values"],
+            ["mean", "the average"],
+            ["std", "how spread out the values are"],
+            ["50%", "the middle value (median)"]
+          ],
+          "explain": "count, mean and std are the basics; 50% is the median, the value in the middle.",
+          "explain_hi": "count, mean aur std basics hain; 50% median hai, beech wali value.",
+          "simpler": "50% = halfway point.",
+          "simpler_hi": "50% = aadha raasta.",
+          "hints": ["std = standard deviation.", "Half the values are below 50%."],
+          "hints_hi": ["std = standard deviation.", "Aadhi values 50% se neeche."]
+        },
+        {
+          "type": "code",
+          "question": "Read **cafe.csv** into `df` and store the number of rows in `n_rows` and the column names (as a list) in `cols`.",
+          "question_hi": "**cafe.csv** ko `df` mein padho aur rows ki ginti `n_rows` mein aur column names (list ki tarah) `cols` mein rakho.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "starter": "import pandas as pd\n\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nn_rows = len(df)\ncols = list(df.columns)\nprint(n_rows, cols)",
+          "tests": {
+            "asserts": [
+              { "code": "n_rows == 9", "msg": "`n_rows` should be 9.", "msg_hi": "`n_rows` 9 hona chahiye." },
+              { "code": "cols == ['day', 'item', 'category', 'price', 'qty']", "msg": "`cols` should be list(df.columns).", "msg_hi": "`cols` list(df.columns) hona chahiye." }
+            ]
+          },
+          "explain": "read_csv, then len(df) for rows and list(df.columns) for names.",
+          "explain_hi": "read_csv, phir rows ke liye len(df) aur naam ke liye list(df.columns).",
+          "simpler": "Three short lines.",
+          "simpler_hi": "Teen chhoti lines.",
+          "hints": ["df = pd.read_csv('cafe.csv')", "n_rows = len(df) and cols = list(df.columns)"],
+          "hints_hi": ["df = pd.read_csv('cafe.csv')", "n_rows = len(df) aur cols = list(df.columns)"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📚 Your study planner is in **study.csv**. Read it into `df`, then store the **average** of the `hours` column in `avg_hours` and the **most** hours in one day in `max_hours`.",
+        "intro_hi": "📚 Tumhara study planner **study.csv** mein hai. Ise `df` mein padho, phir `hours` column ka **average** `avg_hours` mein aur ek din ke **sabse zyada** hours `max_hours` mein rakho.",
+        "files": { "study.csv": "day,subject,hours\nMon,Maths,2\nTue,Python,3\nWed,Stats,1\nThu,Python,4\nFri,Maths,2\n" },
+        "starter": "import pandas as pd\n\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('study.csv')\navg_hours = df['hours'].mean()\nmax_hours = df['hours'].max()\nprint(avg_hours, max_hours)",
+        "tests": {
+          "asserts": [
+            { "code": "abs(avg_hours - 2.4) < 1e-9", "msg": "`avg_hours` should be 2.4.", "msg_hi": "`avg_hours` 2.4 hona chahiye." },
+            { "code": "max_hours == 4", "msg": "`max_hours` should be 4.", "msg_hi": "`max_hours` 4 hona chahiye." }
+          ]
+        },
+        "explain": "`df['hours']` is one column (a Series), so .mean() and .max() work on it: 12 / 5 = 2.4 and 4.",
+        "explain_hi": "`df['hours']` ek column (Series) hai, toh .mean() aur .max() us pe chalte hain: 12 / 5 = 2.4 aur 4.",
+        "simpler": "Take the hours column with df['hours'].",
+        "simpler_hi": "df['hours'] se hours column lo.",
+        "hints": ["df = pd.read_csv('study.csv')", "avg_hours = df['hours'].mean() and max_hours = df['hours'].max()"],
+        "hints_hi": ["df = pd.read_csv('study.csv')", "avg_hours = df['hours'].mean() aur max_hours = df['hours'].max()"]
+      },
+      "recap": [
+        "`pd.read_csv('file.csv')` loads a whole CSV; the first line gives the column names.",
+        "`head(n)` / `tail(n)` show the first / last rows. Always look first!",
+        "`describe()` gives count, mean, std, min, quartiles and max per number column."
+      ],
+      "recap_hi": [
+        "`pd.read_csv('file.csv')` poora CSV load karta hai; pehli line column names deti hai.",
+        "`head(n)` / `tail(n)` pehli / aakhri rows dikhate hain. Pehle hamesha dekho!",
+        "`describe()` har number column ka count, mean, std, min, quartiles aur max deta hai."
+      ]
+    },
+    {
+      "id": "pd-select",
+      "title": "Picking columns & rows",
+      "minutes": 6,
+      "hook": {
+        "emoji": "🎯",
+        "title": "Just the bit you need",
+        "title_hi": "Sirf woh hissa jo chahiye",
+        "text": "The manager only wants item names and prices, or just the third sale of the week. pandas lets you pick **exactly** the columns and rows you want.",
+        "text_hi": "Manager ko sirf item names aur prices chahiye, ya sirf hafte ki teesri sale. pandas tumhe **bilkul** woh columns aur rows chunne deta hai jo chahiye."
+      },
+      "learn": [
+        {
+          "title": "Columns with [ ]",
+          "title_hi": "[ ] se columns",
+          "text": "`df['price']` gives one column (a Series). `df[['item', 'price']]` with **double** brackets gives a smaller DataFrame with those columns. The inner brackets are a list of names.",
+          "text_hi": "`df['price']` ek column (Series) deta hai. **Double** brackets wala `df[['item', 'price']]` un columns ki chhoti DataFrame deta hai. Andar ke brackets naamon ki list hain.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df[['item', 'price']].head(3))",
+          "output": "        item  price\n0      Latte    3.5\n1        Tea    2.0\n2  Croissant    2.5",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "Rows by position: iloc",
+          "title_hi": "Position se rows: iloc",
+          "text": "`df.iloc[0]` is the first row, `df.iloc[-1]` the last, and `df.iloc[2:5]` rows 2, 3 and 4 (like list slicing). **i**loc = **i**nteger position.",
+          "text_hi": "`df.iloc[0]` pehli row hai, `df.iloc[-1]` aakhri, aur `df.iloc[2:5]` rows 2, 3 aur 4 (list slicing jaisa). **i**loc = **i**nteger position."
+        },
+        {
+          "title": "Rows and columns by label: loc",
+          "title_hi": "Label se rows aur columns: loc",
+          "text": "`df.loc[row, column]` uses labels: `df.loc[3, 'item']` is the item in the row labelled 3. `df.loc[0:2, ['item', 'qty']]` takes rows 0 **to 2 included** and two columns.",
+          "text_hi": "`df.loc[row, column]` labels use karta hai: `df.loc[3, 'item']` label 3 wali row ka item hai. `df.loc[0:2, ['item', 'qty']]` rows 0 **se 2 tak (2 bhi)** aur do columns leta hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.loc[3, 'item'], df.iloc[-1]['qty'])",
+          "output": "Latte 6",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Which line gives a DataFrame with **two** columns, item and qty?",
+          "question_hi": "Kaunsi line **do** columns, item aur qty, wali DataFrame deti hai?",
+          "options": ["df[['item', 'qty']]", "df['item', 'qty']", "df['item']['qty']", "df.item.qty"],
+          "answer": 0,
+          "explain": "For several columns, put a list of names inside the brackets: double brackets.",
+          "explain_hi": "Kai columns ke liye brackets ke andar naamon ki list daalo: double brackets.",
+          "simpler": "Many columns → [[ ]].",
+          "simpler_hi": "Kai columns → [[ ]].",
+          "hints": ["You need a list of names.", "A list has its own [ ]."],
+          "hints_hi": ["Naamon ki list chahiye.", "List ke apne [ ] hote hain."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.iloc[1]['item'])",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["Tea", "Latte", "Croissant", "Muffin"],
+          "answer": 0,
+          "explain": "iloc[1] is the **second** row (positions start at 0): Mon, Tea.",
+          "explain_hi": "iloc[1] **doosri** row hai (positions 0 se shuru): Mon, Tea.",
+          "simpler": "Position 1 = second row.",
+          "simpler_hi": "Position 1 = doosri row.",
+          "hints": ["Counting starts at 0.", "Row 0 is Latte."],
+          "hints_hi": ["Ginti 0 se shuru.", "Row 0 Latte hai."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(len(df.iloc[2:5]), len(df.loc[2:5]))",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["3 4", "3 3", "4 4", "4 3"],
+          "answer": 0,
+          "explain": "iloc stops **before** 5 (rows 2, 3, 4); loc with labels **includes** 5 (rows 2, 3, 4, 5).",
+          "explain_hi": "iloc 5 se **pehle** rukta hai (rows 2, 3, 4); labels wala loc 5 ko **shaamil** karta hai (rows 2, 3, 4, 5).",
+          "simpler": "iloc slicing works like lists; loc includes the end.",
+          "simpler_hi": "iloc slicing lists jaisa; loc end ko bhi leta hai.",
+          "hints": ["Card 3: loc includes the end.", "iloc is like list slicing."],
+          "hints_hi": ["Card 3: loc end ko shaamil karta hai.", "iloc list slicing jaisa."]
+        },
+        {
+          "type": "bug",
+          "question": "This should print the price of the row labelled 4. Tap the buggy line.",
+          "question_hi": "Yeh label 4 wali row ki price print karna chahiye. Galat line tap karo.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "lines": ["import pandas as pd", "df = pd.read_csv('cafe.csv')", "print(df.loc['price', 4])"],
+          "bugLine": 2,
+          "fixOptions": ["print(df.loc[4, 'price'])", "print(df.loc['price'][4])", "print(df[4, 'price'])"],
+          "fixAnswer": 0,
+          "output": "2.0",
+          "explain": "loc takes the **row first**, then the column: df.loc[4, 'price'].",
+          "explain_hi": "loc pehle **row** leta hai, phir column: df.loc[4, 'price'].",
+          "simpler": "loc[row, column] — always in that order.",
+          "simpler_hi": "loc[row, column] — hamesha isi order mein.",
+          "hints": ["The order inside loc matters.", "Row, then column."],
+          "hints_hi": ["loc ke andar order zaroori hai.", "Row, phir column."]
+        },
+        {
+          "type": "fill",
+          "question": "Print the item in the **last** row by position.",
+          "question_hi": "Position se **aakhri** row ka item print karo.",
+          "code": "import pandas as pd\ndf = pd.read_csv('cafe.csv')\nprint(df.___[-1]['item'])",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["iloc", "loc", "head", "columns"],
+          "answers": ["iloc"],
+          "output": "Croissant",
+          "explain": "-1 is a **position** (the last one), so we need iloc.",
+          "explain_hi": "-1 ek **position** hai (aakhri), toh iloc chahiye.",
+          "simpler": "Position → iloc.",
+          "simpler_hi": "Position → iloc.",
+          "hints": ["-1 is not a label here.", "i for integer position."],
+          "hints_hi": ["-1 yahan label nahi hai.", "i = integer position."]
+        },
+        {
+          "type": "code",
+          "question": "From the café data, store the column `qty` in `q` and a DataFrame with just `day` and `item` in `small`.",
+          "question_hi": "Café data se `qty` column `q` mein aur sirf `day` aur `item` wali DataFrame `small` mein rakho.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nq = df['qty']\nsmall = df[['day', 'item']]\nprint(small.head())",
+          "tests": {
+            "asserts": [
+              { "code": "list(q) == list(df['qty'])", "msg": "`q` should be df['qty'].", "msg_hi": "`q` df['qty'] hona chahiye." },
+              { "code": "list(small.columns) == ['day', 'item'] and len(small) == 9", "msg": "`small` should have the columns day and item (all 9 rows).", "msg_hi": "`small` mein columns day aur item hone chahiye (saari 9 rows)." }
+            ]
+          },
+          "explain": "Single brackets for one column, double brackets for several.",
+          "explain_hi": "Ek column ke liye single brackets, kai ke liye double.",
+          "simpler": "df['qty'] and df[['day', 'item']].",
+          "simpler_hi": "df['qty'] aur df[['day', 'item']].",
+          "hints": ["q = df['qty']", "small = df[['day', 'item']]"],
+          "hints_hi": ["q = df['qty']", "small = df[['day', 'item']]"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🧾 The manager asks: \"What did we sell in row 6, and how many?\" Store the item of the row labelled **6** in `item` and its qty in `qty` (use `loc`).",
+        "intro_hi": "🧾 Manager poochhta hai: \"Row 6 mein kya bika, aur kitna?\" Label **6** wali row ka item `item` mein aur uski qty `qty` mein rakho (`loc` use karo).",
+        "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nitem = df.loc[6, 'item']\nqty = df.loc[6, 'qty']\nprint(item, qty)",
+        "tests": {
+          "output": "Espresso 9",
+          "asserts": [{ "code": "item == 'Espresso' and qty == 9", "msg": "Row 6 is Wed, Espresso, 9.", "msg_hi": "Row 6 Wed, Espresso, 9 hai." }]
+        },
+        "explain": "df.loc[6, 'item'] and df.loc[6, 'qty']: row label first, then the column.",
+        "explain_hi": "df.loc[6, 'item'] aur df.loc[6, 'qty']: pehle row label, phir column.",
+        "simpler": "loc[6, 'item'].",
+        "simpler_hi": "loc[6, 'item'].",
+        "hints": ["item = df.loc[6, 'item']", "qty = df.loc[6, 'qty']"],
+        "hints_hi": ["item = df.loc[6, 'item']", "qty = df.loc[6, 'qty']"]
+      },
+      "recap": [
+        "`df['col']` → one column; `df[['a', 'b']]` → several columns.",
+        "`iloc` = by **position** (end not included, like lists).",
+        "`loc[row, col]` = by **label** (end included)."
+      ],
+      "recap_hi": [
+        "`df['col']` → ek column; `df[['a', 'b']]` → kai columns.",
+        "`iloc` = **position** se (end shaamil nahi, lists jaisa).",
+        "`loc[row, col]` = **label** se (end shaamil)."
+      ]
+    },
+    {
+      "id": "pd-filter",
+      "title": "Filtering rows",
+      "minutes": 6,
+      "hook": {
+        "emoji": "🔍",
+        "title": "WHERE, but in pandas",
+        "title_hi": "WHERE, par pandas mein",
+        "text": "In SQL you wrote `WHERE qty > 10`. In pandas you do the same with a **mask**: a column of True / False that keeps only the True rows.",
+        "text_hi": "SQL mein tumne `WHERE qty > 10` likha tha. pandas mein yahi **mask** se karte ho: True / False ka column jo sirf True rows rakhta hai."
+      },
+      "learn": [
+        {
+          "title": "Masks",
+          "title_hi": "Masks",
+          "text": "`df['qty'] > 10` checks every row and gives True or False. Put it in brackets, `df[df['qty'] > 10]`, and only the True rows stay.",
+          "text_hi": "`df['qty'] > 10` har row check karke True ya False deta hai. Ise brackets mein daalo, `df[df['qty'] > 10]`, aur sirf True rows bachti hain.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df[df['qty'] > 10])",
+          "output": "   day   item category  price  qty\n0  Mon  Latte   coffee    3.5   12\n3  Tue  Latte   coffee    3.5   15\n7  Wed  Latte   coffee    3.5   11",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "AND, OR: & and |",
+          "title_hi": "AND, OR: & aur |",
+          "text": "Combine masks with **&** (and) and **|** (or). Each condition needs its own round brackets: `df[(df['day'] == 'Mon') & (df['qty'] > 9)]`.",
+          "text_hi": "Masks ko **&** (and) aur **|** (or) se jodo. Har condition ke apne round brackets chahiye: `df[(df['day'] == 'Mon') & (df['qty'] > 9)]`."
+        },
+        {
+          "title": "isin: one of several",
+          "title_hi": "isin: kai mein se ek",
+          "text": "`df[df['item'].isin(['Tea', 'Muffin'])]` keeps rows whose item is in the list, like SQL `IN`. Add `len(...)` to count the matching rows.",
+          "text_hi": "`df[df['item'].isin(['Tea', 'Muffin'])]` woh rows rakhta hai jinka item list mein ho, SQL `IN` jaisa. Matching rows ginne ke liye `len(...)` lagao.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(len(df[df['item'].isin(['Tea', 'Muffin'])]))",
+          "output": "3",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(len(df[df['category'] == 'coffee']))",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["4", "3", "9", "1"],
+          "answer": 0,
+          "explain": "Coffee rows: Latte (Mon), Latte (Tue), Espresso, Latte (Wed) = 4.",
+          "explain_hi": "Coffee rows: Latte (Mon), Latte (Tue), Espresso, Latte (Wed) = 4.",
+          "simpler": "Count the coffee rows in the file.",
+          "simpler_hi": "File mein coffee rows gino.",
+          "hints": ["== checks for equal.", "Don't forget Espresso."],
+          "hints_hi": ["== barabar check karta hai.", "Espresso mat bhoolo."]
+        },
+        {
+          "type": "mcq",
+          "question": "Which line keeps rows from **Tuesday** where qty is **below 10**?",
+          "question_hi": "Kaunsi line **Tuesday** ki woh rows rakhti hai jahan qty **10 se kam** hai?",
+          "options": ["df[(df['day'] == 'Tue') & (df['qty'] < 10)]", "df[df['day'] == 'Tue' and df['qty'] < 10]", "df[(df['day'] == 'Tue') | (df['qty'] < 10)]", "df['day' == 'Tue' & 'qty' < 10]"],
+          "answer": 0,
+          "explain": "Both must be true → &, and each condition gets its own brackets. Python's `and` doesn't work on whole columns.",
+          "explain_hi": "Dono sach hone chahiye → &, aur har condition ke apne brackets. Python ka `and` poore columns pe nahi chalta.",
+          "simpler": "AND in pandas = &, with brackets.",
+          "simpler_hi": "pandas mein AND = &, brackets ke saath.",
+          "hints": ["Both conditions → and → &.", "Card 2."],
+          "hints_hi": ["Dono conditions → and → &.", "Card 2."]
+        },
+        {
+          "type": "bug",
+          "question": "This should show rows sold on Mon **or** Wed. Tap the buggy line.",
+          "question_hi": "Yeh Mon **ya** Wed ki rows dikhana chahiye. Galat line tap karo.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "lines": ["import pandas as pd", "df = pd.read_csv('cafe.csv')", "rows = df[(df['day'] == 'Mon') & (df['day'] == 'Wed')]", "print(len(rows))"],
+          "bugLine": 2,
+          "fixOptions": ["rows = df[(df['day'] == 'Mon') | (df['day'] == 'Wed')]", "rows = df[df['day'] == 'Mon' & 'Wed']", "rows = df[(df['day'] == 'Mon'), (df['day'] == 'Wed')]"],
+          "fixAnswer": 0,
+          "output": "6",
+          "explain": "A day can't be Mon **and** Wed at once, so & gives 0 rows. We want **or**: |.",
+          "explain_hi": "Ek din ek saath Mon **aur** Wed nahi ho sakta, toh & 0 rows deta hai. Hume **or** chahiye: |.",
+          "simpler": "Either one → |.",
+          "simpler_hi": "Koi bhi ek → |.",
+          "hints": ["Can a row be both days?", "OR is the | sign."],
+          "hints_hi": ["Kya row dono din ki ho sakti hai?", "OR | sign hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Keep rows whose item is Latte **or** Espresso.",
+          "question_hi": "Woh rows rakho jinka item Latte **ya** Espresso hai.",
+          "code": "import pandas as pd\ndf = pd.read_csv('cafe.csv')\nrows = df[df['item'].___(['Latte', 'Espresso'])]\nprint(len(rows))",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["isin", "contains", "in", "loc"],
+          "answers": ["isin"],
+          "output": "4",
+          "explain": "isin checks whether each value is in the list: 3 Lattes + 1 Espresso = 4 rows.",
+          "explain_hi": "isin check karta hai har value list mein hai ya nahi: 3 Lattes + 1 Espresso = 4 rows.",
+          "simpler": "is-in the list?",
+          "simpler_hi": "list mein hai (is-in)?",
+          "hints": ["Like SQL IN.", "Card 3."],
+          "hints_hi": ["SQL IN jaisa.", "Card 3."]
+        },
+        {
+          "type": "code",
+          "question": "Store the **food** rows that sold **at least 7** in `busy_food`.",
+          "question_hi": "**Food** ki woh rows jo **kam se kam 7** biki, `busy_food` mein rakho.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nbusy_food = df[(df['category'] == 'food') & (df['qty'] >= 7)]\nprint(busy_food)",
+          "tests": {
+            "asserts": [{ "code": "list(busy_food['item']) == ['Croissant', 'Muffin']", "msg": "`busy_food` should hold 2 rows: Croissant (10) and Muffin (7).", "msg_hi": "`busy_food` mein 2 rows honi chahiye: Croissant (10) aur Muffin (7)." }]
+          },
+          "explain": "Two conditions joined with &: category is food AND qty >= 7. Muffin (exactly 7) counts because of >=.",
+          "explain_hi": "Do conditions & se judi: category food AUR qty >= 7. Muffin (bilkul 7) >= ki wajah se count hota hai.",
+          "simpler": "Like card 2, with food and >= 7.",
+          "simpler_hi": "Card 2 jaisa, food aur >= 7 ke saath.",
+          "hints": ["(df['category'] == 'food') & (df['qty'] >= 7)", "busy_food = df[ ... ]"],
+          "hints_hi": ["(df['category'] == 'food') & (df['qty'] >= 7)", "busy_food = df[ ... ]"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "💰 Cheap-drinks report: store the rows where the price is **under 3** and the category is **not food** (use `!=`) in `cheap`, and the **total qty** of those rows in `cheap_qty`.",
+        "intro_hi": "💰 Saste drinks ki report: woh rows jahan price **3 se kam** hai aur category **food nahi** hai (`!=` use karo) `cheap` mein, aur un rows ki **kul qty** `cheap_qty` mein rakho.",
+        "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ncheap = df[(df['price'] < 3) & (df['category'] != 'food')]\ncheap_qty = cheap['qty'].sum()\nprint(cheap_qty)",
+        "tests": {
+          "output": "22",
+          "asserts": [
+            { "code": "sorted(cheap['item']) == ['Espresso', 'Tea', 'Tea']", "msg": "`cheap` should hold Tea, Tea and Espresso.", "msg_hi": "`cheap` mein Tea, Tea aur Espresso hone chahiye." },
+            { "code": "cheap_qty == 22", "msg": "`cheap_qty` should be 8 + 5 + 9 = 22.", "msg_hi": "`cheap_qty` 8 + 5 + 9 = 22 hona chahiye." }
+          ]
+        },
+        "explain": "Filter first, then sum the qty column of the result: 8 + 5 + 9 = 22.",
+        "explain_hi": "Pehle filter, phir result ke qty column ka sum: 8 + 5 + 9 = 22.",
+        "simpler": "Mask with &, then ['qty'].sum().",
+        "simpler_hi": "& wala mask, phir ['qty'].sum().",
+        "hints": ["cheap = df[(df['price'] < 3) & (df['category'] != 'food')]", "cheap_qty = cheap['qty'].sum()"],
+        "hints_hi": ["cheap = df[(df['price'] < 3) & (df['category'] != 'food')]", "cheap_qty = cheap['qty'].sum()"]
+      },
+      "recap": [
+        "A **mask** is True/False per row: `df[df['qty'] > 10]` keeps the True rows.",
+        "Combine with **&** (and) and **|** (or); put brackets around each condition.",
+        "`.isin([...])` = SQL `IN`. `len(...)` counts the rows left."
+      ],
+      "recap_hi": [
+        "**Mask** har row ke liye True/False hai: `df[df['qty'] > 10]` True rows rakhta hai.",
+        "**&** (and) aur **|** (or) se jodo; har condition pe brackets lagao.",
+        "`.isin([...])` = SQL `IN`. `len(...)` bachi rows ginta hai."
+      ]
+    },
+    {
+      "id": "pd-sort",
+      "title": "Sorting & top lists",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🏆",
+        "title": "Who sold the most?",
+        "title_hi": "Sabse zyada kisne becha?",
+        "text": "Top 3 best sellers, cheapest items first, students ranked by score: these are all **sorting**. Like SQL `ORDER BY` … `LIMIT`.",
+        "text_hi": "Top 3 best sellers, sabse saste items pehle, score se ranked students: yeh sab **sorting** hai. SQL ke `ORDER BY` … `LIMIT` jaisa."
+      },
+      "learn": [
+        {
+          "title": "sort_values",
+          "title_hi": "sort_values",
+          "text": "`df.sort_values('qty')` sorts from small to big. Add `ascending=False` for big to small. Then `.head(3)` gives the top 3, like SQL `LIMIT 3`.",
+          "text_hi": "`df.sort_values('qty')` chhote se bade sort karta hai. Bade se chhote ke liye `ascending=False` lagao. Phir `.head(3)` top 3 deta hai, SQL `LIMIT 3` jaisa.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.sort_values('qty', ascending=False).head(3))",
+          "output": "   day   item category  price  qty\n3  Tue  Latte   coffee    3.5   15\n0  Mon  Latte   coffee    3.5   12\n7  Wed  Latte   coffee    3.5   11",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        },
+        {
+          "title": "Sorting by two columns",
+          "title_hi": "Do columns se sorting",
+          "text": "Give a list: `df.sort_values(['price', 'qty'])` sorts by price first, and by qty when prices are equal. Notice that the index labels move together with their rows.",
+          "text_hi": "List do: `df.sort_values(['price', 'qty'])` pehle price se sort karta hai, aur price barabar ho toh qty se. Dhyan do ki index labels apni rows ke saath chalte hain."
+        },
+        {
+          "title": "reset_index: fresh numbers",
+          "title_hi": "reset_index: naye numbers",
+          "text": "After sorting, the index looks jumbled (3, 0, 7 …). `.reset_index(drop=True)` gives fresh labels 0, 1, 2 … and throws the old ones away.",
+          "text_hi": "Sorting ke baad index ulta-pulta dikhta hai (3, 0, 7 …). `.reset_index(drop=True)` naye labels 0, 1, 2 … deta hai aur purane phenk deta hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ntop = df.sort_values('qty', ascending=False).head(3).reset_index(drop=True)\nprint(list(top.index), top.loc[0, 'qty'])",
+          "output": "[0, 1, 2] 15",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(df.sort_values('qty').iloc[0]['item'])",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["Tea", "Latte", "Croissant", "Muffin"],
+          "answer": 0,
+          "explain": "Small to big: the smallest qty is 5 (Tue, Tea), so it comes first.",
+          "explain_hi": "Chhote se bade: sabse chhoti qty 5 hai (Tue, Tea), toh woh pehle aati hai.",
+          "simpler": "Who sold the least?",
+          "simpler_hi": "Sabse kam kisne becha?",
+          "hints": ["Default order is small to big.", "Find the smallest qty."],
+          "hints_hi": ["Default order chhote se bade.", "Sabse chhoti qty dhoondho."]
+        },
+        {
+          "type": "mcq",
+          "question": "You want the **3 cheapest** rows. Which is right?",
+          "question_hi": "Tumhe **3 sabse sasti** rows chahiye. Kaunsa sahi hai?",
+          "options": ["df.sort_values('price').head(3)", "df.sort_values('price', ascending=False).head(3)", "df.head(3).sort_values('price')", "df.sort_values(3)"],
+          "answer": 0,
+          "explain": "Sort cheapest first (the default), then take the first 3. Doing head(3) first would only sort the first 3 rows of the file.",
+          "explain_hi": "Sabse sasta pehle sort karo (default), phir pehli 3 lo. Pehle head(3) karne se sirf file ki pehli 3 rows sort hongi.",
+          "simpler": "Sort first, then cut.",
+          "simpler_hi": "Pehle sort, phir kaato.",
+          "hints": ["Order matters: sort, then head.", "Cheapest = small to big."],
+          "hints_hi": ["Order zaroori: sort, phir head.", "Sasta = chhote se bade."]
+        },
+        {
+          "type": "arrange",
+          "question": "Arrange the lines to print the **best-selling** item.",
+          "question_hi": "**Sabse zyada bikne wala** item print karne ke liye lines lagao.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "lines": ["import pandas as pd", "df = pd.read_csv('cafe.csv')", "ranked = df.sort_values('qty', ascending=False)", "print(ranked.iloc[0]['item'])"],
+          "output": "Latte",
+          "explain": "Import, read, sort big to small, then take the first row.",
+          "explain_hi": "Import, padho, bade se chhote sort, phir pehli row lo.",
+          "simpler": "You can't sort before reading the file.",
+          "simpler_hi": "File padhne se pehle sort nahi kar sakte.",
+          "hints": ["Import comes first.", "Sort before picking row 0."],
+          "hints_hi": ["Import pehle.", "Row 0 lene se pehle sort."]
+        },
+        {
+          "type": "match",
+          "question": "Match pandas with SQL.",
+          "question_hi": "pandas ko SQL se milao.",
+          "pairs": [
+            ["sort_values('qty')", "ORDER BY qty"],
+            ["ascending=False", "DESC"],
+            [".head(3)", "LIMIT 3"],
+            ["df[df['qty'] > 10]", "WHERE qty > 10"]
+          ],
+          "explain": "pandas and SQL do the same jobs with different words.",
+          "explain_hi": "pandas aur SQL same kaam alag shabdon se karte hain.",
+          "simpler": "Same ideas, new spelling.",
+          "simpler_hi": "Same ideas, nayi spelling.",
+          "hints": ["DESC = big to small.", "LIMIT = only the first few."],
+          "hints_hi": ["DESC = bade se chhote.", "LIMIT = sirf pehle kuch."]
+        },
+        {
+          "type": "code",
+          "question": "Sort the café data by **price** (cheapest first) and, for equal prices, by **qty** (smallest first). Store the result in `ranked` with a fresh index.",
+          "question_hi": "Café data ko **price** se (sasta pehle) aur barabar price pe **qty** se (chhota pehle) sort karo. Result naye index ke saath `ranked` mein rakho.",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nranked = df.sort_values(['price', 'qty']).reset_index(drop=True)\nprint(ranked)",
+          "tests": {
+            "asserts": [
+              { "code": "list(ranked['qty']) == [5, 8, 6, 9, 10, 7, 11, 12, 15]", "msg": "Sort by ['price', 'qty'] (both small to big).", "msg_hi": "['price', 'qty'] se sort karo (dono chhote se bade)." },
+              { "code": "list(ranked.index) == list(range(9))", "msg": "Give it a fresh index with reset_index(drop=True).", "msg_hi": "reset_index(drop=True) se naya index do." }
+            ]
+          },
+          "explain": "A list of two columns sorts by the first, then breaks ties with the second. reset_index(drop=True) renumbers 0–8.",
+          "explain_hi": "Do columns ki list pehle se sort karti hai, phir barabari doosre se todti hai. reset_index(drop=True) 0–8 dobara number karta hai.",
+          "simpler": "sort_values([...]) then reset_index(drop=True).",
+          "simpler_hi": "sort_values([...]) phir reset_index(drop=True).",
+          "hints": ["df.sort_values(['price', 'qty'])", "… .reset_index(drop=True)"],
+          "hints_hi": ["df.sort_values(['price', 'qty'])", "… .reset_index(drop=True)"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🎓 Class ranking: read **grades.csv**, keep the **top 3** students by score (highest first) in `top3` with a fresh index, and store the best student's name in `best`.",
+        "intro_hi": "🎓 Class ranking: **grades.csv** padho, score se **top 3** students (sabse zyada pehle) naye index ke saath `top3` mein rakho, aur best student ka naam `best` mein.",
+        "files": { "grades.csv": "name,score\nAna,78\nBen,91\nCy,65\nDev,88\nEla,95\nFin,70\n" },
+        "starter": "import pandas as pd\n\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('grades.csv')\ntop3 = df.sort_values('score', ascending=False).head(3).reset_index(drop=True)\nbest = top3.loc[0, 'name']\nprint(top3)\nprint(best)",
+        "tests": {
+          "asserts": [
+            { "code": "list(top3['name']) == ['Ela', 'Ben', 'Dev']", "msg": "`top3` should be Ela, Ben, Dev.", "msg_hi": "`top3` Ela, Ben, Dev hona chahiye." },
+            { "code": "list(top3.index) == [0, 1, 2]", "msg": "Reset the index of top3.", "msg_hi": "top3 ka index reset karo." },
+            { "code": "best == 'Ela'", "msg": "`best` should be 'Ela'.", "msg_hi": "`best` 'Ela' hona chahiye." }
+          ]
+        },
+        "explain": "Sort big to small, head(3), reset_index(drop=True); then row 0 is the winner.",
+        "explain_hi": "Bade se chhote sort, head(3), reset_index(drop=True); phir row 0 winner hai.",
+        "simpler": "Copy card 3 with the grades file.",
+        "simpler_hi": "Grades file ke saath card 3 copy karo.",
+        "hints": ["df = pd.read_csv('grades.csv')", "top3 = df.sort_values('score', ascending=False).head(3).reset_index(drop=True) and best = top3.loc[0, 'name']"],
+        "hints_hi": ["df = pd.read_csv('grades.csv')", "top3 = df.sort_values('score', ascending=False).head(3).reset_index(drop=True) aur best = top3.loc[0, 'name']"]
+      },
+      "recap": [
+        "`sort_values('col')` sorts small → big; `ascending=False` for big → small.",
+        "A list of columns sorts by the first, then breaks ties with the next.",
+        "`.head(n)` = top n; `.reset_index(drop=True)` gives fresh 0, 1, 2 labels."
+      ],
+      "recap_hi": [
+        "`sort_values('col')` chhote → bade sort karta hai; bade → chhote ke liye `ascending=False`.",
+        "Columns ki list pehle se sort karti hai, phir agle se barabari todti hai.",
+        "`.head(n)` = top n; `.reset_index(drop=True)` naye 0, 1, 2 labels deta hai."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "☕",
+    "title": "Café menu explorer",
+    "title_hi": "Café menu explorer",
+    "story": "The café owner just emailed you the week's sales file and three questions. ☕ Answer them with pandas!",
+    "story_hi": "Café owner ne abhi hafte ki sales file aur teen sawaal bheje hain. ☕ pandas se jawab do!",
+    "tasks": [
+      {
+        "type": "predict",
+        "intro": "Question 1: how many rows sold **more than 8**?",
+        "intro_hi": "Sawaal 1: kitni rows mein **8 se zyada** bika?",
+        "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\nprint(len(df[df['qty'] > 8]))",
+        "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+        "options": ["5", "6", "4", "9"],
+        "answer": 0,
+        "explain": "12, 10, 15, 9 and 11 are above 8; 8 itself is not (> means strictly more).",
+        "explain_hi": "12, 10, 15, 9 aur 11 8 se upar hain; 8 khud nahi (> matlab sach mein zyada).",
+        "simpler": "Count values bigger than 8.",
+        "simpler_hi": "8 se badi values gino.",
+        "hints": ["8 is not more than 8.", "Go through the qty column."],
+        "hints_hi": ["8, 8 se zyada nahi.", "qty column dekho."]
+      },
+      {
+        "type": "code",
+        "intro": "Question 2: show the **coffee** sales sorted by qty (highest first). Store them in `coffee_ranked` with a fresh index.",
+        "intro_hi": "Sawaal 2: **coffee** sales qty se sort karke dikhao (sabse zyada pehle). Naye index ke saath `coffee_ranked` mein rakho.",
+        "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ncoffee = df[df['category'] == 'coffee']\ncoffee_ranked = coffee.sort_values('qty', ascending=False).reset_index(drop=True)\nprint(coffee_ranked)",
+        "tests": {
+          "asserts": [
+            { "code": "list(coffee_ranked['qty']) == [15, 12, 11, 9]", "msg": "Keep only coffee and sort qty from high to low.", "msg_hi": "Sirf coffee rakho aur qty bade se chhote sort karo." },
+            { "code": "list(coffee_ranked.index) == [0, 1, 2, 3]", "msg": "Reset the index.", "msg_hi": "Index reset karo." }
+          ]
+        },
+        "explain": "Filter (mask), then sort, then reset_index: three tools from this unit in a row.",
+        "explain_hi": "Filter (mask), phir sort, phir reset_index: is unit ke teen tools ek ke baad ek.",
+        "simpler": "Filter → sort → reset.",
+        "simpler_hi": "Filter → sort → reset.",
+        "hints": ["coffee = df[df['category'] == 'coffee']", "coffee.sort_values('qty', ascending=False).reset_index(drop=True)"],
+        "hints_hi": ["coffee = df[df['category'] == 'coffee']", "coffee.sort_values('qty', ascending=False).reset_index(drop=True)"]
+      },
+      {
+        "type": "code",
+        "intro": "Question 3: how many items did the café sell on **Tuesday** in total? Store it in `tue_total`.",
+        "intro_hi": "Sawaal 3: café ne **Tuesday** ko kul kitne items beche? `tue_total` mein rakho.",
+        "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ntue_total = df[df['day'] == 'Tue']['qty'].sum()\nprint(tue_total)",
+        "tests": {
+          "output": "27",
+          "asserts": [{ "code": "tue_total == 27", "msg": "`tue_total` should be 15 + 5 + 7 = 27.", "msg_hi": "`tue_total` 15 + 5 + 7 = 27 hona chahiye." }]
+        },
+        "explain": "Keep Tuesday's rows, take the qty column and sum it: 15 + 5 + 7 = 27. 🎉",
+        "explain_hi": "Tuesday ki rows rakho, qty column lo aur sum karo: 15 + 5 + 7 = 27. 🎉",
+        "simpler": "Filter, then ['qty'].sum().",
+        "simpler_hi": "Filter, phir ['qty'].sum().",
+        "hints": ["df[df['day'] == 'Tue']", "… ['qty'].sum()"],
+        "hints_hi": ["df[df['day'] == 'Tue']", "… ['qty'].sum()"]
+      }
+    ]
+  }
+}

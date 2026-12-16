@@ -1,0 +1,899 @@
+{
+  "id": "python-3",
+  "track": "python",
+  "title": "Functions & Tools",
+  "title_hi": "Functions aur Tools",
+  "subtitle": "Reuse code, handle errors, read real files",
+  "subtitle_hi": "Code reuse karo, errors sambhalo, asli files padho",
+  "lessons": [
+    {
+      "id": "py-tuples-sets",
+      "title": "Tuples & sets",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🎒",
+        "title": "Two more kinds of collections",
+        "title_hi": "Do aur tarah ke collections",
+        "text": "Some things should never change, like your birthday. Some lists shouldn't have repeats, like the guests at a party. Python has a special collection for each: **tuples** and **sets**.",
+        "text_hi": "Kuch cheezein kabhi nahi badalni chahiye, jaise tumhara birthday. Kuch lists mein repeat nahi hone chahiye, jaise party ke guests. Python mein dono ke liye special collection hai: **tuples** aur **sets**."
+      },
+      "learn": [
+        {
+          "title": "Tuple: a list that can't change",
+          "title_hi": "Tuple: list jo badal nahi sakti",
+          "text": "A **tuple** uses round brackets `( )`. You read items with `[index]` like a list, but you can never change them. Use tuples for fixed things like a date or a map location.",
+          "text_hi": "**Tuple** round brackets `( )` use karta hai. List jaisa `[index]` se items padhte ho, par unhe kabhi badal nahi sakte. Fixed cheezon ke liye tuple use karo, jaise date ya map location.",
+          "code": "birthday = (12, \"May\")\nprint(birthday[1])",
+          "output": "May"
+        },
+        {
+          "title": "Set: no duplicates allowed",
+          "title_hi": "Set: duplicates allowed nahi",
+          "text": "A **set** uses curly braces `{ }` with single values (no colons). It keeps every value only once and has no fixed order. `set(list)` removes repeats from a list.",
+          "text_hi": "**Set** curly braces `{ }` use karta hai, single values ke saath (colon nahi). Har value sirf ek baar rakhta hai aur koi fixed order nahi hota. `set(list)` list se repeats hata deta hai.",
+          "code": "visits = [\"Ana\", \"Ben\", \"Ana\", \"Ana\"]\nunique = set(visits)\nprint(len(unique))",
+          "output": "2"
+        },
+        {
+          "title": "Is it in there? Use in",
+          "title_hi": "Andar hai kya? in use karo",
+          "text": "`value in collection` gives `True` or `False`. It works for lists, tuples, sets and dictionary keys.",
+          "text_hi": "`value in collection` `True` ya `False` deta hai. Lists, tuples, sets aur dictionary keys sab pe chalta hai.",
+          "code": "guests = {\"Ana\", \"Ben\"}\nprint(\"Ana\" in guests)\nprint(\"Zoe\" in guests)",
+          "output": "True\nFalse"
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match each collection with its brackets.",
+          "question_hi": "Har collection ko uske brackets se milao.",
+          "pairs": [
+            ["list", "[1, 2, 3]"],
+            ["tuple", "(1, 2, 3)"],
+            ["set", "{1, 2, 3}"],
+            ["dictionary", "{\"a\": 1}"]
+          ],
+          "explain": "List [ ], tuple ( ), set { } with single values, dictionary { } with key: value pairs.",
+          "explain_hi": "List [ ], tuple ( ), set { } single values ke saath, dictionary { } key: value ke saath.",
+          "simpler": "Round = tuple. Square = list. Curly = set, or dict if it has colons.",
+          "simpler_hi": "Gol = tuple. Square = list. Curly = set, ya colon ho toh dict.",
+          "hints": ["Round brackets = tuple.", "Colons inside { } = dictionary."],
+          "hints_hi": ["Gol brackets = tuple.", "{ } mein colon = dictionary."]
+        },
+        {
+          "type": "mcq",
+          "question": "What's special about a **tuple**?",
+          "question_hi": "**Tuple** mein kya khaas hai?",
+          "options": ["You can't change its items", "It removes duplicates", "It uses keys", "It can only hold numbers"],
+          "answer": 0,
+          "explain": "Tuples are fixed: once made, their items can't be changed.",
+          "explain_hi": "Tuples fixed hote hain: ek baar bane toh items badal nahi sakte.",
+          "simpler": "A tuple is like a list written in permanent marker.",
+          "simpler_hi": "Tuple permanent marker se likhi list jaisa hai.",
+          "hints": ["Think of a birthday.", "It never changes."],
+          "hints_hi": ["Birthday socho.", "Kabhi nahi badalta."]
+        },
+        {
+          "type": "predict",
+          "code": "numbers = [1, 1, 2, 2, 2]\nprint(len(set(numbers)))",
+          "options": ["2", "5", "3", "1"],
+          "answer": 0,
+          "explain": "The set keeps only the different values: {1, 2}. That's 2 items.",
+          "explain_hi": "Set sirf alag values rakhta hai: {1, 2}. Yaani 2 items.",
+          "simpler": "Remove the repeats, then count what's left.",
+          "simpler_hi": "Repeats hatao, phir jo bacha use gino.",
+          "hints": ["Which different values are there?", "Only 1 and 2."],
+          "hints_hi": ["Kaunsi alag values hain?", "Sirf 1 aur 2."]
+        },
+        {
+          "type": "predict",
+          "code": "menu = [\"tea\", \"coffee\"]\nprint(\"juice\" in menu)",
+          "options": ["False", "True", "juice", "Error"],
+          "answer": 0,
+          "explain": "\"juice\" is not in the list, so `in` gives False.",
+          "explain_hi": "\"juice\" list mein nahi hai, toh `in` False deta hai.",
+          "simpler": "Is juice on the menu? No → False.",
+          "simpler_hi": "Kya juice menu mein hai? Nahi → False.",
+          "hints": ["Look at the menu items.", "juice isn't there."],
+          "hints_hi": ["Menu ke items dekho.", "juice wahan nahi hai."]
+        },
+        {
+          "type": "bug",
+          "question": "We want to change the first color to blue, but it crashes. Which line is the real problem?",
+          "question_hi": "Pehla color blue karna hai, par crash hota hai. Asli problem kaunsi line hai?",
+          "lines": ["colors = (\"red\", \"green\")", "colors[0] = \"blue\"", "print(colors)"],
+          "bugLine": 0,
+          "fixQuestion": "How do we fix line 1 so we're allowed to change it?",
+          "fixQuestion_hi": "Line 1 kaise theek karein taaki badal sakein?",
+          "fixOptions": ["colors = [\"red\", \"green\"]", "colors = (\"blue\", \"green\")", "colors = {\"red\": \"green\"}"],
+          "fixAnswer": 0,
+          "output": "['blue', 'green']",
+          "explain": "A tuple can't be changed. If you need to change items, make it a list with `[ ]`.",
+          "explain_hi": "Tuple badal nahi sakta. Items badalne hain toh `[ ]` se list banao.",
+          "simpler": "Permanent marker can't be erased. Use pencil (a list) instead.",
+          "simpler_hi": "Permanent marker mit nahi sakta. Pencil (list) use karo.",
+          "hints": ["Line 2 is a normal change.", "The problem is the round brackets on line 1."],
+          "hints_hi": ["Line 2 normal change hai.", "Problem line 1 ke gol brackets mein hai."]
+        },
+        {
+          "type": "code",
+          "question": "The shop door counted these visitors: `visitors` = [\"Ana\", \"Ben\", \"Ana\", \"Cy\", \"Ben\"]. Make `unique` = a set of them, then print how many **different** people came.",
+          "question_hi": "Shop ke door ne yeh visitors gine: `visitors` = [\"Ana\", \"Ben\", \"Ana\", \"Cy\", \"Ben\"]. `unique` = inka set banao, phir print karo kitne **alag** log aaye.",
+          "starter": "visitors = [\"Ana\", \"Ben\", \"Ana\", \"Cy\", \"Ben\"]\n",
+          "solution": "visitors = [\"Ana\", \"Ben\", \"Ana\", \"Cy\", \"Ben\"]\nunique = set(visitors)\nprint(len(unique))",
+          "tests": {
+            "output": "3",
+            "asserts": [{ "code": "unique == {'Ana', 'Ben', 'Cy'}", "msg": "`unique` should be the set {'Ana', 'Ben', 'Cy'}.", "msg_hi": "`unique` set {'Ana', 'Ben', 'Cy'} hona chahiye." }]
+          },
+          "explain": "`set()` removes repeats, `len()` counts what's left: 3 people.",
+          "explain_hi": "`set()` repeats hatata hai, `len()` bache hue ginta hai: 3 log.",
+          "simpler": "set → then len.",
+          "simpler_hi": "set → phir len.",
+          "hints": ["unique = set(visitors)", "print(len(unique))"],
+          "hints_hi": ["unique = set(visitors)", "print(len(unique))"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🎉 You're the bouncer at a party. `guests` = {\"Ana\", \"Ben\", \"Cy\"}. Ask for a name with `input()` (the app types **Ben**). If the name is **in** guests, print **Welcome!**, otherwise print **Sorry, not on the list**.",
+        "intro_hi": "🎉 Tum party ke bouncer ho. `guests` = {\"Ana\", \"Ben\", \"Cy\"}. `input()` se naam poocho (app **Ben** type karegi). Naam guests mein **ho** toh **Welcome!**, warna **Sorry, not on the list** print karo.",
+        "starter": "guests = {\"Ana\", \"Ben\", \"Cy\"}\n",
+        "inputs": ["Ben"],
+        "solution": "guests = {\"Ana\", \"Ben\", \"Cy\"}\nname = input(\"Name? \")\nif name in guests:\n    print(\"Welcome!\")\nelse:\n    print(\"Sorry, not on the list\")",
+        "tests": {
+          "contains": [{ "text": "Welcome!", "msg": "Ben is a guest, so the output should include: Welcome!", "msg_hi": "Ben guest hai, toh output mein Welcome! hona chahiye." }],
+          "mustContain": [
+            { "text": " in guests", "msg": "Check with: if name in guests:", "msg_hi": "Aise check karo: if name in guests:" },
+            { "text": "else:", "msg": "Add an else: for people not on the list.", "msg_hi": "List mein na hone walon ke liye else: jodo." }
+          ]
+        },
+        "explain": "`if name in guests:` checks the set. Sets are perfect for \"is this allowed?\" questions.",
+        "explain_hi": "`if name in guests:` set check karta hai. \"Kya yeh allowed hai?\" ke liye sets perfect hain.",
+        "simpler": "Ask the name → is it in the set? → welcome or sorry.",
+        "simpler_hi": "Naam poocho → set mein hai? → welcome ya sorry.",
+        "hints": ["name = input(\"Name? \")", "if name in guests: … else: …"],
+        "hints_hi": ["name = input(\"Name? \")", "if name in guests: … else: …"]
+      },
+      "recap": [
+        "A **tuple** `( )` is like a list that can't change.",
+        "A **set** `{ }` keeps each value once. `set(list)` removes repeats.",
+        "`x in collection` checks if something is inside: True or False."
+      ],
+      "recap_hi": [
+        "**Tuple** `( )` aisi list hai jo badal nahi sakti.",
+        "**Set** `{ }` har value ek baar rakhta hai. `set(list)` repeats hatata hai.",
+        "`x in collection` check karta hai andar hai ya nahi: True ya False."
+      ]
+    },
+    {
+      "id": "py-functions",
+      "title": "Functions",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🧑‍🍳",
+        "title": "Write once, use forever",
+        "title_hi": "Ek baar likho, hamesha use karo",
+        "text": "A chef doesn't re-invent the pancake recipe every morning. They write it once and follow it whenever they want. A **function** is a recipe for code: give it a name, then use it as often as you like.",
+        "text_hi": "Chef har subah pancake recipe naye sire se nahi banata. Ek baar likhta hai aur jab chahe follow karta hai. **Function** code ki recipe hai: naam do, phir jitni baar chaho use karo."
+      },
+      "learn": [
+        {
+          "title": "def makes a recipe",
+          "title_hi": "def recipe banata hai",
+          "text": "`def name():` creates a function, with the steps indented below. Nothing happens until you **call** it by writing its name with brackets: `name()`.",
+          "text_hi": "`def name():` function banata hai, steps neeche indented. Jab tak use **call** na karo (naam + brackets: `name()`), kuch nahi hota.",
+          "code": "def cheer():\n    print(\"Go team!\")\n\ncheer()\ncheer()",
+          "output": "Go team!\nGo team!"
+        },
+        {
+          "title": "Parameters: the ingredients",
+          "title_hi": "Parameters: ingredients",
+          "text": "Put names inside the brackets to give the function information. These are called **parameters**. Each call can pass different values.",
+          "text_hi": "Function ko information dene ke liye brackets mein naam rakho. Inhe **parameters** kehte hain. Har call alag values bhej sakti hai.",
+          "code": "def greet(name):\n    print(f\"Hi {name}!\")\n\ngreet(\"Ana\")\ngreet(\"Ben\")",
+          "output": "Hi Ana!\nHi Ben!"
+        },
+        {
+          "title": "return sends an answer back",
+          "title_hi": "return jawab wapas bhejta hai",
+          "text": "`return` hands a value back to whoever called the function. You can save it in a box or use it in maths.",
+          "text_hi": "`return` call karne wale ko ek value wapas deta hai. Use dabbe mein rakh sakte ho ya maths mein use kar sakte ho.",
+          "code": "def double(x):\n    return x * 2\n\nresult = double(5)\nprint(result + 1)",
+          "output": "11"
+        },
+        {
+          "title": "print vs return",
+          "title_hi": "print vs return",
+          "text": "`print` only shows something on screen, and then it's gone. `return` gives the value back so your program can keep using it. Most useful functions **return**.",
+          "text_hi": "`print` sirf screen pe dikhata hai, phir woh gaya. `return` value wapas deta hai taaki program use karta rahe. Zyaadatar kaam ke functions **return** karte hain.",
+          "code": "def add(a, b):\n    return a + b\n\ntotal = add(2, 3) + add(10, 10)\nprint(total)",
+          "output": "25"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `def` do?",
+          "question_hi": "`def` kya karta hai?",
+          "options": ["Creates a function", "Deletes a variable", "Prints a value", "Defines a list"],
+          "answer": 0,
+          "explain": "`def` (short for define) creates a new function.",
+          "explain_hi": "`def` (define ka chhota roop) naya function banata hai.",
+          "simpler": "def = \"here comes a new recipe\".",
+          "simpler_hi": "def = \"naya recipe aa raha hai\".",
+          "hints": ["def is short for define.", "It's how recipes start."],
+          "hints_hi": ["def define ka chhota roop hai.", "Recipes aise shuru hoti hain."]
+        },
+        {
+          "type": "predict",
+          "code": "def say(word):\n    print(word + \"!\")\n\nsay(\"Hey\")\nsay(\"Bye\")",
+          "options": ["Hey!\nBye!", "Hey!", "word!\nword!", "Nothing"],
+          "answer": 0,
+          "explain": "The function is called twice, once with \"Hey\" and once with \"Bye\".",
+          "explain_hi": "Function do baar call hota hai, ek baar \"Hey\" ke saath aur ek baar \"Bye\" ke saath.",
+          "simpler": "Each call runs the recipe with a different ingredient.",
+          "simpler_hi": "Har call recipe ko alag ingredient ke saath chalata hai.",
+          "hints": ["How many times is say() called?", "word becomes Hey, then Bye."],
+          "hints_hi": ["say() kitni baar call hua?", "word pehle Hey, phir Bye."]
+        },
+        {
+          "type": "fill",
+          "question": "Make a function that **returns** the sum of two numbers.",
+          "question_hi": "Ek function banao jo do numbers ka sum **return** kare.",
+          "code": "___ add(a, b):\n    ___ a + b\n\nprint(add(2, 3))",
+          "options": ["def", "return", "print", "function"],
+          "answers": ["def", "return"],
+          "output": "5",
+          "explain": "`def` creates the function and `return` sends the answer back.",
+          "explain_hi": "`def` function banata hai aur `return` jawab wapas bhejta hai.",
+          "simpler": "Start the recipe with def, finish it by returning the result.",
+          "simpler_hi": "Recipe def se shuru, result return karke khatam.",
+          "hints": ["The first word creates a function.", "The second sends the answer back."],
+          "hints_hi": ["Pehla word function banata hai.", "Doosra jawab wapas bhejta hai."]
+        },
+        {
+          "type": "predict",
+          "code": "def triple(n):\n    return n * 3\n\nprint(triple(4) - 2)",
+          "options": ["10", "12", "6", "4"],
+          "answer": 0,
+          "explain": "`triple(4)` returns 12, then 12 − 2 = 10.",
+          "explain_hi": "`triple(4)` 12 return karta hai, phir 12 − 2 = 10.",
+          "simpler": "Replace triple(4) with its answer (12), then finish the sum.",
+          "simpler_hi": "triple(4) ki jagah uska jawab (12) rakho, phir sum poora karo.",
+          "hints": ["What does triple(4) return?", "12 − 2 = ?"],
+          "hints_hi": ["triple(4) kya return karta hai?", "12 − 2 = ?"]
+        },
+        {
+          "type": "bug",
+          "question": "This should show **Hello!**, but nothing appears. Tap the buggy line.",
+          "question_hi": "Yeh **Hello!** dikhana chahiye, par kuch nahi aata. Bug wali line pe tap karo.",
+          "lines": ["def hello():", "    print(\"Hello!\")", "hello"],
+          "bugLine": 2,
+          "fixQuestion": "How do we fix line 3?",
+          "fixQuestion_hi": "Line 3 kaise theek karein?",
+          "fixOptions": ["hello()", "def hello()", "print(hello)"],
+          "fixAnswer": 0,
+          "output": "Hello!",
+          "explain": "To run a function you must **call** it with brackets: `hello()`.",
+          "explain_hi": "Function chalane ke liye brackets ke saath **call** karna padta hai: `hello()`.",
+          "simpler": "Brackets are the \"go!\" button. No brackets, no cooking.",
+          "simpler_hi": "Brackets \"go!\" button hain. Brackets nahi, toh cooking nahi.",
+          "hints": ["Lines 1–2 define it correctly.", "Calling needs ( )."],
+          "hints_hi": ["Lines 1–2 sahi define karti hain.", "Call karne ke liye ( ) chahiye."]
+        },
+        {
+          "type": "code",
+          "question": "Write a function `area(width, height)` that **returns** width × height. (We'll test it with different numbers.)",
+          "question_hi": "Function `area(width, height)` likho jo width × height **return** kare. (Hum alag numbers se test karenge.)",
+          "starter": "def area(width, height):\n",
+          "solution": "def area(width, height):\n    return width * height",
+          "tests": {
+            "asserts": [
+              { "code": "area(3, 4) == 12", "msg": "area(3, 4) should return 12.", "msg_hi": "area(3, 4) ko 12 return karna chahiye." },
+              { "code": "area(5, 2) == 10", "msg": "area(5, 2) should return 10.", "msg_hi": "area(5, 2) ko 10 return karna chahiye." },
+              { "code": "area(7, 1) == 7", "msg": "area(7, 1) should return 7.", "msg_hi": "area(7, 1) ko 7 return karna chahiye." }
+            ]
+          },
+          "explain": "One indented line: `return width * height`.",
+          "explain_hi": "Ek indented line: `return width * height`.",
+          "simpler": "The recipe has one step: multiply and send it back.",
+          "simpler_hi": "Recipe ka ek step: multiply karo aur wapas bhejo.",
+          "hints": ["The line inside needs 4 spaces.", "return width * height"],
+          "hints_hi": ["Andar wali line ko 4 spaces.", "return width * height"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🍽️ Splitting the restaurant bill is easier with a tip calculator. Write `tip(bill, percent)` that **returns** bill × percent / 100. For example, `tip(50, 10)` should give 5.0.",
+        "intro_hi": "🍽️ Restaurant bill ke liye tip calculator banao. `tip(bill, percent)` likho jo bill × percent / 100 **return** kare. Jaise `tip(50, 10)` ko 5.0 dena chahiye.",
+        "starter": "def tip(bill, percent):\n",
+        "solution": "def tip(bill, percent):\n    return bill * percent / 100",
+        "tests": {
+          "asserts": [
+            { "code": "tip(50, 10) == 5.0", "msg": "tip(50, 10) should return 5.0.", "msg_hi": "tip(50, 10) ko 5.0 return karna chahiye." },
+            { "code": "tip(20, 15) == 3.0", "msg": "tip(20, 15) should return 3.0.", "msg_hi": "tip(20, 15) ko 3.0 return karna chahiye." },
+            { "code": "tip(80, 25) == 20.0", "msg": "tip(80, 25) should return 20.0.", "msg_hi": "tip(80, 25) ko 20.0 return karna chahiye." }
+          ]
+        },
+        "explain": "`return bill * percent / 100`. The same function works for any bill!",
+        "explain_hi": "`return bill * percent / 100`. Yahi function kisi bhi bill pe chalega!",
+        "simpler": "Same maths as the café boss, now wrapped in a reusable recipe.",
+        "simpler_hi": "Café boss wala maths, ab reusable recipe mein.",
+        "hints": ["Indent the line inside with 4 spaces.", "return bill * percent / 100"],
+        "hints_hi": ["Andar wali line 4 spaces se.", "return bill * percent / 100"]
+      },
+      "recap": [
+        "`def name(params):` creates a function. Call it with `name(values)`.",
+        "**Parameters** are the inputs a function receives.",
+        "`return` sends a value back to use later. `print` only shows it."
+      ],
+      "recap_hi": [
+        "`def name(params):` function banata hai. `name(values)` se call karo.",
+        "**Parameters** woh inputs hain jo function ko milte hain.",
+        "`return` value wapas bhejta hai. `print` sirf dikhata hai."
+      ]
+    },
+    {
+      "id": "py-errors",
+      "title": "Error handling",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🛟",
+        "title": "Don't let one mistake crash everything",
+        "title_hi": "Ek galti se sab crash mat hone do",
+        "text": "People type \"twenty\" when you ask for a number. Files go missing. Without a safety net, one error stops your whole program. `try` and `except` are that safety net.",
+        "text_hi": "Log number poochne pe \"twenty\" type kar dete hain. Files gum ho jaati hain. Safety net ke bina ek error poora program rok deta hai. `try` aur `except` wahi safety net hain."
+      },
+      "learn": [
+        {
+          "title": "Errors stop the program",
+          "title_hi": "Errors program rok dete hain",
+          "text": "Some code crashes: `int(\"hello\")` gives a **ValueError**, and dividing by zero gives a **ZeroDivisionError**. When an error happens, Python stops immediately.",
+          "text_hi": "Kuch code crash hota hai: `int(\"hello\")` se **ValueError**, aur zero se divide karne pe **ZeroDivisionError**. Error aate hi Python turant ruk jaata hai.",
+          "code": "print(\"Start\")\nprint(10 / 2)",
+          "output": "Start\n5.0"
+        },
+        {
+          "title": "try / except",
+          "title_hi": "try / except",
+          "text": "Put risky code inside `try:`. If it crashes, Python jumps to `except:` instead of stopping. Both need a colon and indented lines.",
+          "text_hi": "Risky code `try:` ke andar rakho. Crash ho toh Python rukne ki jagah `except:` pe kood jaata hai. Dono ko colon aur indented lines chahiye.",
+          "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Can't divide by zero!\")\nprint(\"Still running\")",
+          "output": "Can't divide by zero!\nStill running"
+        },
+        {
+          "title": "Catch the right error",
+          "title_hi": "Sahi error pakdo",
+          "text": "Write the error's name after `except`, like `except ValueError:`. This is great for user input that might not be a number.",
+          "text_hi": "`except` ke baad error ka naam likho, jaise `except ValueError:`. Yeh user input ke liye badhiya hai jo shayad number na ho.",
+          "code": "text = \"abc\"\ntry:\n    n = int(text)\n    print(n)\nexcept ValueError:\n    print(\"That's not a number\")",
+          "output": "That's not a number"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "When does the `except` part run?",
+          "question_hi": "`except` wala hissa kab chalta hai?",
+          "options": ["Only when the try part crashes", "Always", "Never", "Before the try part"],
+          "answer": 0,
+          "explain": "`except` is the backup plan. It only runs if something inside `try` causes an error.",
+          "explain_hi": "`except` backup plan hai. Sirf tab chalta hai jab `try` ke andar error aaye.",
+          "simpler": "try = plan A. except = plan B, only if plan A fails.",
+          "simpler_hi": "try = plan A. except = plan B, sirf plan A fail ho toh.",
+          "hints": ["It's the safety net.", "Nets only catch you when you fall."],
+          "hints_hi": ["Yeh safety net hai.", "Net tabhi pakadta hai jab girte ho."]
+        },
+        {
+          "type": "predict",
+          "code": "try:\n    print(8 / 0)\nexcept ZeroDivisionError:\n    print(\"Oops\")",
+          "options": ["Oops", "0", "Error", "8"],
+          "answer": 0,
+          "explain": "8 / 0 crashes, so Python jumps to `except` and prints Oops.",
+          "explain_hi": "8 / 0 crash hota hai, toh Python `except` pe jaata hai aur Oops print karta hai.",
+          "simpler": "Plan A failed, plan B says Oops.",
+          "simpler_hi": "Plan A fail, plan B ne Oops bola.",
+          "hints": ["Can you divide by zero?", "So which part runs?"],
+          "hints_hi": ["Zero se divide ho sakta hai?", "Toh kaunsa hissa chalega?"]
+        },
+        {
+          "type": "predict",
+          "code": "try:\n    x = int(\"7\")\n    print(x + 1)\nexcept ValueError:\n    print(\"Bad\")",
+          "options": ["8", "Bad", "7", "8\nBad"],
+          "answer": 0,
+          "explain": "\"7\" converts fine, so no error happens. `except` is skipped and 8 is printed.",
+          "explain_hi": "\"7\" aaram se convert hota hai, koi error nahi. `except` skip aur 8 print.",
+          "simpler": "No crash → no plan B.",
+          "simpler_hi": "Crash nahi → plan B nahi.",
+          "hints": ["Does int(\"7\") work?", "If there's no error, except is skipped."],
+          "hints_hi": ["Kya int(\"7\") chalta hai?", "Error nahi toh except skip."]
+        },
+        {
+          "type": "fill",
+          "question": "Catch the error when the text isn't a number.",
+          "question_hi": "Text number na ho toh error pakdo.",
+          "code": "___:\n    n = int(\"abc\")\n___ ValueError:\n    print(\"Not a number\")",
+          "options": ["try", "except", "if", "else"],
+          "answers": ["try", "except"],
+          "output": "Not a number",
+          "explain": "`try:` wraps the risky line and `except ValueError:` handles the crash.",
+          "explain_hi": "`try:` risky line ko lapet-ta hai aur `except ValueError:` crash sambhalta hai.",
+          "simpler": "try = attempt it. except = if it breaks, do this.",
+          "simpler_hi": "try = koshish karo. except = toot jaaye toh yeh karo.",
+          "hints": ["The risky part comes first.", "try first, then except."],
+          "hints_hi": ["Risky hissa pehle aata hai.", "Pehle try, phir except."]
+        },
+        {
+          "type": "bug",
+          "question": "This has a syntax error. Tap the buggy line.",
+          "question_hi": "Isme syntax error hai. Bug wali line pe tap karo.",
+          "lines": ["try:", "    print(5 / 0)", "except ZeroDivisionError", "    print(\"No dividing by zero\")"],
+          "bugLine": 2,
+          "fixQuestion": "How do we fix line 3?",
+          "fixQuestion_hi": "Line 3 kaise theek karein?",
+          "fixOptions": ["except ZeroDivisionError:", "except: ZeroDivisionError", "else ZeroDivisionError:"],
+          "fixAnswer": 0,
+          "output": "No dividing by zero",
+          "explain": "Like `if` and `for`, the `except` line must end with a colon.",
+          "explain_hi": "`if` aur `for` ki tarah, `except` line bhi colon pe khatam honi chahiye.",
+          "simpler": "Every line that has an indented part under it ends with :",
+          "simpler_hi": "Jis line ke neeche indented hissa ho, woh : pe khatam hoti hai.",
+          "hints": ["Look at the end of each line.", "Something is missing after ZeroDivisionError."],
+          "hints_hi": ["Har line ka end dekho.", "ZeroDivisionError ke baad kuch missing hai."]
+        },
+        {
+          "type": "code",
+          "question": "`text` = \"abc\". Use `try` / `except ValueError` to turn it into a number with `int()`. If it fails, print **Not a number**.",
+          "question_hi": "`text` = \"abc\". `try` / `except ValueError` se `int()` ke saath number banao. Fail ho toh **Not a number** print karo.",
+          "starter": "text = \"abc\"\n",
+          "solution": "text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"Not a number\")",
+          "tests": {
+            "output": "Not a number",
+            "mustContain": [
+              { "text": "try:", "msg": "Use try:", "msg_hi": "try: use karo" },
+              { "text": "except", "msg": "Use except ValueError:", "msg_hi": "except ValueError: use karo" }
+            ]
+          },
+          "explain": "`int(\"abc\")` crashes inside `try`, so the `except` message is printed.",
+          "explain_hi": "`int(\"abc\")` `try` ke andar crash hota hai, toh `except` wala message print hota hai.",
+          "simpler": "Copy the shape of card 3.",
+          "simpler_hi": "Card 3 ka shape copy karo.",
+          "hints": ["try: then (indented) number = int(text)", "except ValueError: then (indented) print(\"Not a number\")"],
+          "hints_hi": ["try: phir (indented) number = int(text)", "except ValueError: phir (indented) print(\"Not a number\")"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🎂 Your age form keeps crashing when people type words. Ask for the age with `input()` (the app types **twenty**!). Try to convert it with `int()`. If that fails, print **Please type a number**.",
+        "intro_hi": "🎂 Tumhara age form crash hota rehta hai jab log words type karte hain. `input()` se age poocho (app **twenty** type karegi!). `int()` se convert karne ki koshish karo. Fail ho toh **Please type a number** print karo.",
+        "starter": "",
+        "inputs": ["twenty"],
+        "solution": "text = input(\"Age? \")\ntry:\n    age = int(text)\n    print(f\"You are {age}\")\nexcept ValueError:\n    print(\"Please type a number\")",
+        "tests": {
+          "contains": [{ "text": "Please type a number", "msg": "When someone types a word, show: Please type a number", "msg_hi": "Koi word type kare toh dikhao: Please type a number" }],
+          "mustContain": [
+            { "text": "input(", "msg": "Ask with input().", "msg_hi": "input() se poocho." },
+            { "text": "except", "msg": "Use try / except.", "msg_hi": "try / except use karo." }
+          ]
+        },
+        "explain": "`int(\"twenty\")` raises a ValueError, which `except ValueError:` catches. The program keeps running.",
+        "explain_hi": "`int(\"twenty\")` ValueError deta hai, jise `except ValueError:` pakad leta hai. Program chalta rehta hai.",
+        "simpler": "Ask → try to convert → if it breaks, politely ask for a number.",
+        "simpler_hi": "Poocho → convert try karo → toote toh pyaar se number maango.",
+        "hints": ["text = input(\"Age? \") then try:", "except ValueError: print(\"Please type a number\")"],
+        "hints_hi": ["text = input(\"Age? \") phir try:", "except ValueError: print(\"Please type a number\")"]
+      },
+      "recap": [
+        "Errors like **ValueError** and **ZeroDivisionError** stop a program.",
+        "`try:` runs risky code. `except:` runs only if it crashes.",
+        "`except ValueError:` catches one specific kind of error."
+      ],
+      "recap_hi": [
+        "**ValueError** aur **ZeroDivisionError** jaise errors program rok dete hain.",
+        "`try:` risky code chalata hai. `except:` sirf crash pe chalta hai.",
+        "`except ValueError:` ek khaas tarah ka error pakadta hai."
+      ]
+    },
+    {
+      "id": "py-modules",
+      "title": "Modules & imports",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🧰",
+        "title": "Borrow tools other people built",
+        "title_hi": "Doosron ke banaye tools udhaar lo",
+        "text": "You don't build your own calculator to do square roots. Python comes with ready-made toolboxes called **modules**. One line, and you have hundreds of new tools. Later, Pandas will be one of them!",
+        "text_hi": "Square root ke liye apna calculator nahi banate. Python ke saath ready-made toolboxes aate hain, unhe **modules** kehte hain. Ek line, aur sainkdon naye tools. Baad mein Pandas bhi ek module hoga!"
+      },
+      "learn": [
+        {
+          "title": "import opens a toolbox",
+          "title_hi": "import toolbox kholta hai",
+          "text": "`import math` loads the maths toolbox. Use a tool with a dot: `math.sqrt(16)` gives the square root, 4.0. `math.pi` is the number π.",
+          "text_hi": "`import math` maths toolbox load karta hai. Tool dot se use karo: `math.sqrt(16)` square root deta hai, 4.0. `math.pi` number π hai.",
+          "code": "import math\nprint(math.sqrt(16))\nprint(math.pi)",
+          "output": "4.0\n3.141592653589793"
+        },
+        {
+          "title": "random: let chance decide",
+          "title_hi": "random: kismat ko faisla karne do",
+          "text": "`import random` gives you chance tools. `random.randint(1, 6)` picks a whole number from 1 to 6, like rolling a dice. You'll get a different number each time!",
+          "text_hi": "`import random` kismat wale tools deta hai. `random.randint(1, 6)` 1 se 6 tak ek poora number chunta hai, dice jaisa. Har baar alag number milega!",
+          "code": "import random\nroll = random.randint(1, 6)\nprint(roll)"
+        },
+        {
+          "title": "Import just one tool",
+          "title_hi": "Sirf ek tool import karo",
+          "text": "`from math import sqrt` brings in only `sqrt`. Then you can write `sqrt(25)` without `math.` in front.",
+          "text_hi": "`from math import sqrt` sirf `sqrt` laata hai. Phir `math.` ke bina `sqrt(25)` likh sakte ho.",
+          "code": "from math import sqrt\nprint(sqrt(25))",
+          "output": "5.0"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What is a **module**?",
+          "question_hi": "**Module** kya hai?",
+          "options": ["A toolbox of ready-made code you can import", "A type of error", "A kind of list", "A comment"],
+          "answer": 0,
+          "explain": "A module is a file full of useful functions that you load with `import`.",
+          "explain_hi": "Module kaam ke functions se bhari file hai jise `import` se load karte ho.",
+          "simpler": "Module = toolbox. import = open the toolbox.",
+          "simpler_hi": "Module = toolbox. import = toolbox kholo.",
+          "hints": ["Think toolbox.", "You load it with import."],
+          "hints_hi": ["Toolbox socho.", "import se load hota hai."]
+        },
+        {
+          "type": "match",
+          "question": "Match each tool with what it does.",
+          "question_hi": "Har tool ko uske kaam se milao.",
+          "pairs": [
+            ["import math", "open the maths toolbox"],
+            ["math.sqrt(9)", "square root → 3.0"],
+            ["math.pi", "the number 3.14159…"],
+            ["random.randint(1, 6)", "random whole number 1–6"]
+          ],
+          "explain": "`import` loads a module; the dot reaches a tool inside it.",
+          "explain_hi": "`import` module load karta hai; dot uske andar ke tool tak pahunchta hai.",
+          "simpler": "toolbox.tool — like \"kitchen.knife\".",
+          "simpler_hi": "toolbox.tool — jaise \"kitchen.knife\".",
+          "hints": ["sqrt = square root.", "randint = random integer."],
+          "hints_hi": ["sqrt = square root.", "randint = random integer."]
+        },
+        {
+          "type": "predict",
+          "code": "import math\nprint(math.sqrt(25))",
+          "options": ["5.0", "5", "25", "625"],
+          "answer": 0,
+          "explain": "The square root of 25 is 5, and `math.sqrt` always gives a float: 5.0.",
+          "explain_hi": "25 ka square root 5 hai, aur `math.sqrt` hamesha float deta hai: 5.0.",
+          "simpler": "Which number times itself is 25? 5. Written as a float: 5.0.",
+          "simpler_hi": "Kaunsa number khud se guna karke 25? 5. Float mein: 5.0.",
+          "hints": ["5 × 5 = 25.", "sqrt gives a float."],
+          "hints_hi": ["5 × 5 = 25.", "sqrt float deta hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Load the maths toolbox so the code works.",
+          "question_hi": "Maths toolbox load karo taaki code chale.",
+          "code": "___ math\nprint(math.sqrt(9))",
+          "options": ["import", "include", "open", "use"],
+          "answers": ["import"],
+          "output": "3.0",
+          "explain": "`import math` loads the module before you use it.",
+          "explain_hi": "`import math` use karne se pehle module load karta hai.",
+          "simpler": "First import, then use.",
+          "simpler_hi": "Pehle import, phir use.",
+          "hints": ["It's the word from the lesson title.", "i-m-p-o-r-t"],
+          "hints_hi": ["Lesson title wala word.", "i-m-p-o-r-t"]
+        },
+        {
+          "type": "bug",
+          "question": "This crashes with a NameError. Tap the buggy line.",
+          "question_hi": "Yeh NameError se crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["import math", "print(sqrt(16))"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["print(math.sqrt(16))", "print(math(16))", "print(sqrt.math(16))"],
+          "fixAnswer": 0,
+          "output": "4.0",
+          "explain": "With `import math`, you must write `math.` before the tool's name.",
+          "explain_hi": "`import math` ke saath tool ke naam se pehle `math.` likhna padta hai.",
+          "simpler": "Say which toolbox the tool lives in: math.sqrt.",
+          "simpler_hi": "Batao tool kis toolbox mein hai: math.sqrt.",
+          "hints": ["Line 1 is fine.", "sqrt lives inside math."],
+          "hints_hi": ["Line 1 theek hai.", "sqrt math ke andar rehta hai."]
+        },
+        {
+          "type": "code",
+          "question": "🎲 Roll a dice! Import `random`, make `roll` = a random whole number from 1 to 6, and print it.",
+          "question_hi": "🎲 Dice ghumao! `random` import karo, `roll` = 1 se 6 tak random poora number banao, aur print karo.",
+          "starter": "",
+          "solution": "import random\nroll = random.randint(1, 6)\nprint(roll)",
+          "tests": {
+            "asserts": [{ "code": "roll in [1, 2, 3, 4, 5, 6]", "msg": "`roll` should be a whole number from 1 to 6.", "msg_hi": "`roll` 1 se 6 tak poora number hona chahiye." }],
+            "mustContain": [{ "text": "import random", "msg": "Start with: import random", "msg_hi": "Shuru karo: import random" }]
+          },
+          "explain": "`random.randint(1, 6)` picks 1, 2, 3, 4, 5 or 6. Press Run a few times to see it change!",
+          "explain_hi": "`random.randint(1, 6)` 1 se 6 mein se ek chunta hai. Kai baar Run dabao, badalta dikhega!",
+          "simpler": "import → pick → print.",
+          "simpler_hi": "import → chuno → print.",
+          "hints": ["import random", "roll = random.randint(1, 6)"],
+          "hints_hi": ["import random", "roll = random.randint(1, 6)"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🍕 How much pizza is in a round pizza with radius 15 cm? Import `math`, make `radius` = 15, and calculate `area` = π × radius × radius (use `math.pi`).",
+        "intro_hi": "🍕 15 cm radius wale gol pizza mein kitna pizza hai? `math` import karo, `radius` = 15 banao, aur `area` = π × radius × radius nikalo (`math.pi` use karo).",
+        "starter": "",
+        "solution": "import math\nradius = 15\narea = math.pi * radius * radius\nprint(area)",
+        "tests": {
+          "asserts": [{ "code": "abs(area - 706.858) < 0.01", "msg": "`area` should be about 706.86 (π × 15 × 15).", "msg_hi": "`area` lagbhag 706.86 hona chahiye (π × 15 × 15)." }],
+          "mustContain": [{ "text": "math.pi", "msg": "Use math.pi for π.", "msg_hi": "π ke liye math.pi use karo." }]
+        },
+        "explain": "π × 15 × 15 ≈ 706.86 square cm. That's a big pizza! 🍕",
+        "explain_hi": "π × 15 × 15 ≈ 706.86 square cm. Bada pizza hai! 🍕",
+        "simpler": "import math, then area = math.pi * radius * radius.",
+        "simpler_hi": "import math, phir area = math.pi * radius * radius.",
+        "hints": ["import math and radius = 15", "area = math.pi * radius * radius"],
+        "hints_hi": ["import math aur radius = 15", "area = math.pi * radius * radius"]
+      },
+      "recap": [
+        "A **module** is a toolbox. `import math` loads it.",
+        "Use tools with a dot: `math.sqrt()`, `math.pi`, `random.randint()`.",
+        "`from math import sqrt` lets you write just `sqrt()`."
+      ],
+      "recap_hi": [
+        "**Module** ek toolbox hai. `import math` use load karta hai.",
+        "Tools dot se: `math.sqrt()`, `math.pi`, `random.randint()`.",
+        "`from math import sqrt` se sirf `sqrt()` likh sakte ho."
+      ]
+    },
+    {
+      "id": "py-files",
+      "title": "Reading CSV files",
+      "minutes": 5,
+      "hook": {
+        "emoji": "📄",
+        "title": "Real data lives in files",
+        "title_hi": "Asli data files mein rehta hai",
+        "text": "Bank statements, sales numbers, class lists… Most real data comes as a **CSV** file. If you can read one, you can analyse almost anything. This is the bridge to Pandas!",
+        "text_hi": "Bank statements, sales numbers, class lists… Zyaadatar asli data **CSV** file mein aata hai. Ek padhna aa gaya toh lagbhag kuch bhi analyse kar sakte ho. Yeh Pandas tak ka pul hai!"
+      },
+      "learn": [
+        {
+          "title": "What is a CSV?",
+          "title_hi": "CSV kya hai?",
+          "text": "A **CSV** (comma-separated values) file is a table saved as plain text. Each line is a row and commas separate the columns. The first line holds the column names.",
+          "text_hi": "**CSV** (comma-separated values) file plain text mein save ki hui table hai. Har line ek row hai aur commas columns ko alag karte hain. Pehli line mein column ke naam hote hain.",
+          "code": "# expenses.csv looks like this:\n# item,amount\n# rent,900\n# food,250\n# phone,20"
+        },
+        {
+          "title": "Open a file and read lines",
+          "title_hi": "File kholo aur lines padho",
+          "text": "`with open(\"file.csv\") as f:` opens a file and closes it again when you're done. A `for` loop over `f` gives one line at a time. `.strip()` removes the invisible \"new line\" at the end.",
+          "text_hi": "`with open(\"file.csv\") as f:` file kholta hai aur kaam ke baad band kar deta hai. `f` pe `for` loop ek-ek line deta hai. `.strip()` end ka invisible \"new line\" hata deta hai.",
+          "code": "with open(\"expenses.csv\") as f:\n    for line in f:\n        print(line.strip())",
+          "files": { "expenses.csv": "item,amount\nrent,900\nfood,250\nphone,20\n" },
+          "output": "item,amount\nrent,900\nfood,250\nphone,20"
+        },
+        {
+          "title": "csv.DictReader: rows as dictionaries",
+          "title_hi": "csv.DictReader: rows dictionaries ki tarah",
+          "text": "The `csv` module reads the file for you. `csv.DictReader(f)` gives each row as a dictionary, using the column names as keys. It skips the header line automatically.",
+          "text_hi": "`csv` module file tumhare liye padhta hai. `csv.DictReader(f)` har row ko dictionary deta hai, column naam keys bante hain. Header line apne aap skip hoti hai.",
+          "code": "import csv\nwith open(\"expenses.csv\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"item\"], row[\"amount\"])",
+          "files": { "expenses.csv": "item,amount\nrent,900\nfood,250\nphone,20\n" },
+          "output": "rent 900\nfood 250\nphone 20"
+        },
+        {
+          "title": "Values arrive as text",
+          "title_hi": "Values text bankar aati hain",
+          "text": "Everything read from a file is text, just like `input()`. Use `int()` or `float()` before doing maths.",
+          "text_hi": "File se padhi har cheez text hoti hai, bilkul `input()` jaisi. Maths se pehle `int()` ya `float()` lagao.",
+          "code": "import csv\ntotal = 0\nwith open(\"expenses.csv\") as f:\n    for row in csv.DictReader(f):\n        total = total + int(row[\"amount\"])\nprint(total)",
+          "files": { "expenses.csv": "item,amount\nrent,900\nfood,250\nphone,20\n" },
+          "output": "1170"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "In a CSV file, what separates the columns?",
+          "question_hi": "CSV file mein columns ko kya alag karta hai?",
+          "options": ["Commas", "Spaces", "New lines", "Brackets"],
+          "answer": 0,
+          "explain": "CSV = comma-separated values. Commas split columns, new lines split rows.",
+          "explain_hi": "CSV = comma-separated values. Commas columns alag karte hain, new lines rows.",
+          "simpler": "It's in the name: Comma-Separated.",
+          "simpler_hi": "Naam mein hi hai: Comma-Separated.",
+          "hints": ["What does the C in CSV stand for?", "Comma."],
+          "hints_hi": ["CSV mein C ka matlab?", "Comma."]
+        },
+        {
+          "type": "fill",
+          "question": "Open **expenses.csv** and print each line.",
+          "question_hi": "**expenses.csv** kholo aur har line print karo.",
+          "code": "with ___(\"expenses.csv\") as f:\n    for line in f:\n        print(line.strip())",
+          "options": ["open", "read", "file", "csv"],
+          "answers": ["open"],
+          "files": { "expenses.csv": "item,amount\nrent,900\nfood,250\nphone,20\n" },
+          "output": "item,amount\nrent,900\nfood,250\nphone,20",
+          "explain": "`open(\"name\")` opens the file so you can read it.",
+          "explain_hi": "`open(\"name\")` file kholta hai taaki padh sako.",
+          "simpler": "To read a book, first open it.",
+          "simpler_hi": "Kitaab padhne ke liye pehle kholo.",
+          "hints": ["What do you do with a file first?", "open"],
+          "hints_hi": ["File ke saath pehle kya karte ho?", "open"]
+        },
+        {
+          "type": "predict",
+          "question": "The file **pets.csv** contains the table below.",
+          "question_hi": "File **pets.csv** mein neeche wali table hai.",
+          "table": { "columns": ["name", "animal"], "rows": [["Milo", "cat"], ["Rex", "dog"]] },
+          "code": "import csv\nwith open(\"pets.csv\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"animal\"])",
+          "files": { "pets.csv": "name,animal\nMilo,cat\nRex,dog\n" },
+          "options": ["cat\ndog", "Milo\nRex", "animal\ncat\ndog", "name\nanimal"],
+          "answer": 0,
+          "explain": "DictReader skips the header, and `row[\"animal\"]` picks the animal column: cat, dog.",
+          "explain_hi": "DictReader header skip karta hai, aur `row[\"animal\"]` animal column leta hai: cat, dog.",
+          "simpler": "Each row is a dictionary. We ask for the \"animal\" key.",
+          "simpler_hi": "Har row ek dictionary hai. Hum \"animal\" key maang rahe hain.",
+          "hints": ["Is the header line printed?", "Which column does row[\"animal\"] read?"],
+          "hints_hi": ["Kya header line print hoti hai?", "row[\"animal\"] kaunsa column padhta hai?"]
+        },
+        {
+          "type": "bug",
+          "question": "This should add up the amounts (1170) but crashes with a TypeError. Tap the buggy line.",
+          "question_hi": "Yeh amounts jodna chahiye (1170) par TypeError se crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["import csv", "total = 0", "with open(\"expenses.csv\") as f:", "    for row in csv.DictReader(f):", "        total = total + row[\"amount\"]", "print(total)"],
+          "bugLine": 4,
+          "fixQuestion": "How do we fix line 5?",
+          "fixQuestion_hi": "Line 5 kaise theek karein?",
+          "fixOptions": ["total = total + int(row[\"amount\"])", "total = total + str(row[\"amount\"])", "total = int(total) + row[\"amount\"]"],
+          "fixAnswer": 0,
+          "files": { "expenses.csv": "item,amount\nrent,900\nfood,250\nphone,20\n" },
+          "output": "1170",
+          "explain": "`row[\"amount\"]` is text like \"900\". You can't add text to a number, so convert it with `int()`.",
+          "explain_hi": "`row[\"amount\"]` text hai jaise \"900\". Text ko number mein nahi jod sakte, toh `int()` se convert karo.",
+          "simpler": "File values are text. Turn them into numbers before adding.",
+          "simpler_hi": "File ki values text hain. Jodne se pehle number banao.",
+          "hints": ["What type is row[\"amount\"]?", "Wrap it in int()."],
+          "hints_hi": ["row[\"amount\"] ka type kya hai?", "Use int() mein lapeto."]
+        },
+        {
+          "type": "arrange",
+          "question": "Print the **item** of every row in expenses.csv. Mind the indentation!",
+          "question_hi": "expenses.csv ki har row ka **item** print karo. Indentation dhyan se!",
+          "lines": ["import csv", "with open(\"expenses.csv\") as f:", "    for row in csv.DictReader(f):", "        print(row[\"item\"])"],
+          "files": { "expenses.csv": "item,amount\nrent,900\nfood,250\nphone,20\n" },
+          "output": "rent\nfood\nphone",
+          "explain": "Import first, then open the file, then loop over the rows, then print inside the loop.",
+          "explain_hi": "Pehle import, phir file kholo, phir rows pe loop, phir loop ke andar print.",
+          "simpler": "Each step goes one level deeper: open → loop → print.",
+          "simpler_hi": "Har step ek level andar: open → loop → print.",
+          "hints": ["import csv is first.", "More spaces = deeper inside."],
+          "hints_hi": ["import csv sabse pehle.", "Zyada spaces = aur andar."]
+        },
+        {
+          "type": "code",
+          "question": "Read **expenses.csv** (shown below) with `csv.DictReader` and add up the **amount** column in a box `total`. Print `total`.",
+          "question_hi": "**expenses.csv** (neeche dikhi) `csv.DictReader` se padho aur **amount** column `total` dabbe mein jodo. `total` print karo.",
+          "files": { "expenses.csv": "item,amount\nrent,900\nfood,250\nphone,20\ngym,35\n" },
+          "starter": "import csv\ntotal = 0\n",
+          "solution": "import csv\ntotal = 0\nwith open(\"expenses.csv\") as f:\n    for row in csv.DictReader(f):\n        total = total + int(row[\"amount\"])\nprint(total)",
+          "tests": {
+            "output": "1205",
+            "asserts": [{ "code": "total == 1205", "msg": "`total` should be 1205.", "msg_hi": "`total` 1205 hona chahiye." }],
+            "mustContain": [{ "text": "open(", "msg": "Read the file with open().", "msg_hi": "open() se file padho." }]
+          },
+          "explain": "Loop through the rows and add `int(row[\"amount\"])` each time: 900 + 250 + 20 + 35 = 1205.",
+          "explain_hi": "Rows pe loop karke har baar `int(row[\"amount\"])` jodo: 900 + 250 + 20 + 35 = 1205.",
+          "simpler": "Exactly like card 4, but with one more row.",
+          "simpler_hi": "Bilkul card 4 jaisa, bas ek row zyada.",
+          "hints": ["with open(\"expenses.csv\") as f: then for row in csv.DictReader(f):", "total = total + int(row[\"amount\"])"],
+          "hints_hi": ["with open(\"expenses.csv\") as f: phir for row in csv.DictReader(f):", "total = total + int(row[\"amount\"])"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🏙️ An online shop wants to know how many customers live in **Amsterdam**. Read **customers.csv**, count the rows where the city is \"Amsterdam\" in a box `count`, and print it.",
+        "intro_hi": "🏙️ Ek online shop jaanna chahti hai kitne customers **Amsterdam** mein rehte hain. **customers.csv** padho, jin rows mein city \"Amsterdam\" hai unhe `count` dabbe mein gino, aur print karo.",
+        "files": { "customers.csv": "name,city\nEmma,Amsterdam\nLiam,Rotterdam\nSofia,Amsterdam\nNoah,Utrecht\nZara,Amsterdam\n" },
+        "starter": "import csv\ncount = 0\n",
+        "solution": "import csv\ncount = 0\nwith open(\"customers.csv\") as f:\n    for row in csv.DictReader(f):\n        if row[\"city\"] == \"Amsterdam\":\n            count = count + 1\nprint(count)",
+        "tests": {
+          "output": "3",
+          "asserts": [{ "code": "count == 3", "msg": "`count` should be 3.", "msg_hi": "`count` 3 hona chahiye." }],
+          "mustContain": [{ "text": "open(", "msg": "Read the file with open().", "msg_hi": "open() se file padho." }]
+        },
+        "explain": "Loop the rows, use `if row[\"city\"] == \"Amsterdam\":` and add 1 each time. Emma, Sofia and Zara → 3.",
+        "explain_hi": "Rows pe loop, `if row[\"city\"] == \"Amsterdam\":` aur har baar 1 jodo. Emma, Sofia, Zara → 3.",
+        "simpler": "Read → check the city → count.",
+        "simpler_hi": "Padho → city check → gino.",
+        "hints": ["Inside the loop: if row[\"city\"] == \"Amsterdam\":", "Inside the if: count = count + 1"],
+        "hints_hi": ["Loop ke andar: if row[\"city\"] == \"Amsterdam\":", "if ke andar: count = count + 1"]
+      },
+      "recap": [
+        "A **CSV** is a table as text: commas between columns, one row per line.",
+        "`with open(\"file\") as f:` plus `csv.DictReader(f)` gives rows as dictionaries.",
+        "File values are text. Use `int()` / `float()` before maths."
+      ],
+      "recap_hi": [
+        "**CSV** text mein table hai: columns ke beech commas, har line ek row.",
+        "`with open(\"file\") as f:` aur `csv.DictReader(f)` rows ko dictionaries banata hai.",
+        "File ki values text hain. Maths se pehle `int()` / `float()`."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "💼",
+    "title": "Shop profit calculator",
+    "title_hi": "Shop profit calculator",
+    "story": "Final Python project! 🎓 A small gift shop sent you its sales file. The owner wants to know: how much profit did we make, and which product is the star? Use functions, files and loops together.",
+    "story_hi": "Python ka final project! 🎓 Ek chhoti gift shop ne apni sales file bheji hai. Owner jaanna chahta hai: kitna profit hua, aur star product kaunsa hai? Functions, files aur loops saath mein use karo.",
+    "tasks": [
+      {
+        "type": "code",
+        "intro": "Write a function `profit(cost, price, qty)` that **returns** (price − cost) × qty. Example: `profit(4, 9, 30)` → 150.",
+        "intro_hi": "Function `profit(cost, price, qty)` likho jo (price − cost) × qty **return** kare. Example: `profit(4, 9, 30)` → 150.",
+        "starter": "def profit(cost, price, qty):\n",
+        "solution": "def profit(cost, price, qty):\n    return (price - cost) * qty",
+        "tests": {
+          "asserts": [
+            { "code": "profit(4, 9, 30) == 150", "msg": "profit(4, 9, 30) should return 150.", "msg_hi": "profit(4, 9, 30) ko 150 return karna chahiye." },
+            { "code": "profit(1, 3.5, 100) == 250", "msg": "profit(1, 3.5, 100) should return 250.0.", "msg_hi": "profit(1, 3.5, 100) ko 250.0 return karna chahiye." },
+            { "code": "profit(10, 10, 5) == 0", "msg": "profit(10, 10, 5) should return 0.", "msg_hi": "profit(10, 10, 5) ko 0 return karna chahiye." }
+          ]
+        },
+        "explain": "Profit per item is price − cost; multiply by how many were sold. Brackets make the subtraction happen first.",
+        "explain_hi": "Ek item ka profit price − cost hai; bike hue items se guna karo. Brackets se ghataana pehle hota hai.",
+        "simpler": "return (price - cost) * qty",
+        "simpler_hi": "return (price - cost) * qty",
+        "hints": ["Indent the return line.", "Brackets around price - cost!"],
+        "hints_hi": ["return line indent karo.", "price - cost ke around brackets!"]
+      },
+      {
+        "type": "code",
+        "intro": "Now read **sales.csv**. For each row, use your `profit()` function (convert the values with `float()`), add it to `total`, then print **Total profit: 850.0**.",
+        "intro_hi": "Ab **sales.csv** padho. Har row ke liye apna `profit()` function use karo (values `float()` se convert karo), `total` mein jodo, phir print karo **Total profit: 850.0**.",
+        "files": { "sales.csv": "product,cost,price,qty\nMug,4,9,30\nNotebook,1,3.5,100\nBackpack,20,45,12\nLamp,15,30,10\n" },
+        "starter": "import csv\n\ndef profit(cost, price, qty):\n    return (price - cost) * qty\n\ntotal = 0\n",
+        "solution": "import csv\n\ndef profit(cost, price, qty):\n    return (price - cost) * qty\n\ntotal = 0\nwith open(\"sales.csv\") as f:\n    for row in csv.DictReader(f):\n        total = total + profit(float(row[\"cost\"]), float(row[\"price\"]), float(row[\"qty\"]))\nprint(f\"Total profit: {total}\")",
+        "tests": {
+          "output": "Total profit: 850.0",
+          "asserts": [{ "code": "total == 850", "msg": "`total` should be 850.0.", "msg_hi": "`total` 850.0 hona chahiye." }],
+          "mustContain": [{ "text": "profit(float(", "msg": "Call your profit() function with float() values.", "msg_hi": "Apna profit() function float() values ke saath call karo." }]
+        },
+        "explain": "Mug 150 + Notebook 250 + Backpack 300 + Lamp 150 = 850.0.",
+        "explain_hi": "Mug 150 + Notebook 250 + Backpack 300 + Lamp 150 = 850.0.",
+        "simpler": "Open → loop rows → total = total + profit(...) → print.",
+        "simpler_hi": "Kholo → rows pe loop → total = total + profit(...) → print.",
+        "hints": ["with open(\"sales.csv\") as f: and for row in csv.DictReader(f):", "total = total + profit(float(row[\"cost\"]), float(row[\"price\"]), float(row[\"qty\"]))"],
+        "hints_hi": ["with open(\"sales.csv\") as f: aur for row in csv.DictReader(f):", "total = total + profit(float(row[\"cost\"]), float(row[\"price\"]), float(row[\"qty\"]))"]
+      },
+      {
+        "type": "code",
+        "intro": "Which product made the most profit? Keep `best_name` and `best_profit` (start at 0). For each row, if its profit is bigger, update both. Print `best_name`.",
+        "intro_hi": "Kis product ne sabse zyada profit kamaya? `best_name` aur `best_profit` (0 se shuru) rakho. Har row ke liye, profit bada ho toh dono update karo. `best_name` print karo.",
+        "files": { "sales.csv": "product,cost,price,qty\nMug,4,9,30\nNotebook,1,3.5,100\nBackpack,20,45,12\nLamp,15,30,10\n" },
+        "starter": "import csv\n\ndef profit(cost, price, qty):\n    return (price - cost) * qty\n\nbest_name = \"\"\nbest_profit = 0\n",
+        "solution": "import csv\n\ndef profit(cost, price, qty):\n    return (price - cost) * qty\n\nbest_name = \"\"\nbest_profit = 0\nwith open(\"sales.csv\") as f:\n    for row in csv.DictReader(f):\n        p = profit(float(row[\"cost\"]), float(row[\"price\"]), float(row[\"qty\"]))\n        if p > best_profit:\n            best_profit = p\n            best_name = row[\"product\"]\nprint(best_name)",
+        "tests": {
+          "output": "Backpack",
+          "asserts": [{ "code": "best_name == 'Backpack' and best_profit == 300", "msg": "The winner should be Backpack with 300.0 profit.", "msg_hi": "Winner Backpack hona chahiye, 300.0 profit ke saath." }]
+        },
+        "explain": "Same \"keep the best\" trick as the grade report boss. Backpack wins with (45 − 20) × 12 = 300.",
+        "explain_hi": "Grade report boss wali \"best rakho\" trick. Backpack jeet-ta hai: (45 − 20) × 12 = 300.",
+        "simpler": "Calculate each product's profit, and remember the biggest one you've seen.",
+        "simpler_hi": "Har product ka profit nikalo, aur ab tak ka sabse bada yaad rakho.",
+        "hints": ["Inside the loop: p = profit(float(row[\"cost\"]), float(row[\"price\"]), float(row[\"qty\"]))", "if p > best_profit: then set best_profit = p and best_name = row[\"product\"]"],
+        "hints_hi": ["Loop ke andar: p = profit(float(row[\"cost\"]), float(row[\"price\"]), float(row[\"qty\"]))", "if p > best_profit: phir best_profit = p aur best_name = row[\"product\"]"]
+      }
+    ]
+  }
+}

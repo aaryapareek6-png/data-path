@@ -1,0 +1,1049 @@
+{
+  "id": "ml-1",
+  "track": "ml",
+  "title": "ML Basics",
+  "title_hi": "ML ki Basics",
+  "subtitle": "Coursebook Chapter 1: models, fitting, evaluating, kNN",
+  "subtitle_hi": "Coursebook Chapter 1: models, fitting, evaluation, kNN",
+  "lessons": [
+    {
+      "id": "ml-what",
+      "title": "What is ML?",
+      "minutes": 4,
+      "book": "Ch 1.1–1.2 · p. 1",
+      "hook": {
+        "emoji": "📬",
+        "title": "Nobody wrote the spam rules",
+        "title_hi": "Spam ke rules kisi ne nahi likhe",
+        "text": "Your email app catches spam, but no programmer wrote a rule for every spam message on Earth. Instead, the computer looked at thousands of examples and **learned** what spam looks like. That's machine learning.",
+        "text_hi": "Tumhara email app spam pakad leta hai, par kisi programmer ne duniya ke har spam ke liye rule nahi likha. Computer ne hazaaron examples dekhe aur **seekh liya** ki spam kaisa dikhta hai. Yahi machine learning hai."
+      },
+      "learn": [
+        {
+          "title": "Rules vs learning",
+          "title_hi": "Rules vs seekhna",
+          "text": "A normal program follows rules a person wrote: \"if the temperature is below 0, turn on the heater\". In **machine learning (ML)**, the computer finds the rules itself, from examples called **data**.",
+          "text_hi": "Normal program woh rules follow karta hai jo insaan ne likhe: \"temperature 0 se kam ho toh heater on karo\". **Machine learning (ML)** mein computer rules khud dhoondhta hai, examples se jinhe **data** kehte hain."
+        },
+        {
+          "title": "Supervised: examples with answers",
+          "title_hi": "Supervised: answers wale examples",
+          "text": "In **supervised learning** every example comes with the right answer, called the **label**. If the answer is a group (spam / not spam) it's **classification**. If the answer is a number (a car's price) it's **regression**.",
+          "text_hi": "**Supervised learning** mein har example ke saath sahi jawab hota hai, use **label** kehte hain. Jawab ek group ho (spam / not spam) toh **classification**. Jawab ek number ho (car ki price) toh **regression**."
+        },
+        {
+          "title": "Unsupervised and reinforcement",
+          "title_hi": "Unsupervised aur reinforcement",
+          "text": "In **unsupervised learning** there are no labels: the computer looks for structure itself, like groups of similar customers. In **reinforcement learning** an agent learns by trying things and getting rewards, like a robot learning to walk.",
+          "text_hi": "**Unsupervised learning** mein labels nahi hote: computer khud structure dhoondhta hai, jaise milte-julte customers ke groups. **Reinforcement learning** mein ek agent cheezein try karke aur rewards paakar seekhta hai, jaise robot chalna seekhta hai."
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What makes machine learning different from a normal program?",
+          "question_hi": "Machine learning normal program se alag kaise hai?",
+          "options": ["It learns patterns from example data", "It runs faster", "It never makes mistakes", "It doesn't need a computer"],
+          "answer": 0,
+          "explain": "In ML the computer finds the rules from examples instead of a person writing every rule.",
+          "explain_hi": "ML mein computer rules examples se dhoondhta hai, insaan har rule nahi likhta.",
+          "simpler": "Normal program = follow my rules. ML = look at examples and figure out the rules.",
+          "simpler_hi": "Normal program = mere rules follow karo. ML = examples dekho aur rules khud samjho.",
+          "hints": ["Think about the spam example.", "Where do the rules come from?"],
+          "hints_hi": ["Spam wala example socho.", "Rules kahan se aate hain?"]
+        },
+        {
+          "type": "match",
+          "question": "Match each task with its type of learning.",
+          "question_hi": "Har task ko uski learning type se milao.",
+          "pairs": [
+            ["Spam or not spam (with labels)", "classification"],
+            ["Tomorrow's temperature (with past answers)", "regression"],
+            ["Find groups of similar shop customers", "unsupervised"],
+            ["Robot learns to walk from rewards", "reinforcement"]
+          ],
+          "explain": "Groups with labels = classification, numbers with labels = regression, no labels = unsupervised, rewards = reinforcement.",
+          "explain_hi": "Labels ke saath group = classification, labels ke saath number = regression, labels nahi = unsupervised, rewards = reinforcement.",
+          "simpler": "Ask: is there a right answer? Is it a group or a number? Or is it rewards?",
+          "simpler_hi": "Poocho: sahi jawab hai? Woh group hai ya number? Ya rewards hain?",
+          "hints": ["A temperature is a number.", "No labels at all = unsupervised."],
+          "hints_hi": ["Temperature ek number hai.", "Koi label nahi = unsupervised."]
+        },
+        {
+          "type": "mcq",
+          "question": "You want to predict the **price** of a second-hand car from its age and kilometres. Which type is this?",
+          "question_hi": "Tum second-hand car ki **price** uski age aur kilometres se predict karna chahte ho. Yeh kaunsa type hai?",
+          "options": ["Regression", "Classification", "Unsupervised learning", "Reinforcement learning"],
+          "answer": 0,
+          "explain": "A price is a number, and you have past prices to learn from, so it's supervised regression.",
+          "explain_hi": "Price ek number hai, aur seekhne ke liye purani prices hain, toh yeh supervised regression hai.",
+          "simpler": "Predicting a number = regression.",
+          "simpler_hi": "Number predict karna = regression.",
+          "hints": ["Is a price a group or a number?", "Number → regression."],
+          "hints_hi": ["Price group hai ya number?", "Number → regression."]
+        },
+        {
+          "type": "mcq",
+          "question": "What is a **label**?",
+          "question_hi": "**Label** kya hai?",
+          "options": ["The right answer that comes with an example", "The name of a column", "A sticker on the computer", "The model's guess"],
+          "answer": 0,
+          "explain": "The label is the true answer we want the model to learn to predict, like \"spam\" for one email.",
+          "explain_hi": "Label woh sahi jawab hai jo model ko predict karna seekhna hai, jaise ek email ke liye \"spam\".",
+          "simpler": "Label = the answer key.",
+          "simpler_hi": "Label = answer key.",
+          "hints": ["Supervised learning needs these.", "It's the correct answer."],
+          "hints_hi": ["Supervised learning ko yeh chahiye.", "Yeh sahi jawab hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "Which task needs **no labels** at all?",
+          "question_hi": "Kis task ko **koi label nahi** chahiye?",
+          "options": ["Grouping customers by shopping habits", "Predicting house prices", "Detecting spam", "Predicting if a student passes"],
+          "answer": 0,
+          "explain": "Grouping (clustering) finds structure without any right answers. The others all learn from past answers.",
+          "explain_hi": "Grouping (clustering) bina sahi jawab ke structure dhoondhta hai. Baaki sab purane jawabon se seekhte hain.",
+          "simpler": "Nobody tells the computer which group is right. It finds them itself.",
+          "simpler_hi": "Koi computer ko nahi batata kaunsa group sahi hai. Woh khud dhoondhta hai.",
+          "hints": ["Which one has no 'correct answer' column?", "Groups found by the computer itself."],
+          "hints_hi": ["Kisme 'sahi jawab' column nahi hai?", "Computer khud groups dhoondhta hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "Predicting whether a student **passes or fails** using their study hours is…",
+          "question_hi": "Study hours se student **pass ya fail** hoga, yeh predict karna…",
+          "options": ["Classification", "Regression", "Unsupervised", "Reinforcement"],
+          "answer": 0,
+          "explain": "The input (hours) is a number, but the answer is a group: pass or fail. The type depends on the answer, so it's classification.",
+          "explain_hi": "Input (hours) number hai, par jawab ek group hai: pass ya fail. Type jawab se decide hota hai, toh classification.",
+          "simpler": "Look at what you predict, not at the input.",
+          "simpler_hi": "Jo predict kar rahe ho use dekho, input ko nahi.",
+          "hints": ["What kind of answer is pass/fail?", "Two groups → classification."],
+          "hints_hi": ["Pass/fail kaisa jawab hai?", "Do groups → classification."]
+        }
+      ],
+      "apply": {
+        "type": "mcq",
+        "intro": "☕ A café owner has 2 years of daily sales together with the weather of each day. She wants to predict **how many coffees** she'll sell tomorrow. Which kind of ML fits best?",
+        "intro_hi": "☕ Ek café owner ke paas 2 saal ki daily sales aur har din ka mausam hai. Woh predict karna chahti hai kal **kitni coffees** bikengi. Kaunsa ML sabse sahi hai?",
+        "options": ["Supervised regression", "Supervised classification", "Unsupervised learning", "Reinforcement learning"],
+        "answer": 0,
+        "explain": "She has past answers (sales) and wants a number. That's supervised regression.",
+        "explain_hi": "Uske paas purane jawab (sales) hain aur use ek number chahiye. Yeh supervised regression hai.",
+        "simpler": "Past answers + a number to predict = supervised regression.",
+        "simpler_hi": "Purane jawab + number predict karna = supervised regression.",
+        "hints": ["Does she have the right answers for past days?", "Is \"how many\" a group or a number?"],
+        "hints_hi": ["Kya uske paas purane dino ke sahi jawab hain?", "\"Kitni\" group hai ya number?"]
+      },
+      "recap": [
+        "ML = the computer learns rules from **data** instead of a person writing them.",
+        "**Supervised**: examples with labels. Group answer → classification, number answer → regression.",
+        "**Unsupervised**: no labels, find structure. **Reinforcement**: learn from rewards."
+      ],
+      "recap_hi": [
+        "ML = computer rules **data** se seekhta hai, insaan nahi likhta.",
+        "**Supervised**: labels wale examples. Group jawab → classification, number jawab → regression.",
+        "**Unsupervised**: labels nahi, structure dhoondho. **Reinforcement**: rewards se seekho."
+      ]
+    },
+    {
+      "id": "ml-linreg",
+      "title": "Your first model: a line",
+      "minutes": 6,
+      "book": "Ch 1.3–1.4 · p. 3",
+      "hook": {
+        "emoji": "🧊",
+        "title": "Hot day, more iced coffee",
+        "title_hi": "Garam din, zyada iced coffee",
+        "text": "A café notices: the hotter the day, the more iced coffees it sells. If you draw a straight line through those points, you can **predict** sales for any temperature. That line is your first ML model!",
+        "text_hi": "Ek café dekhta hai: din jitna garam, utni zyada iced coffee bikti hai. Points ke beech seedhi line kheencho, toh kisi bhi temperature ke liye sales **predict** kar sakte ho. Yeh line tumhara pehla ML model hai!"
+      },
+      "learn": [
+        {
+          "title": "Pick a family, then search it",
+          "title_hi": "Ek family chuno, phir usme dhoondho",
+          "text": "First you choose what kind of model is allowed, for example \"all straight lines\". This family is called the **hypothesis class**. **Training** means searching that family for the one model that fits the data best.",
+          "text_hi": "Pehle tum chunte ho kaisa model allowed hai, jaise \"saari seedhi lines\". Is family ko **hypothesis class** kehte hain. **Training** ka matlab hai us family mein woh model dhoondhna jo data pe sabse achha fit ho."
+        },
+        {
+          "title": "The line: ŷ = w₀ + w₁·x",
+          "title_hi": "Line: ŷ = w₀ + w₁·x",
+          "text": "**ŷ** (\"y-hat\") is the prediction. **w₁** is the **slope**: how much ŷ goes up when x goes up by 1. **w₀** is the **intercept**: the value of ŷ when x is 0.",
+          "text_hi": "**ŷ** (\"y-hat\") prediction hai. **w₁** **slope** hai: x 1 badhe toh ŷ kitna badhta hai. **w₀** **intercept** hai: x 0 ho toh ŷ ki value.",
+          "chart": {
+            "type": "scatter",
+            "title": "Iced coffees sold vs temperature, with the best line ŷ = 1.6 + 1.92·x",
+            "xLabel": "temperature (°C)",
+            "yLabel": "iced coffees",
+            "xRange": [0, 35],
+            "yRange": [0, 70],
+            "series": [{ "name": "days", "points": [[10, 20], [15, 32], [20, 38], [25, 52], [30, 58]] }],
+            "lines": [{ "w0": 1.6, "w1": 1.92 }]
+          }
+        },
+        {
+          "title": "\"Best\" = smallest squared errors",
+          "title_hi": "\"Best\" = sabse chhote squared errors",
+          "text": "For each point, the **residual** is real y minus predicted ŷ. The best line makes the **sum of squared residuals** as small as possible. Squaring stops plus and minus errors from cancelling out.",
+          "text_hi": "Har point ka **residual** = asli y minus predicted ŷ. Best line **squared residuals ka sum** sabse chhota karti hai. Square karne se plus aur minus errors ek-doosre ko cancel nahi karte."
+        },
+        {
+          "title": "The same in scikit-learn",
+          "title_hi": "Yahi scikit-learn mein",
+          "text": "`X` is a list of rows: each inner list holds one example's features. `y` holds the answers. `.fit(X, y)` trains the model, `.predict()` makes predictions, and `coef_` and `intercept_` are w₁ and w₀.",
+          "text_hi": "`X` rows ki list hai: har andar wali list ek example ke features rakhti hai. `y` mein jawab hain. `.fit(X, y)` model train karta hai, `.predict()` predictions deta hai, aur `coef_` aur `intercept_` hi w₁ aur w₀ hain.",
+          "code": "from sklearn.linear_model import LinearRegression\n\nX = [[10], [15], [20], [25], [30]]\ny = [20, 32, 38, 52, 58]\nmodel = LinearRegression()\nmodel.fit(X, y)\nprint(round(model.coef_[0], 2), round(model.intercept_, 2))",
+          "output": "1.92 1.6"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "In ŷ = w₀ + w₁·x, what does **w₁** tell you?",
+          "question_hi": "ŷ = w₀ + w₁·x mein **w₁** kya batata hai?",
+          "options": ["How much ŷ changes when x goes up by 1", "The value of ŷ when x is 0", "How many data points there are", "The biggest error"],
+          "answer": 0,
+          "explain": "w₁ is the slope. w₀ (the intercept) is the value when x is 0.",
+          "explain_hi": "w₁ slope hai. w₀ (intercept) woh value hai jab x 0 ho.",
+          "simpler": "Slope = steepness of the line.",
+          "simpler_hi": "Slope = line kitni tedhi hai.",
+          "hints": ["w₁ is multiplied by x.", "It's the slope."],
+          "hints_hi": ["w₁ x se multiply hota hai.", "Yeh slope hai."]
+        },
+        {
+          "type": "number",
+          "question": "Use the café line **ŷ = 1.6 + 1.92·x**. How many iced coffees does it predict at **25 °C**?",
+          "question_hi": "Café line **ŷ = 1.6 + 1.92·x** use karo. **25 °C** pe kitni iced coffees predict hoti hain?",
+          "formula": "ŷ = 1.6 + 1.92 × 25",
+          "answer": 49.6,
+          "calc": "print(1.6 + 1.92 * 25)",
+          "explain": "1.92 × 25 = 48, plus 1.6 = 49.6 coffees.",
+          "explain_hi": "1.92 × 25 = 48, plus 1.6 = 49.6 coffees.",
+          "simpler": "Put 25 in place of x and do the maths.",
+          "simpler_hi": "x ki jagah 25 rakho aur maths karo.",
+          "hints": ["First 1.92 × 25.", "Then add 1.6."],
+          "hints_hi": ["Pehle 1.92 × 25.", "Phir 1.6 jodo."]
+        },
+        {
+          "type": "number",
+          "question": "On the 25 °C day the café really sold **52** iced coffees, and the line predicted **49.6**. What is the **residual** (real − predicted)?",
+          "question_hi": "25 °C wale din café ne asal mein **52** iced coffees bechi, aur line ne **49.6** predict kiya. **Residual** (asli − predicted) kya hai?",
+          "formula": "residual = y − ŷ",
+          "answer": 2.4,
+          "calc": "print(52 - 49.6)",
+          "explain": "52 − 49.6 = 2.4. The point is 2.4 above the line.",
+          "explain_hi": "52 − 49.6 = 2.4. Point line se 2.4 upar hai.",
+          "simpler": "How far is the real value from the guess?",
+          "simpler_hi": "Asli value guess se kitni door hai?",
+          "hints": ["Real minus predicted.", "52 − 49.6"],
+          "hints_hi": ["Asli minus predicted.", "52 − 49.6"]
+        },
+        {
+          "type": "mcq",
+          "question": "What is a **hypothesis class**?",
+          "question_hi": "**Hypothesis class** kya hai?",
+          "options": ["The family of models you allow, like all straight lines", "The best model after training", "The test data", "A Python class"],
+          "answer": 0,
+          "explain": "You choose the family first; training then searches inside it for the best member.",
+          "explain_hi": "Pehle family chunte ho; phir training uske andar best member dhoondhti hai.",
+          "simpler": "The menu you're allowed to pick from.",
+          "simpler_hi": "Woh menu jisme se chun sakte ho.",
+          "hints": ["It's chosen before training.", "Think \"family of candidates\"."],
+          "hints_hi": ["Training se pehle chuni jaati hai.", "\"Candidates ki family\" socho."]
+        },
+        {
+          "type": "fill",
+          "question": "Train the model on the data.",
+          "question_hi": "Model ko data pe train karo.",
+          "code": "from sklearn.linear_model import LinearRegression\nX = [[10], [20], [30]]\ny = [20, 40, 60]\nmodel = LinearRegression()\nmodel.___(X, y)\nprint(round(model.predict([[25]])[0]))",
+          "options": ["fit", "predict", "train", "learn"],
+          "answers": ["fit"],
+          "output": "50",
+          "explain": "In scikit-learn, every model is trained with `.fit(X, y)`.",
+          "explain_hi": "scikit-learn mein har model `.fit(X, y)` se train hota hai.",
+          "simpler": "fit = learn from the data.",
+          "simpler_hi": "fit = data se seekho.",
+          "hints": ["It's the word from card 4.", "Three letters."],
+          "hints_hi": ["Card 4 wala word.", "Teen letters."]
+        },
+        {
+          "type": "code",
+          "question": "Fit a `LinearRegression` on the café data and store the predicted sales for **22 °C** in `pred`. Print `round(pred, 1)`.",
+          "question_hi": "Café data pe `LinearRegression` fit karo aur **22 °C** ki predicted sales `pred` mein rakho. `round(pred, 1)` print karo.",
+          "starter": "from sklearn.linear_model import LinearRegression\n\nX = [[10], [15], [20], [25], [30]]\ny = [20, 32, 38, 52, 58]\n",
+          "solution": "from sklearn.linear_model import LinearRegression\n\nX = [[10], [15], [20], [25], [30]]\ny = [20, 32, 38, 52, 58]\nmodel = LinearRegression()\nmodel.fit(X, y)\npred = model.predict([[22]])[0]\nprint(round(pred, 1))",
+          "tests": {
+            "output": "43.8",
+            "asserts": [{ "code": "abs(pred - 43.84) < 0.01", "msg": "`pred` should be the prediction for 22 °C (about 43.84).", "msg_hi": "`pred` 22 °C ki prediction honi chahiye (lagbhag 43.84)." }]
+          },
+          "explain": "fit, then `predict([[22]])` gives a list with one prediction; `[0]` takes it out: 1.6 + 1.92 × 22 = 43.84.",
+          "explain_hi": "fit, phir `predict([[22]])` ek prediction wali list deta hai; `[0]` use bahar nikalta hai: 1.6 + 1.92 × 22 = 43.84.",
+          "simpler": "model = …, model.fit(X, y), pred = model.predict([[22]])[0].",
+          "simpler_hi": "model = …, model.fit(X, y), pred = model.predict([[22]])[0].",
+          "hints": ["model = LinearRegression() then model.fit(X, y)", "pred = model.predict([[22]])[0]"],
+          "hints_hi": ["model = LinearRegression() phir model.fit(X, y)", "pred = model.predict([[22]])[0]"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📚 Study hours vs exam score: hours `[1, 2, 3, 4, 5]`, scores `[52, 55, 61, 64, 68]`. Fit a line and store the predicted score for **6 hours** in `pred`.",
+        "intro_hi": "📚 Study hours vs exam score: hours `[1, 2, 3, 4, 5]`, scores `[52, 55, 61, 64, 68]`. Line fit karo aur **6 hours** ka predicted score `pred` mein rakho.",
+        "starter": "from sklearn.linear_model import LinearRegression\n\n",
+        "solution": "from sklearn.linear_model import LinearRegression\n\nX = [[1], [2], [3], [4], [5]]\ny = [52, 55, 61, 64, 68]\nmodel = LinearRegression()\nmodel.fit(X, y)\npred = model.predict([[6]])[0]\nprint(pred)",
+        "tests": {
+          "asserts": [{ "code": "abs(pred - 72.3) < 0.01", "msg": "`pred` should be about 72.3 (the line is ŷ = 47.7 + 4.1·x).", "msg_hi": "`pred` lagbhag 72.3 hona chahiye (line ŷ = 47.7 + 4.1·x hai)." }]
+        },
+        "explain": "Each hour adds about 4.1 points: 47.7 + 4.1 × 6 = 72.3.",
+        "explain_hi": "Har ghanta lagbhag 4.1 points jodta hai: 47.7 + 4.1 × 6 = 72.3.",
+        "simpler": "Same steps as before: X as a list of rows, fit, predict.",
+        "simpler_hi": "Pehle jaise steps: X rows ki list, fit, predict.",
+        "hints": ["X = [[1], [2], [3], [4], [5]] and y = [52, 55, 61, 64, 68]", "pred = model.predict([[6]])[0]"],
+        "hints_hi": ["X = [[1], [2], [3], [4], [5]] aur y = [52, 55, 61, 64, 68]", "pred = model.predict([[6]])[0]"]
+      },
+      "recap": [
+        "A **hypothesis class** is the family of allowed models. Training searches it for the best one.",
+        "Simple linear regression: **ŷ = w₀ + w₁·x** (intercept + slope × x).",
+        "Best line = smallest sum of squared residuals. In code: `LinearRegression().fit(X, y)`, then `.predict()`."
+      ],
+      "recap_hi": [
+        "**Hypothesis class** allowed models ki family hai. Training usme best dhoondhti hai.",
+        "Simple linear regression: **ŷ = w₀ + w₁·x** (intercept + slope × x).",
+        "Best line = squared residuals ka sabse chhota sum. Code: `LinearRegression().fit(X, y)`, phir `.predict()`."
+      ]
+    },
+    {
+      "id": "ml-fit",
+      "title": "Under- & overfitting",
+      "minutes": 6,
+      "book": "Ch 1.5–1.6 · p. 5",
+      "hook": {
+        "emoji": "🎯",
+        "title": "Too simple or too clever?",
+        "title_hi": "Bahut simple ya bahut chalaak?",
+        "text": "One student only memorises the past exam answers: perfect on old questions, lost on new ones. Another student learns nothing and guesses. Models can make **both** mistakes. Let's learn to spot them.",
+        "text_hi": "Ek student sirf purane exam ke jawab ratta maarta hai: purane sawaalon pe perfect, naye pe kho jaata hai. Doosra kuch nahi seekhta aur guess karta hai. Models **dono** galtiyan kar sakte hain. Chalo pehchanna seekhte hain."
+      },
+      "learn": [
+        {
+          "title": "Polynomial regression: lines that bend",
+          "title_hi": "Polynomial regression: mudne wali lines",
+          "text": "Add powers of x as extra features: x, x², x³ … The model is still linear in its weights, but now it draws a **curve**. The highest power is the **degree**: a higher degree means a bendier curve.",
+          "text_hi": "x ki powers extra features ki tarah jodo: x, x², x³ … Model apne weights mein abhi bhi linear hai, par ab **curve** banata hai. Sabse badi power **degree** hai: zyada degree = zyada mudne wala curve.",
+          "code": "from sklearn.preprocessing import PolynomialFeatures\n\nprint(PolynomialFeatures(degree=2).fit_transform([[3]]))",
+          "output": "[[1. 3. 9.]]"
+        },
+        {
+          "title": "Underfitting and overfitting",
+          "title_hi": "Underfitting aur overfitting",
+          "text": "**Underfitting**: the model is too simple, like a straight line through curved data, so it is bad on training **and** new data. **Overfitting**: the model is too flexible and follows the noise, so it is great on training data but bad on new data.",
+          "text_hi": "**Underfitting**: model bahut simple hai, jaise curved data pe seedhi line, toh training **aur** naye data dono pe kharab. **Overfitting**: model bahut flexible hai aur noise ko follow karta hai, toh training pe badhiya par naye data pe kharab.",
+          "chart": {
+            "type": "scatter",
+            "title": "A very high degree squiggles through every point (overfitting)",
+            "xLabel": "x",
+            "yLabel": "y",
+            "xRange": [0, 7],
+            "yRange": [0, 10],
+            "series": [{ "name": "training points", "points": [[1, 2], [2, 3.4], [3, 3.1], [4, 5.2], [5, 4.9], [6, 6.8]] }],
+            "curve": [[1, 2], [1.5, 3.6], [2, 3.4], [2.5, 2.2], [3, 3.1], [3.5, 5.6], [4, 5.2], [4.5, 3.9], [5, 4.9], [5.5, 7.4], [6, 6.8]]
+          }
+        },
+        {
+          "title": "Bias and variance",
+          "title_hi": "Bias aur variance",
+          "text": "**Bias** is error from being too simple; **variance** is how much the model changes when the training data changes a little. Simple models have high bias and low variance; flexible models have low bias and high variance. You want the balance with the lowest error on **new** data.",
+          "text_hi": "**Bias** bahut simple hone se aane wala error hai; **variance** yeh hai ki training data thoda badle toh model kitna badal jaata hai. Simple models: high bias, low variance; flexible models: low bias, high variance. Tumhe woh balance chahiye jiska **naye** data pe error sabse kam ho."
+        },
+        {
+          "title": "Curves in scikit-learn",
+          "title_hi": "scikit-learn mein curves",
+          "text": "`make_pipeline` chains steps together: first `PolynomialFeatures` adds the powers, then `LinearRegression` fits the weights. You use the pipeline exactly like one model.",
+          "text_hi": "`make_pipeline` steps ko jodta hai: pehle `PolynomialFeatures` powers jodta hai, phir `LinearRegression` weights fit karta hai. Pipeline ko bilkul ek model ki tarah use karo.",
+          "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import LinearRegression\n\nX = [[0], [1], [2], [3]]\ny = [1, 2, 5, 10]\nmodel = make_pipeline(PolynomialFeatures(degree=2), LinearRegression())\nmodel.fit(X, y)\nprint(round(model.predict([[4]])[0], 1))",
+          "output": "17.0"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Training error is **0**, but error on new data is **huge**. What's going on?",
+          "question_hi": "Training error **0** hai, par naye data pe error **bahut bada** hai. Kya ho raha hai?",
+          "options": ["Overfitting", "Underfitting", "Perfect model", "Not enough features"],
+          "answer": 0,
+          "explain": "Memorising the training data (including its noise) gives zero training error but poor results on new data.",
+          "explain_hi": "Training data (noise ke saath) ratta maarne se training error zero, par naye data pe kharab results.",
+          "simpler": "Perfect on old questions, lost on new ones = overfitting.",
+          "simpler_hi": "Purane sawaal perfect, naye pe kho gaye = overfitting.",
+          "hints": ["Great on training, bad on new data.", "The model memorised."],
+          "hints_hi": ["Training pe badhiya, naye pe kharab.", "Model ne ratta maara."]
+        },
+        {
+          "type": "mcq",
+          "question": "You fit a **straight line** to data shaped like a U. Both training and test error are high. This is…",
+          "question_hi": "U-shape wale data pe **seedhi line** fit ki. Training aur test dono error zyada hain. Yeh hai…",
+          "options": ["Underfitting", "Overfitting", "Data leakage", "Good fitting"],
+          "answer": 0,
+          "explain": "A line can't follow a U-shape, so the model is too simple: high bias, underfitting.",
+          "explain_hi": "Line U-shape follow nahi kar sakti, toh model bahut simple hai: high bias, underfitting.",
+          "simpler": "Too simple → bad everywhere.",
+          "simpler_hi": "Bahut simple → har jagah kharab.",
+          "hints": ["Both errors are high.", "The model is too simple."],
+          "hints_hi": ["Dono errors zyada hain.", "Model bahut simple hai."]
+        },
+        {
+          "type": "match",
+          "question": "Match each idea with its partner.",
+          "question_hi": "Har idea ko uske partner se milao.",
+          "pairs": [
+            ["high bias", "too simple, underfits"],
+            ["high variance", "too flexible, overfits"],
+            ["degree 1", "a straight line"],
+            ["degree 5 on 6 points", "passes through every point"]
+          ],
+          "explain": "Bias belongs with too-simple models, variance with too-flexible ones. A polynomial with degree 5 has 6 weights and can hit 6 points exactly.",
+          "explain_hi": "Bias bahut simple models ke saath, variance bahut flexible ke saath. Degree 5 ke polynomial mein 6 weights hote hain, toh 6 points exactly hit kar sakta hai.",
+          "simpler": "Bias = stubborn. Variance = jumpy.",
+          "simpler_hi": "Bias = ziddi. Variance = uchhal-kood.",
+          "hints": ["Bias goes with \"too simple\".", "Enough weights can hit every point."],
+          "hints_hi": ["Bias \"bahut simple\" ke saath.", "Kaafi weights har point hit kar sakte hain."]
+        },
+        {
+          "type": "mcq",
+          "question": "Which **degree** should you choose?",
+          "question_hi": "Kaunsi **degree** chunni chahiye?",
+          "table": { "columns": ["degree", "training error", "validation error"], "rows": [[1, 9.1, 9.8], [3, 2.0, 2.6], [9, 0.1, 14.3]] },
+          "options": ["3", "1", "9", "Any, they're the same"],
+          "answer": 0,
+          "explain": "Pick the lowest **validation** error: degree 3. Degree 9 looks perfect on training but overfits.",
+          "explain_hi": "Sabse kam **validation** error chuno: degree 3. Degree 9 training pe perfect dikhta hai par overfit karta hai.",
+          "simpler": "Judge by new data (validation), never by training error.",
+          "simpler_hi": "Naye data (validation) se judge karo, training error se kabhi nahi.",
+          "hints": ["Ignore the training column.", "Lowest validation error wins."],
+          "hints_hi": ["Training column ignore karo.", "Sabse kam validation error jeet-ta hai."]
+        },
+        {
+          "type": "predict",
+          "code": "from sklearn.preprocessing import PolynomialFeatures\n\nprint(PolynomialFeatures(degree=3).fit_transform([[2]]))",
+          "options": ["[[1. 2. 4. 8.]]", "[[2. 4. 8.]]", "[[1. 2. 3.]]", "[[2.]]"],
+          "answer": 0,
+          "explain": "It adds 1 (for the intercept), x, x² and x³: 1, 2, 4, 8.",
+          "explain_hi": "Yeh 1 (intercept ke liye), x, x² aur x³ jodta hai: 1, 2, 4, 8.",
+          "simpler": "Powers of 2: 2⁰, 2¹, 2², 2³.",
+          "simpler_hi": "2 ki powers: 2⁰, 2¹, 2², 2³.",
+          "hints": ["Degree 3 goes up to x³.", "It also includes x⁰ = 1."],
+          "hints_hi": ["Degree 3 x³ tak jaata hai.", "Isme x⁰ = 1 bhi hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "Your model **overfits**. Which change usually helps?",
+          "question_hi": "Tumhara model **overfit** karta hai. Kaunsa badlaav aksar madad karta hai?",
+          "options": ["Get more training data or use a simpler model", "Use a higher degree", "Test on the training data", "Remove the validation set"],
+          "answer": 0,
+          "explain": "Overfitting is high variance. More data or a simpler model reduces it.",
+          "explain_hi": "Overfitting matlab high variance. Zyada data ya simple model use kam karta hai.",
+          "simpler": "Calm a jumpy model down: more examples or less flexibility.",
+          "simpler_hi": "Uchhalte model ko shaant karo: zyada examples ya kam flexibility.",
+          "hints": ["A higher degree makes it worse.", "Think less flexible."],
+          "hints_hi": ["Zyada degree aur bura karegi.", "Kam flexible socho."]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📈 The data follows **y = x²**: X = `[[0], [1], [2], [3], [4], [5]]`, y = `[0, 1, 4, 9, 16, 25]`. Build a degree-2 pipeline, fit it, and store the prediction for **x = 6** in `pred`.",
+        "intro_hi": "📈 Data **y = x²** follow karta hai: X = `[[0], [1], [2], [3], [4], [5]]`, y = `[0, 1, 4, 9, 16, 25]`. Degree-2 pipeline banao, fit karo, aur **x = 6** ki prediction `pred` mein rakho.",
+        "starter": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import LinearRegression\n\nX = [[0], [1], [2], [3], [4], [5]]\ny = [0, 1, 4, 9, 16, 25]\n",
+        "solution": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import LinearRegression\n\nX = [[0], [1], [2], [3], [4], [5]]\ny = [0, 1, 4, 9, 16, 25]\nmodel = make_pipeline(PolynomialFeatures(degree=2), LinearRegression())\nmodel.fit(X, y)\npred = model.predict([[6]])[0]\nprint(round(pred, 1))",
+        "tests": {
+          "asserts": [{ "code": "abs(pred - 36) < 0.01", "msg": "`pred` should be 36 (6²).", "msg_hi": "`pred` 36 hona chahiye (6²)." }],
+          "mustContain": [{ "text": "PolynomialFeatures(degree=2)", "msg": "Use PolynomialFeatures(degree=2).", "msg_hi": "PolynomialFeatures(degree=2) use karo." }]
+        },
+        "explain": "With degree 2 the model can learn x² exactly, so it predicts 36. A straight line would underfit here.",
+        "explain_hi": "Degree 2 se model x² bilkul seekh leta hai, toh 36 predict karta hai. Seedhi line yahan underfit karti.",
+        "simpler": "Copy the pipeline from card 4 and predict 6.",
+        "simpler_hi": "Card 4 wali pipeline copy karo aur 6 predict karo.",
+        "hints": ["model = make_pipeline(PolynomialFeatures(degree=2), LinearRegression())", "model.fit(X, y) then pred = model.predict([[6]])[0]"],
+        "hints_hi": ["model = make_pipeline(PolynomialFeatures(degree=2), LinearRegression())", "model.fit(X, y) phir pred = model.predict([[6]])[0]"]
+      },
+      "recap": [
+        "**Polynomial regression** adds x², x³ … so a linear model can draw curves. Degree = flexibility.",
+        "**Underfit** = too simple (high bias). **Overfit** = follows noise (high variance).",
+        "Choose the model with the lowest error on **new** (validation) data."
+      ],
+      "recap_hi": [
+        "**Polynomial regression** x², x³ … jodta hai taaki linear model curves bana sake. Degree = flexibility.",
+        "**Underfit** = bahut simple (high bias). **Overfit** = noise follow karta hai (high variance).",
+        "Woh model chuno jiska **naye** (validation) data pe error sabse kam ho."
+      ]
+    },
+    {
+      "id": "ml-split",
+      "title": "Train, validation, test",
+      "minutes": 5,
+      "book": "Ch 1.7 · p. 9",
+      "hook": {
+        "emoji": "📝",
+        "title": "Don't grade with the answer key",
+        "title_hi": "Answer key se grade mat karo",
+        "text": "If a teacher gave you the exact exam questions to practise, your score would look amazing but prove nothing. Testing a model on the data it trained on is the same trick. We need **fresh** data to judge it.",
+        "text_hi": "Agar teacher exam ke exact sawaal practice ke liye de de, toh score shaandaar dikhega par kuch saabit nahi hoga. Model ko usi data pe test karna jis pe train hua, wahi chaal hai. Judge karne ke liye **naya** data chahiye."
+      },
+      "learn": [
+        {
+          "title": "Why evaluate?",
+          "title_hi": "Evaluate kyun karein?",
+          "text": "A model is useful only if it works on **new** data. The training score is too optimistic, because the model has already seen those answers. So we keep some data hidden from training.",
+          "text_hi": "Model tabhi kaam ka hai jab **naye** data pe chale. Training score zyada optimistic hota hai, kyunki model woh jawab pehle dekh chuka hai. Isliye kuch data training se chhupa ke rakhte hain."
+        },
+        {
+          "title": "Three piles of data",
+          "title_hi": "Data ke teen dher",
+          "text": "**Training set**: the model learns from it. **Validation set**: you use it to choose settings, like the degree or k. **Test set**: used once, at the very end, for an honest final score.",
+          "text_hi": "**Training set**: model isse seekhta hai. **Validation set**: isse settings chunte ho, jaise degree ya k. **Test set**: bilkul end mein ek baar, imaandaar final score ke liye.",
+          "chart": { "type": "bar", "title": "A typical split of 100 examples", "labels": ["training", "validation", "test"], "values": [60, 20, 20] }
+        },
+        {
+          "title": "train_test_split",
+          "title_hi": "train_test_split",
+          "text": "`train_test_split` shuffles the data and cuts it in two. `test_size=0.25` keeps 25% for testing, and `random_state` fixes the shuffle so you get the same split every time. `model.score(X_test, y_test)` then gives the score on the test part (accuracy for classifiers).",
+          "text_hi": "`train_test_split` data shuffle karke do hisson mein kaatta hai. `test_size=0.25` 25% testing ke liye rakhta hai, aur `random_state` shuffle fix karta hai taaki har baar same split mile. Phir `model.score(X_test, y_test)` test hisse ka score deta hai (classifiers ke liye accuracy).",
+          "code": "from sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\nprint(len(X_train), len(X_test))",
+          "output": "6 2"
+        },
+        {
+          "title": "Watch out: data leakage",
+          "title_hi": "Savdhaan: data leakage",
+          "text": "**Data leakage** means information from the test set sneaks into training or model choice. Examples: picking the best model by its test score, or preparing data using the test rows. The final score then looks better than reality.",
+          "text_hi": "**Data leakage** matlab test set ki information training ya model choice mein ghus jaati hai. Examples: test score dekh ke best model chunna, ya test rows use karke data prepare karna. Tab final score asliyat se achha dikhta hai."
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What is the **test set** for?",
+          "question_hi": "**Test set** kis liye hai?",
+          "options": ["One honest final check at the end", "Training the model", "Choosing the degree or k", "Making the dataset bigger"],
+          "answer": 0,
+          "explain": "The test set is touched only once, at the end, to estimate performance on new data.",
+          "explain_hi": "Test set sirf ek baar, end mein, naye data pe performance jaanne ke liye use hota hai.",
+          "simpler": "Test set = the real exam.",
+          "simpler_hi": "Test set = asli exam.",
+          "hints": ["It's used last.", "Only once."],
+          "hints_hi": ["Sabse last mein use hota hai.", "Sirf ek baar."]
+        },
+        {
+          "type": "mcq",
+          "question": "Which set do you use to **choose k** for kNN or the degree of a polynomial?",
+          "question_hi": "kNN ka **k** ya polynomial ki degree **chunne** ke liye kaunsa set?",
+          "options": ["Validation set", "Test set", "Training set", "None"],
+          "answer": 0,
+          "explain": "Settings are chosen with the validation set, so the test set stays fresh for the final check.",
+          "explain_hi": "Settings validation set se chunte hain, taaki test set final check ke liye fresh rahe.",
+          "simpler": "Validation = practice exams. Test = the real one.",
+          "simpler_hi": "Validation = practice exams. Test = asli wala.",
+          "hints": ["Not the test set!", "The middle pile."],
+          "hints_hi": ["Test set nahi!", "Beech wala dher."]
+        },
+        {
+          "type": "number",
+          "question": "You have **200** examples and use `test_size=0.2`. How many examples go into the **test** set?",
+          "question_hi": "Tumhare paas **200** examples hain aur `test_size=0.2` use karte ho. **Test** set mein kitne examples jaayenge?",
+          "answer": 40,
+          "tolerance": 0,
+          "calc": "print(200 * 0.2)",
+          "explain": "20% of 200 = 40 test examples, leaving 160 for training.",
+          "explain_hi": "200 ka 20% = 40 test examples, training ke liye 160 bachte hain.",
+          "simpler": "0.2 means 20 out of every 100.",
+          "simpler_hi": "0.2 matlab har 100 mein se 20.",
+          "hints": ["200 × 0.2", "It's a whole number."],
+          "hints_hi": ["200 × 0.2", "Poora number hai."]
+        },
+        {
+          "type": "predict",
+          "code": "from sklearn.model_selection import train_test_split\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nprint(len(X_train), len(X_test))",
+          "options": ["7 3", "3 7", "10 3", "8 2"],
+          "answer": 0,
+          "explain": "30% of 10 is 3 for testing, so 7 stay for training.",
+          "explain_hi": "10 ka 30% = 3 testing ke liye, toh 7 training ke liye.",
+          "simpler": "Test gets 3, train gets the rest.",
+          "simpler_hi": "Test ko 3, train ko baaki.",
+          "hints": ["test_size=0.3 → 30% test.", "X_train is printed first."],
+          "hints_hi": ["test_size=0.3 → 30% test.", "X_train pehle print hota hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "Sara tried 20 settings and picked the one with the best **test** score: 95%. What's the problem?",
+          "question_hi": "Sara ne 20 settings try ki aur best **test** score wali chuni: 95%. Problem kya hai?",
+          "options": ["The test set was used for choosing, so 95% is too optimistic", "Nothing, 95% is great", "She should use fewer settings", "The training set is too big"],
+          "answer": 0,
+          "explain": "Choosing with the test set is data leakage. She should choose with validation data and test only once at the end.",
+          "explain_hi": "Test set se chunna data leakage hai. Use validation data se chunna chahiye aur end mein sirf ek baar test karna chahiye.",
+          "simpler": "She peeked at the real exam 20 times.",
+          "simpler_hi": "Usne asli exam 20 baar jhaank ke dekha.",
+          "hints": ["What is the test set for?", "Choosing belongs to validation."],
+          "hints_hi": ["Test set kis liye hai?", "Chunna validation ka kaam hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Keep 20% of the data for testing.",
+          "question_hi": "20% data testing ke liye rakho.",
+          "code": "from sklearn.model_selection import train_test_split\nX = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]\nX_train, X_test, y_train, y_test = train_test_split(X, y, ___=0.2, random_state=0)\nprint(len(X_test))",
+          "options": ["test_size", "train_size", "random_state", "size"],
+          "answers": ["test_size"],
+          "output": "2",
+          "explain": "`test_size=0.2` keeps 20% (here 2 of 10) for testing.",
+          "explain_hi": "`test_size=0.2` 20% (yahan 10 mein se 2) testing ke liye rakhta hai.",
+          "simpler": "The setting is literally called \"test size\".",
+          "simpler_hi": "Setting ka naam hi \"test size\" hai.",
+          "hints": ["It sets the size of the test part.", "test_…"],
+          "hints_hi": ["Test hisse ka size set karta hai.", "test_…"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "✂️ Split the study data with `test_size=0.25` and `random_state=1`. Fit a `LinearRegression` on the **training** part only, and store `model.score(X_test, y_test)` in `score`.",
+        "intro_hi": "✂️ Study data ko `test_size=0.25` aur `random_state=1` se split karo. `LinearRegression` sirf **training** hisse pe fit karo, aur `model.score(X_test, y_test)` ko `score` mein rakho.",
+        "starter": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [52, 55, 61, 64, 68, 71, 77, 80]\n",
+        "solution": "from sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [52, 55, 61, 64, 68, 71, 77, 80]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nprint(round(score, 2))",
+        "tests": {
+          "asserts": [
+            { "code": "len(X_train) == 6 and len(X_test) == 2", "msg": "Use test_size=0.25: 6 training and 2 test examples.", "msg_hi": "test_size=0.25 use karo: 6 training aur 2 test examples." },
+            { "code": "abs(score - model.score(X_test, y_test)) < 1e-9 and model.n_features_in_ == 1", "msg": "`score` should be model.score(X_test, y_test).", "msg_hi": "`score` model.score(X_test, y_test) hona chahiye." }
+          ],
+          "mustContain": [{ "text": "fit(X_train, y_train)", "msg": "Fit on the training part only: model.fit(X_train, y_train).", "msg_hi": "Sirf training hisse pe fit karo: model.fit(X_train, y_train)." }]
+        },
+        "explain": "Split first, fit on the training part, score on the test part. Never fit on the test data.",
+        "explain_hi": "Pehle split, training hisse pe fit, test hisse pe score. Test data pe kabhi fit mat karo.",
+        "simpler": "Split → fit(train) → score(test).",
+        "simpler_hi": "Split → fit(train) → score(test).",
+        "hints": ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)", "model.fit(X_train, y_train) then score = model.score(X_test, y_test)"],
+        "hints_hi": ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)", "model.fit(X_train, y_train) phir score = model.score(X_test, y_test)"]
+      },
+      "recap": [
+        "The training score is too optimistic. Judge a model on data it has **never seen**.",
+        "**Train** = learn, **validation** = choose settings, **test** = one final honest check.",
+        "`train_test_split(X, y, test_size=…, random_state=…)`. Beware of **data leakage**!"
+      ],
+      "recap_hi": [
+        "Training score zyada optimistic hai. Model ko **kabhi na dekhe** data pe judge karo.",
+        "**Train** = seekho, **validation** = settings chuno, **test** = ek final imaandaar check.",
+        "`train_test_split(X, y, test_size=…, random_state=…)`. **Data leakage** se bacho!"
+      ]
+    },
+    {
+      "id": "ml-metrics",
+      "title": "Precision, recall, F1, AUC",
+      "minutes": 6,
+      "book": "Ch 1.8 · p. 11",
+      "hook": {
+        "emoji": "🩺",
+        "title": "When 99% accuracy is useless",
+        "title_hi": "Jab 99% accuracy bekaar hai",
+        "text": "Out of 100 emails, 1 is spam. A lazy model says \"never spam\" every time and gets **99% accuracy**, yet it catches zero spam! We need better ways to measure a classifier.",
+        "text_hi": "100 emails mein 1 spam hai. Ek aalsi model har baar \"spam nahi\" bolta hai aur **99% accuracy** paata hai, phir bhi zero spam pakadta hai! Classifier ko naapne ke behtar tareeke chahiye."
+      },
+      "learn": [
+        {
+          "title": "The confusion matrix",
+          "title_hi": "Confusion matrix",
+          "text": "Count four kinds of results: **TP** (true positive) = spam flagged as spam; **FN** (false negative) = spam we missed; **FP** (false positive) = a normal email flagged as spam; **TN** (true negative) = a normal email left alone. Rows show the real answer, columns show the model's answer.",
+          "text_hi": "Chaar tarah ke results gino: **TP** (true positive) = spam ko spam bataya; **FN** (false negative) = spam jo chhoot gaya; **FP** (false positive) = normal email ko spam bata diya; **TN** (true negative) = normal email ko chhod diya. Rows asli jawab dikhati hain, columns model ka jawab.",
+          "chart": { "type": "confusion", "title": "Spam filter on 100 emails", "labels": ["spam", "not spam"], "matrix": [[40, 10], [5, 45]] }
+        },
+        {
+          "title": "Precision and recall",
+          "title_hi": "Precision aur recall",
+          "text": "**Precision** = TP / (TP + FP): of everything we flagged, how much was really spam? **Recall** = TP / (TP + FN): of all real spam, how much did we catch? In the matrix above, precision = 40/45 and recall = 40/50.",
+          "text_hi": "**Precision** = TP / (TP + FP): jitna flag kiya, usme se kitna sach mein spam tha? **Recall** = TP / (TP + FN): saare asli spam mein se kitna pakda? Upar ki matrix mein precision = 40/45 aur recall = 40/50.",
+          "code": "from sklearn.metrics import precision_score, recall_score\n\ny_true = [1, 1, 0, 0]\ny_pred = [1, 0, 1, 0]\nprint(precision_score(y_true, y_pred), recall_score(y_true, y_pred))",
+          "output": "0.5 0.5"
+        },
+        {
+          "title": "F1: one number for both",
+          "title_hi": "F1: dono ke liye ek number",
+          "text": "**F1** = 2 · P · R / (P + R). It is high only when precision **and** recall are both high. Which one matters most depends on the cost: missing a sick patient (FN) is worse than a false alarm, so there you want high recall.",
+          "text_hi": "**F1** = 2 · P · R / (P + R). Yeh tabhi high hota hai jab precision **aur** recall dono high hon. Kaunsa zyada zaroori hai, yeh cost pe depend karta hai: beemar patient miss karna (FN) false alarm se bura hai, toh wahan high recall chahiye."
+        },
+        {
+          "title": "ROC curve and AUC",
+          "title_hi": "ROC curve aur AUC",
+          "text": "A classifier gives a score; a **threshold** turns it into yes/no. Trying every threshold and plotting recall (TPR) against the false positive rate FP / (FP + TN) gives the **ROC curve**. **AUC** is the area under it: 1.0 is perfect, 0.5 is random guessing (the dashed diagonal).",
+          "text_hi": "Classifier ek score deta hai; **threshold** use haan/na mein badalta hai. Har threshold try karke recall (TPR) ko false positive rate FP / (FP + TN) ke against plot karo, toh **ROC curve** milta hai. **AUC** uske neeche ka area hai: 1.0 perfect, 0.5 random guessing (dashed diagonal).",
+          "chart": {
+            "type": "scatter",
+            "title": "ROC curve of a good classifier (AUC ≈ 0.9)",
+            "xLabel": "false positive rate",
+            "yLabel": "true positive rate",
+            "xRange": [0, 1],
+            "yRange": [0, 1],
+            "diagonal": true,
+            "curve": [[0, 0], [0.05, 0.45], [0.1, 0.65], [0.2, 0.8], [0.35, 0.9], [0.6, 0.97], [1, 1]]
+          }
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "A spam filter. Match each result with its name.",
+          "question_hi": "Ek spam filter. Har result ko uske naam se milao.",
+          "pairs": [
+            ["TP", "spam, flagged as spam"],
+            ["FN", "spam that slipped through"],
+            ["FP", "normal email flagged as spam"],
+            ["TN", "normal email left alone"]
+          ],
+          "explain": "True/false says if the model was right. Positive/negative says what the model said (spam = positive).",
+          "explain_hi": "True/false batata hai model sahi tha ya nahi. Positive/negative batata hai model ne kya kaha (spam = positive).",
+          "simpler": "Second letter = what the model said. First letter = was it right?",
+          "simpler_hi": "Doosra letter = model ne kya kaha. Pehla letter = kya woh sahi tha?",
+          "hints": ["P = the model said spam.", "F = the model was wrong."],
+          "hints_hi": ["P = model ne spam kaha.", "F = model galat tha."]
+        },
+        {
+          "type": "number",
+          "question": "Use the spam matrix: **TP = 40, FP = 5**. What is the **precision**?",
+          "question_hi": "Spam matrix use karo: **TP = 40, FP = 5**. **Precision** kya hai?",
+          "chart": { "type": "confusion", "labels": ["spam", "not spam"], "matrix": [[40, 10], [5, 45]] },
+          "formula": "precision = TP / (TP + FP)",
+          "answer": 0.89,
+          "decimals": 2,
+          "calc": "print(40 / (40 + 5))",
+          "explain": "40 / 45 = 0.889 ≈ 0.89. Almost 9 out of 10 flagged emails really were spam.",
+          "explain_hi": "40 / 45 = 0.889 ≈ 0.89. Flag hui lagbhag 10 mein se 9 emails sach mein spam thi.",
+          "simpler": "Of the 45 emails we flagged, 40 were right.",
+          "simpler_hi": "Humne 45 flag ki, unme se 40 sahi thi.",
+          "hints": ["TP + FP = 45.", "40 ÷ 45"],
+          "hints_hi": ["TP + FP = 45.", "40 ÷ 45"]
+        },
+        {
+          "type": "number",
+          "question": "Same matrix: **TP = 40, FN = 10**. What is the **recall**?",
+          "question_hi": "Wahi matrix: **TP = 40, FN = 10**. **Recall** kya hai?",
+          "chart": { "type": "confusion", "labels": ["spam", "not spam"], "matrix": [[40, 10], [5, 45]] },
+          "formula": "recall = TP / (TP + FN)",
+          "answer": 0.8,
+          "decimals": 2,
+          "calc": "print(40 / (40 + 10))",
+          "explain": "40 / 50 = 0.8. We caught 80% of all spam.",
+          "explain_hi": "40 / 50 = 0.8. Humne saare spam ka 80% pakda.",
+          "simpler": "There were 50 spam emails; we caught 40.",
+          "simpler_hi": "50 spam emails thi; humne 40 pakdi.",
+          "hints": ["TP + FN = all real spam = 50.", "40 ÷ 50"],
+          "hints_hi": ["TP + FN = saare asli spam = 50.", "40 ÷ 50"]
+        },
+        {
+          "type": "number",
+          "question": "With precision **0.889** and recall **0.8**, what is the **F1-score**?",
+          "question_hi": "Precision **0.889** aur recall **0.8** ho toh **F1-score** kya hai?",
+          "formula": "F1 = 2 · P · R / (P + R)",
+          "answer": 0.84,
+          "decimals": 2,
+          "calc": "p = 40 / 45\nr = 0.8\nprint(2 * p * r / (p + r))",
+          "explain": "2 × 0.889 × 0.8 = 1.422; 0.889 + 0.8 = 1.689; 1.422 / 1.689 ≈ 0.84.",
+          "explain_hi": "2 × 0.889 × 0.8 = 1.422; 0.889 + 0.8 = 1.689; 1.422 / 1.689 ≈ 0.84.",
+          "simpler": "Multiply on top, add on the bottom, then divide.",
+          "simpler_hi": "Upar guna, neeche jod, phir divide.",
+          "hints": ["Top: 2 × 0.889 × 0.8 = 1.422", "Bottom: 0.889 + 0.8 = 1.689"],
+          "hints_hi": ["Upar: 2 × 0.889 × 0.8 = 1.422", "Neeche: 0.889 + 0.8 = 1.689"]
+        },
+        {
+          "type": "number",
+          "question": "Same matrix (TP 40, FN 10, FP 5, TN 45). What is the **accuracy**?",
+          "question_hi": "Wahi matrix (TP 40, FN 10, FP 5, TN 45). **Accuracy** kya hai?",
+          "formula": "accuracy = (TP + TN) / all",
+          "answer": 0.85,
+          "decimals": 2,
+          "calc": "print((40 + 45) / 100)",
+          "explain": "85 correct out of 100 = 0.85.",
+          "explain_hi": "100 mein se 85 sahi = 0.85.",
+          "simpler": "The two green boxes divided by everything.",
+          "simpler_hi": "Dono green boxes ko sab se divide karo.",
+          "hints": ["Correct = TP + TN = 85.", "There are 100 emails."],
+          "hints_hi": ["Sahi = TP + TN = 85.", "100 emails hain."]
+        },
+        {
+          "type": "mcq",
+          "question": "A cancer screening test. Missing a sick patient is the **worst** mistake. Which metric should be high?",
+          "question_hi": "Cancer screening test. Beemar patient miss karna **sabse buri** galti hai. Kaunsa metric high hona chahiye?",
+          "options": ["Recall", "Precision", "Accuracy", "Training score"],
+          "answer": 0,
+          "explain": "Missing a sick patient is a false negative. Recall = TP / (TP + FN) punishes exactly those.",
+          "explain_hi": "Beemar patient miss karna false negative hai. Recall = TP / (TP + FN) bilkul inhe saza deta hai.",
+          "simpler": "Catch every sick patient = high recall.",
+          "simpler_hi": "Har beemar patient pakdo = high recall.",
+          "hints": ["Missing someone = a false negative.", "Which formula has FN in it?"],
+          "hints_hi": ["Kisi ko miss karna = false negative.", "Kis formula mein FN hai?"]
+        },
+        {
+          "type": "mcq",
+          "question": "A classifier has **AUC = 0.5**. What does that mean?",
+          "question_hi": "Ek classifier ka **AUC = 0.5** hai. Iska matlab?",
+          "options": ["It's no better than random guessing", "It's perfect", "It's right half the time, so it's good", "It always says yes"],
+          "answer": 0,
+          "explain": "AUC 0.5 matches the diagonal line, the result you'd get by flipping a coin.",
+          "explain_hi": "AUC 0.5 diagonal line jaisa hai, jo sikka uchhaal ke milta.",
+          "simpler": "0.5 = coin flip. 1.0 = perfect.",
+          "simpler_hi": "0.5 = sikka uchhaalna. 1.0 = perfect.",
+          "hints": ["Look at the dashed diagonal.", "Its area is 0.5."],
+          "hints_hi": ["Dashed diagonal dekho.", "Uska area 0.5 hai."]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🔍 Check a spam filter with scikit-learn. Compute `p` = precision and `r` = recall from `y_true` and `y_pred` (1 = spam).",
+        "intro_hi": "🔍 scikit-learn se spam filter check karo. `y_true` aur `y_pred` (1 = spam) se `p` = precision aur `r` = recall nikaalo.",
+        "starter": "from sklearn.metrics import precision_score, recall_score\n\ny_true = [1, 1, 1, 1, 0, 0, 0, 0, 1, 0]\ny_pred = [1, 1, 0, 1, 0, 1, 0, 0, 1, 1]\n",
+        "solution": "from sklearn.metrics import precision_score, recall_score\n\ny_true = [1, 1, 1, 1, 0, 0, 0, 0, 1, 0]\ny_pred = [1, 1, 0, 1, 0, 1, 0, 0, 1, 1]\np = precision_score(y_true, y_pred)\nr = recall_score(y_true, y_pred)\nprint(round(p, 2), round(r, 2))",
+        "tests": {
+          "asserts": [
+            { "code": "abs(p - 4/6) < 0.001", "msg": "`p` should be the precision: 4 / 6 ≈ 0.67.", "msg_hi": "`p` precision hona chahiye: 4 / 6 ≈ 0.67." },
+            { "code": "abs(r - 0.8) < 0.001", "msg": "`r` should be the recall: 4 / 5 = 0.8.", "msg_hi": "`r` recall hona chahiye: 4 / 5 = 0.8." }
+          ]
+        },
+        "explain": "TP = 4, FP = 2, FN = 1. Precision = 4/6 ≈ 0.67, recall = 4/5 = 0.8. Note: the true answers go first, then the predictions.",
+        "explain_hi": "TP = 4, FP = 2, FN = 1. Precision = 4/6 ≈ 0.67, recall = 4/5 = 0.8. Dhyan do: pehle sahi jawab, phir predictions.",
+        "simpler": "Two function calls, true first, predicted second.",
+        "simpler_hi": "Do function calls, pehle true, phir predicted.",
+        "hints": ["p = precision_score(y_true, y_pred)", "r = recall_score(y_true, y_pred)"],
+        "hints_hi": ["p = precision_score(y_true, y_pred)", "r = recall_score(y_true, y_pred)"]
+      },
+      "recap": [
+        "Accuracy can lie when one class is rare. Use the **confusion matrix**: TP, FN, FP, TN.",
+        "**Precision** = TP/(TP+FP), **recall** = TP/(TP+FN), **F1** combines both.",
+        "**ROC** plots TPR vs FPR over all thresholds. **AUC** 1.0 = perfect, 0.5 = guessing."
+      ],
+      "recap_hi": [
+        "Jab ek class rare ho toh accuracy jhooth bol sakti hai. **Confusion matrix** use karo: TP, FN, FP, TN.",
+        "**Precision** = TP/(TP+FP), **recall** = TP/(TP+FN), **F1** dono ko jodta hai.",
+        "**ROC** har threshold pe TPR vs FPR plot karta hai. **AUC** 1.0 = perfect, 0.5 = guessing."
+      ]
+    },
+    {
+      "id": "ml-knn",
+      "title": "k-nearest neighbours",
+      "minutes": 6,
+      "book": "Ch 1.9 · p. 13",
+      "hook": {
+        "emoji": "🏘️",
+        "title": "Tell me who your neighbours are",
+        "title_hi": "Mujhe apne padosi batao",
+        "text": "A new student joins and you want to guess if they'll pass. Simple idea: find the students who are **most similar** to them and see how those did. That's k-nearest neighbours (kNN).",
+        "text_hi": "Naya student aaya aur tum guess karna chahte ho woh pass hoga ya nahi. Simple idea: usse **sabse milte-julte** students dhoondho aur dekho unka kya hua. Yahi k-nearest neighbours (kNN) hai."
+      },
+      "learn": [
+        {
+          "title": "Vote of the k closest",
+          "title_hi": "k sabse paas walon ka vote",
+          "text": "To classify a new point, find the **k** training points closest to it and take a **majority vote** of their labels. There is no real training step: the model just remembers the data.",
+          "text_hi": "Naye point ko classify karne ke liye, uske sabse paas ke **k** training points dhoondho aur unke labels ka **majority vote** lo. Asli training step nahi hota: model bas data yaad rakhta hai.",
+          "chart": {
+            "type": "scatter",
+            "title": "k = 3: the 3 closest points to ? are 2 orange and 1 blue → orange wins",
+            "xLabel": "study hours",
+            "yLabel": "sleep hours",
+            "xRange": [0, 10],
+            "yRange": [0, 10],
+            "series": [
+              { "name": "fail", "points": [[1, 3], [2, 5], [2, 2], [3, 4], [5.4, 6]] },
+              { "name": "pass", "points": [[6, 7], [7, 6], [8, 8], [5, 7.5], [9, 6]] }
+            ],
+            "query": [6, 6.6],
+            "radius": 1.1
+          }
+        },
+        {
+          "title": "Distance",
+          "title_hi": "Distance",
+          "text": "\"Closest\" usually means **Euclidean distance**, the straight-line distance: d = √((x₁ − x₂)² + (y₁ − y₂)²). For example, from (1, 2) to (4, 6): √(3² + 4²) = √25 = 5.",
+          "text_hi": "\"Sabse paas\" ka matlab aksar **Euclidean distance**, seedhi line wali doori: d = √((x₁ − x₂)² + (y₁ − y₂)²). Jaise (1, 2) se (4, 6): √(3² + 4²) = √25 = 5."
+        },
+        {
+          "title": "Choosing k, and kNN regression",
+          "title_hi": "k chunna, aur kNN regression",
+          "text": "k = 1 copies the single nearest point: very jumpy, so it overfits. A huge k averages almost everything: too smooth, so it underfits. For numbers, **kNN regression** predicts the **average** of the k neighbours' values.",
+          "text_hi": "k = 1 sirf sabse paas wale point ki nakal karta hai: bahut uchhalta hai, overfit. Bahut bada k lagbhag sab ka average karta hai: bahut smooth, underfit. Numbers ke liye **kNN regression** k neighbours ki values ka **average** predict karta hai.",
+          "code": "from sklearn.neighbors import KNeighborsClassifier\n\nX = [[1], [2], [3], [7], [8], [9]]\ny = ['fail', 'fail', 'fail', 'pass', 'pass', 'pass']\nmodel = KNeighborsClassifier(n_neighbors=3)\nmodel.fit(X, y)\nprint(model.predict([[6.5]])[0])",
+          "output": "pass"
+        },
+        {
+          "title": "Watch out: scale your features",
+          "title_hi": "Savdhaan: features scale karo",
+          "text": "If one feature is income (thousands) and another is age (tens), income controls the whole distance. `StandardScaler` puts every feature on the same scale first. Put both in one pipeline: `make_pipeline(StandardScaler(), KNeighborsClassifier())`.",
+          "text_hi": "Agar ek feature income (hazaaron mein) hai aur doosra age (dahaiyon mein), toh poori distance income control karti hai. `StandardScaler` pehle har feature ko same scale pe laata hai. Dono ek pipeline mein daalo: `make_pipeline(StandardScaler(), KNeighborsClassifier())`."
+        }
+      ],
+      "practice": [
+        {
+          "type": "number",
+          "question": "What is the Euclidean distance between **(2, 3)** and **(5, 7)**?",
+          "question_hi": "**(2, 3)** aur **(5, 7)** ke beech Euclidean distance kya hai?",
+          "formula": "d = √((5 − 2)² + (7 − 3)²)",
+          "answer": 5,
+          "calc": "print(((5 - 2) ** 2 + (7 - 3) ** 2) ** 0.5)",
+          "explain": "3² + 4² = 9 + 16 = 25, and √25 = 5.",
+          "explain_hi": "3² + 4² = 9 + 16 = 25, aur √25 = 5.",
+          "simpler": "Differences 3 and 4 → the famous 3-4-5 triangle.",
+          "simpler_hi": "Farak 3 aur 4 → mashhoor 3-4-5 triangle.",
+          "hints": ["The differences are 3 and 4.", "√(9 + 16)"],
+          "hints_hi": ["Farak 3 aur 4 hain.", "√(9 + 16)"]
+        },
+        {
+          "type": "mcq",
+          "question": "k = 3. The three nearest neighbours are **pass, pass, fail**. What does kNN predict?",
+          "question_hi": "k = 3. Teen sabse paas ke neighbours **pass, pass, fail** hain. kNN kya predict karega?",
+          "options": ["pass", "fail", "It can't decide", "0.67"],
+          "answer": 0,
+          "explain": "Majority vote: 2 pass beats 1 fail.",
+          "explain_hi": "Majority vote: 2 pass, 1 fail ko harata hai.",
+          "simpler": "Most neighbours say pass.",
+          "simpler_hi": "Zyada neighbours pass bolte hain.",
+          "hints": ["Count the votes.", "2 vs 1."],
+          "hints_hi": ["Votes gino.", "2 vs 1."]
+        },
+        {
+          "type": "number",
+          "question": "kNN **regression** with k = 3. The three nearest flats rent for **800, 900 and 1000** euros. What rent does it predict?",
+          "question_hi": "kNN **regression**, k = 3. Teen sabse paas ke flats ka kiraya **800, 900 aur 1000** euro hai. Kitna kiraya predict hoga?",
+          "answer": 900,
+          "calc": "print((800 + 900 + 1000) / 3)",
+          "explain": "kNN regression takes the average: (800 + 900 + 1000) / 3 = 900.",
+          "explain_hi": "kNN regression average leta hai: (800 + 900 + 1000) / 3 = 900.",
+          "simpler": "Add the three, divide by 3.",
+          "simpler_hi": "Teeno jodo, 3 se divide karo.",
+          "hints": ["Regression = average, not vote.", "2700 / 3"],
+          "hints_hi": ["Regression = average, vote nahi.", "2700 / 3"]
+        },
+        {
+          "type": "mcq",
+          "question": "What usually happens with **k = 1**?",
+          "question_hi": "**k = 1** ke saath aksar kya hota hai?",
+          "options": ["It overfits: one noisy point can flip the answer", "It underfits", "It becomes a straight line", "It can't make predictions"],
+          "answer": 0,
+          "explain": "With k = 1, every single (maybe noisy) training point decides alone, so the model is very jumpy: high variance.",
+          "explain_hi": "k = 1 mein har ek (shayad noisy) training point akela decide karta hai, toh model bahut uchhalta hai: high variance.",
+          "simpler": "Listening to just one neighbour is risky.",
+          "simpler_hi": "Sirf ek padosi ki sunna risky hai.",
+          "hints": ["Small k = flexible.", "Flexible = overfit risk."],
+          "hints_hi": ["Chhota k = flexible.", "Flexible = overfit ka risk."]
+        },
+        {
+          "type": "mcq",
+          "question": "Why do we **scale** features before kNN?",
+          "question_hi": "kNN se pehle features **scale** kyun karte hain?",
+          "options": ["So features with big numbers don't dominate the distance", "To make training faster", "To remove the labels", "Because kNN needs text"],
+          "answer": 0,
+          "explain": "kNN depends on distance. Without scaling, a feature measured in thousands overpowers one measured in tens.",
+          "explain_hi": "kNN distance pe depend karta hai. Scaling ke bina hazaaron wala feature dahaiyon wale ko daba deta hai.",
+          "simpler": "Fair distances need fair units.",
+          "simpler_hi": "Sahi distance ke liye barabar units chahiye.",
+          "hints": ["Think income vs age.", "It's about the distance."],
+          "hints_hi": ["Income vs age socho.", "Baat distance ki hai."]
+        },
+        {
+          "type": "code",
+          "question": "Cats vs dogs by **[weight kg, height cm]**. Train `KNeighborsClassifier(n_neighbors=3)` and store the prediction for an animal of **6 kg, 28 cm** in `pred`.",
+          "question_hi": "**[weight kg, height cm]** se cats vs dogs. `KNeighborsClassifier(n_neighbors=3)` train karo aur **6 kg, 28 cm** wale jaanwar ki prediction `pred` mein rakho.",
+          "starter": "from sklearn.neighbors import KNeighborsClassifier\n\nX = [[4, 25], [5, 23], [3, 22], [20, 55], [25, 60], [30, 58]]\ny = ['cat', 'cat', 'cat', 'dog', 'dog', 'dog']\n",
+          "solution": "from sklearn.neighbors import KNeighborsClassifier\n\nX = [[4, 25], [5, 23], [3, 22], [20, 55], [25, 60], [30, 58]]\ny = ['cat', 'cat', 'cat', 'dog', 'dog', 'dog']\nmodel = KNeighborsClassifier(n_neighbors=3)\nmodel.fit(X, y)\npred = model.predict([[6, 28]])[0]\nprint(pred)",
+          "tests": {
+            "output": "cat",
+            "asserts": [
+              { "code": "pred == 'cat'", "msg": "`pred` should be 'cat'.", "msg_hi": "`pred` 'cat' hona chahiye." },
+              { "code": "model.n_neighbors == 3", "msg": "Use n_neighbors=3.", "msg_hi": "n_neighbors=3 use karo." }
+            ]
+          },
+          "explain": "The 3 closest animals to (6, 28) are the three cats.",
+          "explain_hi": "(6, 28) ke 3 sabse paas ke jaanwar teeno cats hain.",
+          "simpler": "Same steps as card 3, with 2 features per row.",
+          "simpler_hi": "Card 3 jaise steps, har row mein 2 features.",
+          "hints": ["model = KNeighborsClassifier(n_neighbors=3) then model.fit(X, y)", "pred = model.predict([[6, 28]])[0]"],
+          "hints_hi": ["model = KNeighborsClassifier(n_neighbors=3) phir model.fit(X, y)", "pred = model.predict([[6, 28]])[0]"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🏠 Predict rent from flat size with `KNeighborsRegressor(n_neighbors=2)` (import it from `sklearn.neighbors`). Sizes `[[30], [40], [50], [60], [80]]` m², rents `[600, 750, 850, 1000, 1300]`. Store the prediction for **55 m²** in `pred`.",
+        "intro_hi": "🏠 `KNeighborsRegressor(n_neighbors=2)` se flat size se kiraya predict karo (`sklearn.neighbors` se import karo). Sizes `[[30], [40], [50], [60], [80]]` m², kiraye `[600, 750, 850, 1000, 1300]`. **55 m²** ki prediction `pred` mein rakho.",
+        "starter": "from sklearn.neighbors import KNeighborsRegressor\n\n",
+        "solution": "from sklearn.neighbors import KNeighborsRegressor\n\nX = [[30], [40], [50], [60], [80]]\ny = [600, 750, 850, 1000, 1300]\nmodel = KNeighborsRegressor(n_neighbors=2)\nmodel.fit(X, y)\npred = model.predict([[55]])[0]\nprint(pred)",
+        "tests": {
+          "asserts": [{ "code": "abs(pred - 925) < 0.01", "msg": "`pred` should be 925: the average of 850 and 1000.", "msg_hi": "`pred` 925 hona chahiye: 850 aur 1000 ka average." }]
+        },
+        "explain": "The two nearest flats are 50 m² (850) and 60 m² (1000). Their average is 925.",
+        "explain_hi": "Do sabse paas ke flats 50 m² (850) aur 60 m² (1000) hain. Unka average 925 hai.",
+        "simpler": "Like the classifier, but it averages instead of voting.",
+        "simpler_hi": "Classifier jaisa, par vote ki jagah average.",
+        "hints": ["X = [[30], [40], [50], [60], [80]] and y = [600, 750, 850, 1000, 1300]", "model = KNeighborsRegressor(n_neighbors=2), fit, then pred = model.predict([[55]])[0]"],
+        "hints_hi": ["X = [[30], [40], [50], [60], [80]] aur y = [600, 750, 850, 1000, 1300]", "model = KNeighborsRegressor(n_neighbors=2), fit, phir pred = model.predict([[55]])[0]"]
+      },
+      "recap": [
+        "**kNN**: find the k nearest training points; vote (classification) or average (regression).",
+        "Distance is usually Euclidean: √(sum of squared differences).",
+        "Small k → overfit, big k → underfit. Always **scale** features first."
+      ],
+      "recap_hi": [
+        "**kNN**: k sabse paas ke training points dhoondho; vote (classification) ya average (regression).",
+        "Distance aksar Euclidean: √(squared farakon ka sum).",
+        "Chhota k → overfit, bada k → underfit. Pehle features **scale** karo."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "🛡️",
+    "title": "Spam filter judge",
+    "title_hi": "Spam filter judge",
+    "story": "Two companies want to sell your university a spam filter. 🛡️ Be the judge: read their results, calculate the metrics, then build and test your own filter.",
+    "story_hi": "Do companies tumhari university ko spam filter bechna chahti hain. 🛡️ Judge bano: unke results padho, metrics calculate karo, phir apna filter banao aur test karo.",
+    "tasks": [
+      {
+        "type": "number",
+        "intro": "Filter A found **TP = 30, FN = 20, FP = 2, TN = 48**. What is its **recall**?",
+        "intro_hi": "Filter A ka result **TP = 30, FN = 20, FP = 2, TN = 48** hai. Iska **recall** kya hai?",
+        "chart": { "type": "confusion", "title": "Filter A", "labels": ["spam", "not spam"], "matrix": [[30, 20], [2, 48]] },
+        "formula": "recall = TP / (TP + FN)",
+        "answer": 0.6,
+        "decimals": 2,
+        "calc": "print(30 / (30 + 20))",
+        "explain": "30 / 50 = 0.6. Filter A misses 40% of all spam.",
+        "explain_hi": "30 / 50 = 0.6. Filter A saare spam ka 40% miss karta hai.",
+        "simpler": "Of 50 real spam emails, it caught 30.",
+        "simpler_hi": "50 asli spam mein se 30 pakde.",
+        "hints": ["TP + FN = 50.", "30 ÷ 50"],
+        "hints_hi": ["TP + FN = 50.", "30 ÷ 50"]
+      },
+      {
+        "type": "mcq",
+        "intro": "Filter B has precision **0.80** and recall **0.95**. Filter A has precision **0.94** and recall **0.60**. Your students hate missing real spam, and a few false alarms are fine. Which do you buy?",
+        "intro_hi": "Filter B ka precision **0.80** aur recall **0.95** hai. Filter A ka precision **0.94** aur recall **0.60** hai. Students ko asli spam miss hona bilkul pasand nahi, thode false alarms chalenge. Kaunsa khareedoge?",
+        "options": ["Filter B, because its recall is much higher", "Filter A, because its precision is higher", "Neither, they're equal", "Filter A, because 0.94 is the biggest number"],
+        "answer": 0,
+        "explain": "Missing spam is a false negative, and recall measures exactly that. Filter B catches 95% of the spam.",
+        "explain_hi": "Spam miss karna false negative hai, aur recall bilkul wahi naapta hai. Filter B 95% spam pakadta hai.",
+        "simpler": "Hate misses → care about recall.",
+        "simpler_hi": "Miss pasand nahi → recall pe dhyan.",
+        "hints": ["Missing spam = FN.", "Which metric has FN in it?"],
+        "hints_hi": ["Spam miss = FN.", "Kis metric mein FN hai?"]
+      },
+      {
+        "type": "code",
+        "intro": "Build your own: emails described by **[links, \"free\" words]**. Split with `test_size=0.25, random_state=0`, train `KNeighborsClassifier(n_neighbors=3)` on the training part, and store the test accuracy `model.score(X_test, y_test)` in `acc`.",
+        "intro_hi": "Apna banao: emails **[links, \"free\" words]** se describe hain. `test_size=0.25, random_state=0` se split karo, training hisse pe `KNeighborsClassifier(n_neighbors=3)` train karo, aur test accuracy `model.score(X_test, y_test)` ko `acc` mein rakho.",
+        "starter": "from sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [0, 2], [8, 6], [9, 7], [7, 8], [10, 9], [8, 9], [9, 5]]\ny = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]\n",
+        "solution": "from sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [0, 2], [8, 6], [9, 7], [7, 8], [10, 9], [8, 9], [9, 5]]\ny = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\nmodel = KNeighborsClassifier(n_neighbors=3)\nmodel.fit(X_train, y_train)\nacc = model.score(X_test, y_test)\nprint(acc)",
+        "tests": {
+          "asserts": [
+            { "code": "len(X_test) == 3", "msg": "Use test_size=0.25 (3 test emails).", "msg_hi": "test_size=0.25 use karo (3 test emails)." },
+            { "code": "model.n_neighbors == 3", "msg": "Use n_neighbors=3.", "msg_hi": "n_neighbors=3 use karo." },
+            { "code": "acc == 1.0", "msg": "`acc` should be the test accuracy (1.0 here).", "msg_hi": "`acc` test accuracy honi chahiye (yahan 1.0)." }
+          ],
+          "mustContain": [{ "text": "fit(X_train, y_train)", "msg": "Train on the training part only.", "msg_hi": "Sirf training hisse pe train karo." }]
+        },
+        "explain": "Split → fit on train → score on test. Spam and normal emails are far apart here, so accuracy is 1.0.",
+        "explain_hi": "Split → train pe fit → test pe score. Yahan spam aur normal emails door-door hain, toh accuracy 1.0.",
+        "simpler": "Exactly the Train/validation/test lesson, but with kNN.",
+        "simpler_hi": "Bilkul Train/validation/test lesson jaisa, par kNN ke saath.",
+        "hints": ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)", "model.fit(X_train, y_train) then acc = model.score(X_test, y_test)"],
+        "hints_hi": ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)", "model.fit(X_train, y_train) phir acc = model.score(X_test, y_test)"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "id": "sql-3",
+  "track": "sql",
+  "title": "Linking & Changing Data",
+  "title_hi": "Data Jodna aur Badalna",
+  "subtitle": "Join tables, nest queries, add and edit rows",
+  "subtitle_hi": "Tables jodo, queries ke andar query, rows jodo aur badlo",
+  "lessons": [
+    {
+      "id": "sql-joins",
+      "title": "INNER JOIN",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🔗",
+        "title": "Connect the tables",
+        "title_hi": "Tables ko jodo",
+        "text": "The orders table says \"customer 2 bought product 8\". Not very helpful! Who is customer 2? What is product 8? A **JOIN** puts the tables side by side so you can see real names.",
+        "text_hi": "Orders table kehti hai \"customer 2 ne product 8 khareeda\". Zyada kaam ka nahi! Customer 2 kaun hai? Product 8 kya hai? **JOIN** tables ko saath mein rakhta hai taaki asli naam dikhen."
+      },
+      "learn": [
+        {
+          "title": "JOIN … ON",
+          "title_hi": "JOIN … ON",
+          "text": "`JOIN` glues two tables together. `ON` says which columns must match, like `orders.customer_id = customers.id`. Each order row gets the matching customer's details.",
+          "text_hi": "`JOIN` do tables ko chipkata hai. `ON` batata hai kaunse columns match hone chahiye, jaise `orders.customer_id = customers.id`. Har order row ko matching customer ki details milti hain.",
+          "code": "SELECT orders.id, customers.name, orders.quantity\nFROM orders\nJOIN customers ON orders.customer_id = customers.id"
+        },
+        {
+          "title": "table.column",
+          "title_hi": "table.column",
+          "text": "Both tables have an `id` and a `name` column. Write `table.column`, like `products.name`, so SQL knows which one you mean.",
+          "text_hi": "Dono tables mein `id` aur `name` column hain. `table.column` likho, jaise `products.name`, taaki SQL ko pata ho kaunsa chahiye.",
+          "code": "SELECT orders.id, products.name, products.price\nFROM orders\nJOIN products ON orders.product_id = products.id"
+        },
+        {
+          "title": "Short names with AS",
+          "title_hi": "AS se chhote naam",
+          "text": "Typing long table names gets boring. Give each table a short nickname, like `orders o`, then write `o.id`.",
+          "text_hi": "Lambe table naam likhna bore karta hai. Har table ko chhota nickname do, jaise `orders o`, phir `o.id` likho.",
+          "code": "SELECT o.id, c.name, o.order_date\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE c.city = 'Utrecht'"
+        },
+        {
+          "title": "Join three tables",
+          "title_hi": "Teen tables jodo",
+          "text": "Add one more JOIN for each extra table. Now every order shows who bought it **and** what they bought.",
+          "text_hi": "Har extra table ke liye ek aur JOIN lagao. Ab har order dikhata hai kisne khareeda **aur** kya khareeda.",
+          "code": "SELECT c.name, p.name AS product, o.quantity\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Why do we need a JOIN?",
+          "question_hi": "JOIN ki zarurat kyun hai?",
+          "options": ["To combine matching rows from two tables", "To sort a table", "To delete duplicates", "To make a new database"],
+          "answer": 0,
+          "explain": "JOIN combines rows from two tables where the ON columns match.",
+          "explain_hi": "JOIN do tables ki rows jodta hai jahan ON wale columns match karein.",
+          "simpler": "It's like matching each receipt to the customer card with the same number.",
+          "simpler_hi": "Har receipt ko same number wale customer card se milane jaisa.",
+          "hints": ["Orders only have customer numbers.", "JOIN brings in the names."],
+          "hints_hi": ["Orders mein sirf customer numbers hain.", "JOIN naam laata hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Connect orders to products.",
+          "question_hi": "Orders ko products se jodo.",
+          "code": "SELECT products.name, orders.quantity\nFROM orders\nJOIN products ___ orders.product_id = products.id",
+          "options": ["ON", "WHERE", "BY", "AS"],
+          "answers": ["ON"],
+          "explain": "`JOIN table ON rule` – ON gives the matching rule.",
+          "explain_hi": "`JOIN table ON rule` – ON matching rule deta hai.",
+          "simpler": "JOIN … ON … = glue these, on this matching column.",
+          "simpler_hi": "JOIN … ON … = inhe chipkao, is column pe match karke.",
+          "hints": ["It comes right after the table name.", "Two letters."],
+          "hints_hi": ["Table naam ke theek baad.", "Do letters."]
+        },
+        {
+          "type": "predict",
+          "question": "Who placed order 9?",
+          "question_hi": "Order 9 kisne diya?",
+          "code": "SELECT c.name\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE o.id = 9",
+          "options": ["Zara", "Liam", "Sofia", "Emma"],
+          "answer": 0,
+          "explain": "Order 9 has customer_id 7, and customer 7 is Zara.",
+          "explain_hi": "Order 9 ka customer_id 7 hai, aur customer 7 Zara hai.",
+          "simpler": "Order 9 → customer 7 → Zara.",
+          "simpler_hi": "Order 9 → customer 7 → Zara.",
+          "hints": ["Look up order 9's customer_id in orders.", "Then find that id in customers."],
+          "hints_hi": ["Orders mein order 9 ka customer_id dekho.", "Phir customers mein woh id dhoondho."]
+        },
+        {
+          "type": "bug",
+          "question": "This should show each order id with its product name, but gives \"ambiguous column name: id\". Tap the buggy line.",
+          "question_hi": "Yeh har order id aur product name dikhana chahiye, par deta hai \"ambiguous column name: id\". Bug wali line pe tap karo.",
+          "lines": ["SELECT id, products.name", "FROM orders", "JOIN products ON orders.product_id = products.id"],
+          "bugLine": 0,
+          "fixQuestion": "How do we fix line 1?",
+          "fixQuestion_hi": "Line 1 kaise theek karein?",
+          "fixOptions": ["SELECT orders.id, products.name", "SELECT id.orders, products.name", "SELECT 'id', products.name"],
+          "fixAnswer": 0,
+          "explain": "Both orders and products have an `id` column, so SQL doesn't know which one you mean. Write `orders.id`.",
+          "explain_hi": "Orders aur products dono mein `id` column hai, toh SQL ko nahi pata kaunsa chahiye. `orders.id` likho.",
+          "simpler": "Two people called id in the room? Use their surname: orders.id.",
+          "simpler_hi": "Kamre mein do log id naam ke? Surname use karo: orders.id.",
+          "hints": ["Which tables have an id column?", "table.column"],
+          "hints_hi": ["Kin tables mein id column hai?", "table.column"]
+        },
+        {
+          "type": "sql",
+          "question": "Show each order's **id** together with the **name** of the customer who placed it.",
+          "question_hi": "Har order ki **id** aur use dene wale customer ka **name** saath mein dikhao.",
+          "starter": "SELECT orders.id, customers.name\nFROM orders\n",
+          "solution": "SELECT orders.id, customers.name\nFROM orders\nJOIN customers ON orders.customer_id = customers.id",
+          "explain": "JOIN customers ON orders.customer_id = customers.id gives 20 rows, one per order.",
+          "explain_hi": "JOIN customers ON orders.customer_id = customers.id se 20 rows, har order ki ek.",
+          "simpler": "Just like card 1.",
+          "simpler_hi": "Bilkul card 1 jaisa.",
+          "hints": ["JOIN customers ON …", "ON orders.customer_id = customers.id"],
+          "hints_hi": ["JOIN customers ON …", "ON orders.customer_id = customers.id"]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **customer name** and **product name** for every order. (Join all three tables!)",
+          "question_hi": "Har order ka **customer name** aur **product name** dikhao. (Teeno tables jodo!)",
+          "starter": "SELECT c.name, p.name\nFROM orders o\n",
+          "solution": "SELECT c.name, p.name\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id",
+          "explain": "Two JOINs: one for customers, one for products.",
+          "explain_hi": "Do JOINs: ek customers ke liye, ek products ke liye.",
+          "simpler": "Copy card 4.",
+          "simpler_hi": "Card 4 copy karo.",
+          "hints": ["JOIN customers c ON o.customer_id = c.id", "JOIN products p ON o.product_id = p.id"],
+          "hints_hi": ["JOIN customers c ON o.customer_id = c.id", "JOIN products p ON o.product_id = p.id"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🛍️ What did **Emma** buy? Show the **product name** and **quantity** of all her orders.",
+        "intro_hi": "🛍️ **Emma** ne kya khareeda? Uske saare orders ka **product name** aur **quantity** dikhao.",
+        "starter": "",
+        "solution": "SELECT p.name, o.quantity\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.name = 'Emma'",
+        "explain": "Join all three tables and filter on c.name = 'Emma': Wireless Mouse, Notebook, Phone Case.",
+        "explain_hi": "Teeno tables jodo aur c.name = 'Emma' pe filter: Wireless Mouse, Notebook, Phone Case.",
+        "simpler": "Three-table join + a WHERE.",
+        "simpler_hi": "Teen table join + ek WHERE.",
+        "hints": ["Start from card 4.", "Add WHERE c.name = 'Emma'"],
+        "hints_hi": ["Card 4 se shuru karo.", "WHERE c.name = 'Emma' jodo"]
+      },
+      "recap": [
+        "`JOIN table ON a.col = b.col` combines matching rows from two tables.",
+        "Write `table.column` (or a short nickname like `c.name`) when names clash.",
+        "Add one JOIN per extra table to link three or more."
+      ],
+      "recap_hi": [
+        "`JOIN table ON a.col = b.col` do tables ki matching rows jodta hai.",
+        "Naam takraayein toh `table.column` (ya `c.name` jaisa nickname) likho.",
+        "Har extra table ke liye ek JOIN."
+      ]
+    },
+    {
+      "id": "sql-left-join",
+      "title": "LEFT JOIN",
+      "minutes": 4,
+      "hook": {
+        "emoji": "👻",
+        "title": "Find who's missing",
+        "title_hi": "Kaun gayab hai, dhoondho",
+        "text": "A normal JOIN only shows customers who ordered something. But what about customers who never ordered? Finding them is how shops send \"We miss you!\" emails. That's a **LEFT JOIN**.",
+        "text_hi": "Normal JOIN sirf unhe dikhata hai jinhone kuch order kiya. Par jinhone kabhi order nahi kiya unka kya? Unhe dhoondh ke shops \"We miss you!\" emails bhejti hain. Yeh hai **LEFT JOIN**."
+      },
+      "learn": [
+        {
+          "title": "INNER JOIN drops non-matches",
+          "title_hi": "INNER JOIN bina match wale hata deta hai",
+          "text": "A plain JOIN (also called INNER JOIN) only keeps rows that have a match in **both** tables. Omar never ordered, so he disappears.",
+          "text_hi": "Normal JOIN (INNER JOIN bhi kehte hain) sirf woh rows rakhta hai jinka **dono** tables mein match ho. Omar ne kabhi order nahi kiya, toh woh gayab.",
+          "code": "SELECT DISTINCT c.name\nFROM customers c\nJOIN orders o ON o.customer_id = c.id"
+        },
+        {
+          "title": "LEFT JOIN keeps everyone on the left",
+          "title_hi": "LEFT JOIN left wale sabko rakhta hai",
+          "text": "`LEFT JOIN` keeps **every** row of the first (left) table. When there's no match, the other table's columns are filled with **NULL** (empty).",
+          "text_hi": "`LEFT JOIN` pehli (left) table ki **har** row rakhta hai. Match na ho toh doosri table ke columns **NULL** (khaali) ho jaate hain.",
+          "code": "SELECT c.name, o.id AS order_id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE c.city = 'Eindhoven'"
+        },
+        {
+          "title": "IS NULL finds the missing ones",
+          "title_hi": "IS NULL gayab walon ko dhoondhta hai",
+          "text": "To find rows with no match, filter with `IS NULL`. Note: you must write `IS NULL`, because `= NULL` never works.",
+          "text_hi": "Bina match wali rows dhoondhne ke liye `IS NULL` se filter karo. Dhyan do: `IS NULL` likhna padta hai, `= NULL` kabhi kaam nahi karta.",
+          "code": "SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `LEFT JOIN` keep that a normal JOIN doesn't?",
+          "question_hi": "`LEFT JOIN` kya rakhta hai jo normal JOIN nahi rakhta?",
+          "options": ["Left-table rows with no match", "Only matching rows", "Rows from the right table only", "Duplicate rows"],
+          "answer": 0,
+          "explain": "LEFT JOIN keeps every row from the left table, even without a match. Missing values become NULL.",
+          "explain_hi": "LEFT JOIN left table ki har row rakhta hai, match na ho tab bhi. Missing values NULL ban jaati hain.",
+          "simpler": "Nobody from the left table gets left out.",
+          "simpler_hi": "Left table se koi bahar nahi hota.",
+          "hints": ["The name gives a clue.", "The LEFT table keeps everyone."],
+          "hints_hi": ["Naam mein clue hai.", "LEFT table sabko rakhti hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Find orders with no matching customer.",
+          "question_hi": "Bina matching customer wale orders dhoondho.",
+          "code": "SELECT o.id FROM orders o\nLEFT JOIN customers c ON o.customer_id = c.id\nWHERE c.id ___",
+          "options": ["IS NULL", "= NULL", "= 0", "IS EMPTY"],
+          "answers": ["IS NULL"],
+          "explain": "Missing values are NULL, and you test for them with `IS NULL`. (Our data is clean: no rows come back!)",
+          "explain_hi": "Missing values NULL hoti hain, aur unhe `IS NULL` se check karte hain. (Hamara data saaf hai: koi row nahi aati!)",
+          "simpler": "Empty? Ask with IS NULL.",
+          "simpler_hi": "Khaali hai? IS NULL se poocho.",
+          "hints": ["= NULL never works.", "Two words."],
+          "hints_hi": ["= NULL kabhi kaam nahi karta.", "Do words."]
+        },
+        {
+          "type": "predict",
+          "question": "Which customer has no orders?",
+          "question_hi": "Kis customer ka koi order nahi hai?",
+          "code": "SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL",
+          "options": ["Omar", "Zara", "Mia", "Nobody"],
+          "answer": 0,
+          "explain": "Omar (id 10) never appears in the orders table, so his order columns are NULL.",
+          "explain_hi": "Omar (id 10) orders table mein kabhi nahi aata, toh uske order columns NULL hain.",
+          "simpler": "The one with an empty order column.",
+          "simpler_hi": "Jiska order column khaali hai.",
+          "hints": ["Look for a customer_id that never appears in orders.", "It's id 10."],
+          "hints_hi": ["Woh customer_id dhoondho jo orders mein kabhi nahi aata.", "id 10 hai."]
+        },
+        {
+          "type": "bug",
+          "question": "This should find customers with no orders, but returns nothing. Tap the buggy line.",
+          "question_hi": "Yeh bina order wale customers dhoondhna chahiye, par kuch nahi deta. Bug wali line pe tap karo.",
+          "lines": ["SELECT c.name FROM customers c", "LEFT JOIN orders o ON o.customer_id = c.id", "WHERE o.id = NULL"],
+          "bugLine": 2,
+          "fixQuestion": "How do we fix line 3?",
+          "fixQuestion_hi": "Line 3 kaise theek karein?",
+          "fixOptions": ["WHERE o.id IS NULL", "WHERE o.id == NULL", "WHERE o.id = 'NULL'"],
+          "fixAnswer": 0,
+          "explain": "NULL means \"unknown\", so `= NULL` is never true. Always use `IS NULL`.",
+          "explain_hi": "NULL ka matlab \"pata nahi\", toh `= NULL` kabhi true nahi hota. Hamesha `IS NULL`.",
+          "simpler": "NULL needs its own special word: IS.",
+          "simpler_hi": "NULL ko apna special word chahiye: IS.",
+          "hints": ["Look at how NULL is checked.", "= doesn't work with NULL."],
+          "hints_hi": ["NULL kaise check ho raha hai dekho.", "= NULL ke saath nahi chalta."]
+        },
+        {
+          "type": "sql",
+          "question": "Show every customer's **name** and their order **id** (as `order_id`), **including** customers with no orders.",
+          "question_hi": "Har customer ka **name** aur unke order ki **id** (`order_id` naam se) dikhao, bina order wale customers **bhi**.",
+          "starter": "SELECT c.name, o.id AS order_id\nFROM customers c\n",
+          "solution": "SELECT c.name, o.id AS order_id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id",
+          "explain": "LEFT JOIN keeps Omar too, with an empty order_id. That's 21 rows.",
+          "explain_hi": "LEFT JOIN Omar ko bhi rakhta hai, khaali order_id ke saath. 21 rows.",
+          "simpler": "Same as card 2 without the WHERE.",
+          "simpler_hi": "Card 2 jaisa, bina WHERE.",
+          "hints": ["LEFT JOIN orders o ON …", "ON o.customer_id = c.id"],
+          "hints_hi": ["LEFT JOIN orders o ON …", "ON o.customer_id = c.id"]
+        },
+        {
+          "type": "sql",
+          "question": "Which **product** has **never been ordered**? Show its **name**.",
+          "question_hi": "Kaunsa **product** **kabhi order nahi hua**? Uska **name** dikhao.",
+          "starter": "SELECT p.name\nFROM products p\n",
+          "solution": "SELECT p.name\nFROM products p\nLEFT JOIN orders o ON o.product_id = p.id\nWHERE o.id IS NULL",
+          "explain": "LEFT JOIN products to orders and keep IS NULL: the Yoga Mat.",
+          "explain_hi": "Products ko orders se LEFT JOIN karo aur IS NULL rakho: Yoga Mat.",
+          "simpler": "Card 3, but for products.",
+          "simpler_hi": "Card 3, par products ke liye.",
+          "hints": ["LEFT JOIN orders o ON o.product_id = p.id", "WHERE o.id IS NULL"],
+          "hints_hi": ["LEFT JOIN orders o ON o.product_id = p.id", "WHERE o.id IS NULL"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "📬 Plan a \"We miss you!\" campaign: show the **name** and **city** of every customer who has **never ordered**.",
+        "intro_hi": "📬 \"We miss you!\" campaign plan karo: jinhone **kabhi order nahi kiya** un customers ka **name** aur **city** dikhao.",
+        "starter": "",
+        "solution": "SELECT c.name, c.city\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL",
+        "explain": "LEFT JOIN + IS NULL finds Omar from Eindhoven.",
+        "explain_hi": "LEFT JOIN + IS NULL se Eindhoven ka Omar milta hai.",
+        "simpler": "Card 3 plus the city column.",
+        "simpler_hi": "Card 3 aur city column.",
+        "hints": ["LEFT JOIN orders o ON o.customer_id = c.id", "WHERE o.id IS NULL"],
+        "hints_hi": ["LEFT JOIN orders o ON o.customer_id = c.id", "WHERE o.id IS NULL"]
+      },
+      "recap": [
+        "A normal JOIN keeps only matches. `LEFT JOIN` keeps every left-table row.",
+        "No match → the other table's columns are **NULL** (empty).",
+        "`WHERE x IS NULL` finds the missing ones. Never `= NULL`."
+      ],
+      "recap_hi": [
+        "Normal JOIN sirf matches rakhta hai. `LEFT JOIN` left table ki har row.",
+        "Match nahi → doosri table ke columns **NULL** (khaali).",
+        "`WHERE x IS NULL` gayab wale dhoondhta hai. Kabhi `= NULL` nahi."
+      ]
+    },
+    {
+      "id": "sql-subqueries",
+      "title": "Subqueries",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🪆",
+        "title": "A question inside a question",
+        "title_hi": "Sawaal ke andar sawaal",
+        "text": "\"Which products cost more than **the average**?\" First you need the average, then you compare. SQL can do both steps at once by putting one query inside another, like Russian dolls.",
+        "text_hi": "\"Kaunse products **average** se mehenge hain?\" Pehle average chahiye, phir compare. SQL ek query ko doosri ke andar rakh ke dono steps ek saath kar sakta hai, Russian dolls jaisa."
+      },
+      "learn": [
+        {
+          "title": "A query in brackets",
+          "title_hi": "Brackets mein query",
+          "text": "A **subquery** is a SELECT inside brackets. SQL runs the inner one first and uses its answer in the outer one.",
+          "text_hi": "**Subquery** brackets ke andar ek SELECT hai. SQL andar wali pehle chalata hai aur uska jawab bahar wali mein use karta hai.",
+          "code": "SELECT name, price FROM products\nWHERE price > (SELECT AVG(price) FROM products)"
+        },
+        {
+          "title": "IN with a subquery",
+          "title_hi": "Subquery ke saath IN",
+          "text": "The inner query can return a list. Then use `IN` to check against that list.",
+          "text_hi": "Andar wali query ek list de sakti hai. Phir `IN` se us list ke against check karo.",
+          "code": "SELECT name FROM customers\nWHERE id IN (SELECT customer_id FROM orders WHERE quantity >= 4)"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "In `WHERE price > (SELECT AVG(price) FROM products)`, which part runs **first**?",
+          "question_hi": "`WHERE price > (SELECT AVG(price) FROM products)` mein kaunsa hissa **pehle** chalta hai?",
+          "options": ["The query in brackets", "The outer SELECT", "Both at the same time", "Neither"],
+          "answer": 0,
+          "explain": "The inner query finds the average (22.375) first. Then the outer query compares each price with it.",
+          "explain_hi": "Andar wali query pehle average (22.375) nikaalti hai. Phir bahar wali har price ko usse compare karti hai.",
+          "simpler": "Like maths: brackets first.",
+          "simpler_hi": "Maths jaisa: brackets pehle.",
+          "hints": ["Think of maths rules.", "Brackets go first."],
+          "hints_hi": ["Maths ke rules socho.", "Brackets pehle."]
+        },
+        {
+          "type": "predict",
+          "question": "How many products cost more than the average price?",
+          "question_hi": "Kitne products average price se mehenge hain?",
+          "code": "SELECT name FROM products\nWHERE price > (SELECT AVG(price) FROM products)",
+          "showTable": "products",
+          "options": ["5 rows", "6 rows", "4 rows", "12 rows"],
+          "answer": 0,
+          "explain": "The average is 22.375. Above it: Wireless Mouse 25, Headphones 60, Backpack 45, Desk Lamp 30, Laptop Stand 35.",
+          "explain_hi": "Average 22.375 hai. Usse upar: Wireless Mouse 25, Headphones 60, Backpack 45, Desk Lamp 30, Laptop Stand 35.",
+          "simpler": "Find the average, then count the prices above it.",
+          "simpler_hi": "Average nikaalo, phir usse upar ki prices gino.",
+          "hints": ["The average price is 22.375.", "Count prices bigger than that."],
+          "hints_hi": ["Average price 22.375 hai.", "Usse badi prices gino."]
+        },
+        {
+          "type": "fill",
+          "question": "Show customers who have placed at least one order.",
+          "question_hi": "Jinhone kam se kam ek order diya un customers ko dikhao.",
+          "code": "SELECT name FROM customers\nWHERE id ___ (SELECT customer_id FROM orders)",
+          "options": ["IN", "=", "LIKE", "BETWEEN"],
+          "answers": ["IN"],
+          "explain": "The subquery returns many customer_ids, so we check with IN (\"is it one of these?\").",
+          "explain_hi": "Subquery kai customer_ids deti hai, toh IN se check (\"kya inme se ek hai?\").",
+          "simpler": "A list needs IN, not =.",
+          "simpler_hi": "List ke liye IN, = nahi.",
+          "hints": ["The inner query gives a list.", "Lists use IN."],
+          "hints_hi": ["Andar wali query list deti hai.", "Lists ke liye IN."]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **name** and **price** of products that cost **more than the average price**.",
+          "question_hi": "**Average price se mehenge** products ka **name** aur **price** dikhao.",
+          "starter": "SELECT name, price FROM products\nWHERE ",
+          "solution": "SELECT name, price FROM products\nWHERE price > (SELECT AVG(price) FROM products)",
+          "explain": "The subquery `(SELECT AVG(price) FROM products)` gives 22.375 to compare with.",
+          "explain_hi": "Subquery `(SELECT AVG(price) FROM products)` compare ke liye 22.375 deti hai.",
+          "simpler": "Card 1 exactly.",
+          "simpler_hi": "Bilkul card 1.",
+          "hints": ["price > ( … )", "price > (SELECT AVG(price) FROM products)"],
+          "hints_hi": ["price > ( … )", "price > (SELECT AVG(price) FROM products)"]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **names** of customers who bought **Headphones** (product id 2). Use `IN` with a subquery on orders.",
+          "question_hi": "**Headphones** (product id 2) khareedne wale customers ke **names** dikhao. Orders pe subquery ke saath `IN` use karo.",
+          "starter": "SELECT name FROM customers\nWHERE id IN (",
+          "solution": "SELECT name FROM customers\nWHERE id IN (SELECT customer_id FROM orders WHERE product_id = 2)",
+          "alsoCorrect": ["SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.product_id = 2"],
+          "explain": "The inner query finds the customer_ids of Headphones orders (2, 7, 8): Liam, Zara and Daan.",
+          "explain_hi": "Andar wali query Headphones orders ke customer_ids (2, 7, 8) dhoondhti hai: Liam, Zara aur Daan.",
+          "simpler": "Inner: who ordered product 2? Outer: what are their names?",
+          "simpler_hi": "Andar: product 2 kisne order kiya? Bahar: unke naam kya hain?",
+          "hints": ["Inner: SELECT customer_id FROM orders WHERE product_id = 2", "Close the bracket at the end."],
+          "hints_hi": ["Andar: SELECT customer_id FROM orders WHERE product_id = 2", "End mein bracket band karo."]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🥇 Which customer is the **oldest**? Use a subquery with `MAX(age)` and show the **name** and **age**.",
+        "intro_hi": "🥇 Sabse **bada (umar mein)** customer kaun hai? `MAX(age)` wali subquery use karo aur **name** aur **age** dikhao.",
+        "starter": "",
+        "solution": "SELECT name, age FROM customers\nWHERE age = (SELECT MAX(age) FROM customers)",
+        "alsoCorrect": ["SELECT name, age FROM customers ORDER BY age DESC LIMIT 1"],
+        "explain": "The subquery finds 41, and the outer query finds who is 41: Mia.",
+        "explain_hi": "Subquery 41 dhoondhti hai, aur bahar wali dhoondhti hai 41 ka kaun hai: Mia.",
+        "simpler": "WHERE age = (the biggest age).",
+        "simpler_hi": "WHERE age = (sabse badi age).",
+        "hints": ["(SELECT MAX(age) FROM customers)", "WHERE age = (SELECT MAX(age) FROM customers)"],
+        "hints_hi": ["(SELECT MAX(age) FROM customers)", "WHERE age = (SELECT MAX(age) FROM customers)"]
+      },
+      "recap": [
+        "A **subquery** is a SELECT in brackets, and it runs first.",
+        "One value? Compare with `>`, `=` etc. A list? Use `IN`.",
+        "Great for \"more than average\" or \"customers who bought X\"."
+      ],
+      "recap_hi": [
+        "**Subquery** brackets mein SELECT hai, aur pehle chalti hai.",
+        "Ek value? `>`, `=` se compare. List? `IN` use karo.",
+        "\"Average se zyada\" ya \"X khareedne wale\" ke liye badhiya."
+      ]
+    },
+    {
+      "id": "sql-modify",
+      "title": "INSERT, UPDATE, DELETE",
+      "minutes": 5,
+      "hook": {
+        "emoji": "✏️",
+        "title": "Change the data",
+        "title_hi": "Data badlo",
+        "text": "A new customer signs up. A price goes up. An old order is cancelled. Databases change all day! Don't worry: every exercise here uses a fresh copy of the shop, so you can't break anything.",
+        "text_hi": "Naya customer sign up karta hai. Price badhti hai. Purana order cancel hota hai. Databases din bhar badalte hain! Fikr mat karo: har exercise shop ki nayi copy use karti hai, toh kuch nahi tootega."
+      },
+      "learn": [
+        {
+          "title": "INSERT adds a row",
+          "title_hi": "INSERT row jodta hai",
+          "text": "`INSERT INTO table (columns) VALUES (values)` adds a new row. The values go in the same order as the columns.",
+          "text_hi": "`INSERT INTO table (columns) VALUES (values)` nayi row jodta hai. Values usi order mein jaati hain jisme columns.",
+          "code": "INSERT INTO customers (id, name, city, age, joined_year)\nVALUES (11, 'Aarav', 'Delft', 23, 2025);\nSELECT * FROM customers WHERE id = 11"
+        },
+        {
+          "title": "UPDATE changes values",
+          "title_hi": "UPDATE values badalta hai",
+          "text": "`UPDATE table SET column = value WHERE rule` changes existing rows. **Always** add a WHERE, or every row changes!",
+          "text_hi": "`UPDATE table SET column = value WHERE rule` maujooda rows badalta hai. **Hamesha** WHERE lagao, warna har row badal jaayegi!",
+          "code": "UPDATE products SET price = 28 WHERE name = 'Wireless Mouse';\nSELECT name, price FROM products WHERE id = 1"
+        },
+        {
+          "title": "DELETE removes rows",
+          "title_hi": "DELETE rows hatata hai",
+          "text": "`DELETE FROM table WHERE rule` removes the matching rows. Without WHERE it empties the whole table, so be careful!",
+          "text_hi": "`DELETE FROM table WHERE rule` matching rows hata deta hai. WHERE ke bina poori table khaali ho jaati hai, toh dhyan se!",
+          "code": "DELETE FROM orders WHERE id = 20;\nSELECT COUNT(*) AS orders_left FROM orders"
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match each command with what it does.",
+          "question_hi": "Har command ko uske kaam se milao.",
+          "pairs": [
+            ["INSERT INTO", "add a new row"],
+            ["UPDATE … SET", "change existing values"],
+            ["DELETE FROM", "remove rows"],
+            ["SELECT", "just look, change nothing"]
+          ],
+          "explain": "SELECT only reads. INSERT, UPDATE and DELETE change the data.",
+          "explain_hi": "SELECT sirf padhta hai. INSERT, UPDATE aur DELETE data badalte hain.",
+          "simpler": "Add, change, remove, look.",
+          "simpler_hi": "Jodo, badlo, hatao, dekho.",
+          "hints": ["INSERT = put in.", "UPDATE = make newer."],
+          "hints_hi": ["INSERT = andar daalo.", "UPDATE = naya karo."]
+        },
+        {
+          "type": "mcq",
+          "question": "What happens with `DELETE FROM orders` (no WHERE)?",
+          "question_hi": "`DELETE FROM orders` (bina WHERE) se kya hota hai?",
+          "options": ["Every order is deleted", "Nothing happens", "Only the first order is deleted", "You get an error"],
+          "answer": 0,
+          "explain": "Without WHERE, the rule matches every row, so the whole table is emptied. Always double-check your WHERE!",
+          "explain_hi": "WHERE ke bina rule har row se match hota hai, toh poori table khaali. Apna WHERE hamesha double-check karo!",
+          "simpler": "No WHERE = everything.",
+          "simpler_hi": "WHERE nahi = sab kuch.",
+          "hints": ["Which rows match when there's no rule?", "All of them."],
+          "hints_hi": ["Koi rule na ho toh kaunsi rows match?", "Saari."]
+        },
+        {
+          "type": "fill",
+          "question": "Raise the Headphones price to 65.",
+          "question_hi": "Headphones ki price 65 karo.",
+          "code": "UPDATE products ___ price = 65 ___ name = 'Headphones'",
+          "options": ["SET", "WHERE", "VALUES", "INTO"],
+          "answers": ["SET", "WHERE"],
+          "checkQuery": "SELECT name, price FROM products WHERE id = 2",
+          "explain": "UPDATE table SET column = value WHERE rule.",
+          "explain_hi": "UPDATE table SET column = value WHERE rule.",
+          "simpler": "SET the new value, WHERE it's the Headphones.",
+          "simpler_hi": "Nayi value SET karo, WHERE woh Headphones hai.",
+          "hints": ["First blank: the word that gives a new value.", "Second blank: the filter word."],
+          "hints_hi": ["Pehla blank: nayi value dene wala word.", "Doosra blank: filter wala word."]
+        },
+        {
+          "type": "sql",
+          "question": "Add a new product: id **13**, name **'Sticky Notes'**, category **'Stationery'**, price **2.5**, stock **300**.",
+          "question_hi": "Naya product jodo: id **13**, name **'Sticky Notes'**, category **'Stationery'**, price **2.5**, stock **300**.",
+          "starter": "INSERT INTO products (id, name, category, price, stock)\nVALUES ",
+          "solution": "INSERT INTO products (id, name, category, price, stock)\nVALUES (13, 'Sticky Notes', 'Stationery', 2.5, 300)",
+          "checkQuery": "SELECT * FROM products WHERE id = 13",
+          "explain": "The values in brackets, in the same order as the columns. Text in single quotes.",
+          "explain_hi": "Brackets mein values, columns ke order mein. Text single quotes mein.",
+          "simpler": "VALUES (13, 'Sticky Notes', 'Stationery', 2.5, 300)",
+          "simpler_hi": "VALUES (13, 'Sticky Notes', 'Stationery', 2.5, 300)",
+          "hints": ["Values go in brackets after VALUES.", "Text needs 'quotes', numbers don't."],
+          "hints_hi": ["VALUES ke baad brackets mein values.", "Text ko 'quotes', numbers ko nahi."]
+        },
+        {
+          "type": "sql",
+          "question": "The Phone Case is back! Set its **stock** to **50**.",
+          "question_hi": "Phone Case wapas aa gaya! Uska **stock** **50** karo.",
+          "starter": "UPDATE products\n",
+          "solution": "UPDATE products\nSET stock = 50\nWHERE name = 'Phone Case'",
+          "alsoCorrect": ["UPDATE products SET stock = 50 WHERE id = 10"],
+          "checkQuery": "SELECT id, name, stock FROM products",
+          "explain": "SET stock = 50 WHERE name = 'Phone Case'. Only that one row changes.",
+          "explain_hi": "SET stock = 50 WHERE name = 'Phone Case'. Sirf woh ek row badalti hai.",
+          "simpler": "SET the stock, WHERE it's the Phone Case.",
+          "simpler_hi": "Stock SET karo, WHERE woh Phone Case hai.",
+          "hints": ["SET stock = 50", "WHERE name = 'Phone Case'"],
+          "hints_hi": ["SET stock = 50", "WHERE name = 'Phone Case'"]
+        },
+        {
+          "type": "sql",
+          "question": "Order **13** was cancelled. **Delete** it from orders.",
+          "question_hi": "Order **13** cancel ho gaya. Use orders se **delete** karo.",
+          "starter": "DELETE FROM orders\n",
+          "solution": "DELETE FROM orders\nWHERE id = 13",
+          "checkQuery": "SELECT id FROM orders",
+          "explain": "WHERE id = 13 makes sure only that one order disappears. 19 orders are left.",
+          "explain_hi": "WHERE id = 13 pakka karta hai sirf woh ek order gaayab ho. 19 orders bachte hain.",
+          "simpler": "DELETE FROM orders WHERE id is 13.",
+          "simpler_hi": "DELETE FROM orders WHERE id 13 hai.",
+          "hints": ["Add a WHERE.", "WHERE id = 13"],
+          "hints_hi": ["WHERE lagao.", "WHERE id = 13"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🏷️ Summer sale! Make every **Kitchen** product **20% cheaper** (new price = price × 0.8).",
+        "intro_hi": "🏷️ Summer sale! Har **Kitchen** product **20% sasta** karo (nayi price = price × 0.8).",
+        "starter": "UPDATE products\n",
+        "solution": "UPDATE products\nSET price = price * 0.8\nWHERE category = 'Kitchen'",
+        "checkQuery": "SELECT id, name, price FROM products",
+        "explain": "SET can use the old value: `price = price * 0.8`. Water Bottle becomes 9.6 and Coffee Mug 7.2.",
+        "explain_hi": "SET purani value use kar sakta hai: `price = price * 0.8`. Water Bottle 9.6 aur Coffee Mug 7.2 ban jaate hain.",
+        "simpler": "Like `total = total + price` in Python: the new value uses the old one.",
+        "simpler_hi": "Python ke `total = total + price` jaisa: nayi value purani se banti hai.",
+        "hints": ["SET price = price * 0.8", "WHERE category = 'Kitchen'"],
+        "hints_hi": ["SET price = price * 0.8", "WHERE category = 'Kitchen'"]
+      },
+      "recap": [
+        "`INSERT INTO t (cols) VALUES (vals)` adds a row.",
+        "`UPDATE t SET col = val WHERE …` changes rows. `DELETE FROM t WHERE …` removes them.",
+        "**Always** use WHERE with UPDATE and DELETE, or every row is hit!"
+      ],
+      "recap_hi": [
+        "`INSERT INTO t (cols) VALUES (vals)` row jodta hai.",
+        "`UPDATE t SET col = val WHERE …` rows badalta hai. `DELETE FROM t WHERE …` hatata hai.",
+        "UPDATE aur DELETE ke saath **hamesha** WHERE, warna har row pe asar!"
+      ]
+    },
+    {
+      "id": "sql-create",
+      "title": "CREATE TABLE",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🏗️",
+        "title": "Build your own table",
+        "title_hi": "Apni table banao",
+        "text": "The shop wants to collect product reviews, but there's no table for them yet. Time to build one! You decide the columns and what kind of data each one holds.",
+        "text_hi": "Shop product reviews collect karna chahti hai, par unke liye abhi table nahi hai. Ek banane ka time! Columns aur har column mein kaisa data jaayega, tum decide karo."
+      },
+      "learn": [
+        {
+          "title": "CREATE TABLE",
+          "title_hi": "CREATE TABLE",
+          "text": "`CREATE TABLE name (…)` makes a new, empty table. Inside the brackets, list each column with its **type**, separated by commas.",
+          "text_hi": "`CREATE TABLE name (…)` nayi, khaali table banata hai. Brackets ke andar har column uske **type** ke saath likho, commas se alag.",
+          "code": "CREATE TABLE reviews (\n  id INTEGER PRIMARY KEY,\n  product_id INTEGER,\n  stars INTEGER,\n  comment TEXT\n);\nSELECT name, type FROM pragma_table_info('reviews')"
+        },
+        {
+          "title": "The main types",
+          "title_hi": "Main types",
+          "text": "`INTEGER` holds whole numbers, `REAL` holds decimals, and `TEXT` holds words. `PRIMARY KEY` marks the unique id column.",
+          "text_hi": "`INTEGER` poore numbers rakhta hai, `REAL` decimals, aur `TEXT` words. `PRIMARY KEY` unique id column ko mark karta hai.",
+          "visual": { "type": "box", "items": ["INTEGER → 7", "REAL → 3.5", "TEXT → 'Great!'"] },
+          "code": "CREATE TABLE tips (id INTEGER PRIMARY KEY, amount REAL, note TEXT);\nINSERT INTO tips VALUES (1, 2.5, 'Nice coffee');\nSELECT * FROM tips"
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match each type with an example value.",
+          "question_hi": "Har type ko example value se milao.",
+          "pairs": [
+            ["INTEGER", "42"],
+            ["REAL", "19.99"],
+            ["TEXT", "'Amsterdam'"],
+            ["PRIMARY KEY", "a unique id for each row"]
+          ],
+          "explain": "INTEGER = whole numbers, REAL = decimals, TEXT = words, PRIMARY KEY = the unique id.",
+          "explain_hi": "INTEGER = poore numbers, REAL = decimals, TEXT = words, PRIMARY KEY = unique id.",
+          "simpler": "Same idea as int, float and str in Python!",
+          "simpler_hi": "Python ke int, float aur str jaisa hi!",
+          "hints": ["REAL = decimal numbers.", "TEXT = words."],
+          "hints_hi": ["REAL = decimal numbers.", "TEXT = words."]
+        },
+        {
+          "type": "mcq",
+          "question": "Which type fits a column for **prices** like 3.5?",
+          "question_hi": "3.5 jaisi **prices** ke column ke liye kaunsa type?",
+          "options": ["REAL", "INTEGER", "TEXT", "PRIMARY KEY"],
+          "answer": 0,
+          "explain": "Prices can have decimals, so REAL.",
+          "explain_hi": "Prices mein decimals ho sakte hain, toh REAL.",
+          "simpler": "Decimal point → REAL.",
+          "simpler_hi": "Decimal point → REAL.",
+          "hints": ["Is 3.5 a whole number?", "Decimals = REAL."],
+          "hints_hi": ["Kya 3.5 poora number hai?", "Decimals = REAL."]
+        },
+        {
+          "type": "bug",
+          "question": "This CREATE TABLE gives a syntax error. Tap the buggy line.",
+          "question_hi": "Yeh CREATE TABLE syntax error deta hai. Bug wali line pe tap karo.",
+          "lines": ["CREATE TABLE pets (", "  id INTEGER PRIMARY KEY", "  name TEXT", ")"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["  id INTEGER PRIMARY KEY,", "  id, INTEGER PRIMARY KEY", "  id INTEGER, PRIMARY KEY"],
+          "fixAnswer": 0,
+          "explain": "Columns are separated by commas. The last column doesn't need one.",
+          "explain_hi": "Columns commas se alag hote hain. Aakhri column ko comma nahi chahiye.",
+          "simpler": "A comma after every column except the last.",
+          "simpler_hi": "Aakhri ke alawa har column ke baad comma.",
+          "hints": ["What separates the columns?", "Line 2 is missing it."],
+          "hints_hi": ["Columns ko kya alag karta hai?", "Line 2 mein missing hai."]
+        },
+        {
+          "type": "sql",
+          "question": "Create a table **reviews** with columns: `id` INTEGER PRIMARY KEY, `product_id` INTEGER, `stars` INTEGER, `comment` TEXT.",
+          "question_hi": "Table **reviews** banao in columns ke saath: `id` INTEGER PRIMARY KEY, `product_id` INTEGER, `stars` INTEGER, `comment` TEXT.",
+          "starter": "CREATE TABLE reviews (\n  \n)",
+          "solution": "CREATE TABLE reviews (\n  id INTEGER PRIMARY KEY,\n  product_id INTEGER,\n  stars INTEGER,\n  comment TEXT\n)",
+          "checkQuery": "SELECT name, type, pk FROM pragma_table_info('reviews')",
+          "explain": "Four columns with their types, separated by commas.",
+          "explain_hi": "Chaar columns unke types ke saath, commas se alag.",
+          "simpler": "Copy card 1's table.",
+          "simpler_hi": "Card 1 ki table copy karo.",
+          "hints": ["id INTEGER PRIMARY KEY,", "product_id INTEGER, stars INTEGER, comment TEXT"],
+          "hints_hi": ["id INTEGER PRIMARY KEY,", "product_id INTEGER, stars INTEGER, comment TEXT"]
+        },
+        {
+          "type": "sql",
+          "question": "The **reviews** table is ready (we made it for you). Add review id **1**: product **2**, **5** stars, comment **'Great sound!'**.",
+          "question_hi": "**reviews** table taiyaar hai (humne bana di). Review id **1** jodo: product **2**, **5** stars, comment **'Great sound!'**.",
+          "starter": "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER, stars INTEGER, comment TEXT);\n\nINSERT INTO reviews ",
+          "solution": "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER, stars INTEGER, comment TEXT);\n\nINSERT INTO reviews (id, product_id, stars, comment)\nVALUES (1, 2, 5, 'Great sound!')",
+          "alsoCorrect": ["CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER, stars INTEGER, comment TEXT); INSERT INTO reviews VALUES (1, 2, 5, 'Great sound!')"],
+          "checkQuery": "SELECT * FROM reviews",
+          "explain": "Same INSERT as the last lesson, now into your own table.",
+          "explain_hi": "Pichhle lesson jaisa INSERT, ab apni table mein.",
+          "simpler": "INSERT INTO reviews (columns) VALUES (values).",
+          "simpler_hi": "INSERT INTO reviews (columns) VALUES (values).",
+          "hints": ["(id, product_id, stars, comment)", "VALUES (1, 2, 5, 'Great sound!')"],
+          "hints_hi": ["(id, product_id, stars, comment)", "VALUES (1, 2, 5, 'Great sound!')"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "☕ The café wants a loyalty card table. Create **loyalty** with `id` INTEGER PRIMARY KEY, `customer_id` INTEGER, `points` INTEGER. Then insert one row: id **1**, customer **3**, **120** points.",
+        "intro_hi": "☕ Café loyalty card table chahta hai. **loyalty** banao `id` INTEGER PRIMARY KEY, `customer_id` INTEGER, `points` INTEGER ke saath. Phir ek row daalo: id **1**, customer **3**, **120** points.",
+        "starter": "",
+        "solution": "CREATE TABLE loyalty (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER,\n  points INTEGER\n);\nINSERT INTO loyalty (id, customer_id, points) VALUES (1, 3, 120)",
+        "alsoCorrect": ["CREATE TABLE loyalty (id INTEGER PRIMARY KEY, customer_id INTEGER, points INTEGER); INSERT INTO loyalty VALUES (1, 3, 120)"],
+        "checkQuery": "SELECT * FROM loyalty",
+        "explain": "CREATE TABLE, then a semicolon `;`, then INSERT. The semicolon separates two commands.",
+        "explain_hi": "CREATE TABLE, phir semicolon `;`, phir INSERT. Semicolon do commands ko alag karta hai.",
+        "simpler": "Build the box, then put something in it.",
+        "simpler_hi": "Dabba banao, phir usme kuch daalo.",
+        "hints": ["CREATE TABLE loyalty (id INTEGER PRIMARY KEY, customer_id INTEGER, points INTEGER);", "INSERT INTO loyalty VALUES (1, 3, 120)"],
+        "hints_hi": ["CREATE TABLE loyalty (id INTEGER PRIMARY KEY, customer_id INTEGER, points INTEGER);", "INSERT INTO loyalty VALUES (1, 3, 120)"]
+      },
+      "recap": [
+        "`CREATE TABLE name (col TYPE, …)` makes a new empty table.",
+        "Types: `INTEGER` (whole), `REAL` (decimal), `TEXT` (words). `PRIMARY KEY` = unique id.",
+        "Separate columns with commas, and separate commands with `;`."
+      ],
+      "recap_hi": [
+        "`CREATE TABLE name (col TYPE, …)` nayi khaali table banata hai.",
+        "Types: `INTEGER` (poore), `REAL` (decimal), `TEXT` (words). `PRIMARY KEY` = unique id.",
+        "Columns ke beech commas, commands ke beech `;`."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "🕵️",
+    "title": "Database detective",
+    "title_hi": "Database detective",
+    "story": "Final SQL case! 🕵️ The shop owner has mysteries only a detective with JOINs and subqueries can solve. Use every SQL skill you've got.",
+    "story_hi": "SQL ka final case! 🕵️ Shop owner ke paas aise raaz hain jo sirf JOINs aur subqueries wala detective suljha sakta hai. Har SQL skill use karo.",
+    "tasks": [
+      {
+        "type": "sql",
+        "intro": "🎧 \"Someone bought **Headphones** in **March 2024**. Who?\" Show the customer's **name**.",
+        "intro_hi": "🎧 \"Kisi ne **March 2024** mein **Headphones** khareede. Kaun?\" Customer ka **name** dikhao.",
+        "starter": "",
+        "solution": "SELECT c.name\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE p.name = 'Headphones' AND o.order_date LIKE '2024-03%'",
+        "explain": "Join all three tables, then filter on the product name and the March dates: Zara.",
+        "explain_hi": "Teeno tables jodo, phir product naam aur March dates pe filter: Zara.",
+        "simpler": "Three-table join + two WHERE rules.",
+        "simpler_hi": "Teen table join + do WHERE rules.",
+        "hints": ["JOIN customers and products onto orders.", "WHERE p.name = 'Headphones' AND o.order_date LIKE '2024-03%'"],
+        "hints_hi": ["Orders pe customers aur products JOIN karo.", "WHERE p.name = 'Headphones' AND o.order_date LIKE '2024-03%'"]
+      },
+      {
+        "type": "sql",
+        "intro": "💰 \"Who is our **biggest spender**?\" For each customer, add up price × quantity as `spent`. Show **name** and `spent` for the top 1.",
+        "intro_hi": "💰 \"Hamara **sabse bada kharchne wala** kaun?\" Har customer ka price × quantity jod ke `spent` banao. Top 1 ka **name** aur `spent` dikhao.",
+        "starter": "",
+        "solution": "SELECT c.name, SUM(p.price * o.quantity) AS spent\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nGROUP BY c.name\nORDER BY spent DESC\nLIMIT 1",
+        "ordered": true,
+        "explain": "Join, then GROUP BY customer, SUM(price × quantity), sort and keep 1: Liam with 141.",
+        "explain_hi": "Join, phir customer se GROUP BY, SUM(price × quantity), sort aur 1 rakho: Liam, 141 ke saath.",
+        "simpler": "Join → group by person → add up money → top 1.",
+        "simpler_hi": "Join → insaan se group → paisa jodo → top 1.",
+        "hints": ["SUM(p.price * o.quantity) AS spent … GROUP BY c.name", "ORDER BY spent DESC LIMIT 1"],
+        "hints_hi": ["SUM(p.price * o.quantity) AS spent … GROUP BY c.name", "ORDER BY spent DESC LIMIT 1"]
+      },
+      {
+        "type": "sql",
+        "intro": "🏙️ \"Which **city** bought the most **items**?\" Show **city** and total quantity as `items`, top 1.",
+        "intro_hi": "🏙️ \"Kis **city** ne sabse zyada **items** khareede?\" **city** aur total quantity `items` naam se dikhao, top 1.",
+        "starter": "",
+        "solution": "SELECT c.city, SUM(o.quantity) AS items\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nGROUP BY c.city\nORDER BY items DESC\nLIMIT 1",
+        "ordered": true,
+        "explain": "Join customers, group by city, SUM(quantity): Maastricht wins with 17 (Priya's 10 notebooks helped!).",
+        "explain_hi": "Customers join karo, city se group, SUM(quantity): Maastricht 17 ke saath jeet-ta hai (Priya ki 10 notebooks ki madad se!).",
+        "simpler": "Same as the spender question, but group by city and add quantity.",
+        "simpler_hi": "Spender wale sawaal jaisa, par city se group aur quantity jodo.",
+        "hints": ["JOIN customers c ON o.customer_id = c.id, GROUP BY c.city", "SUM(o.quantity) AS items … ORDER BY items DESC LIMIT 1"],
+        "hints_hi": ["JOIN customers c ON o.customer_id = c.id, GROUP BY c.city", "SUM(o.quantity) AS items … ORDER BY items DESC LIMIT 1"]
+      }
+    ]
+  }
+}

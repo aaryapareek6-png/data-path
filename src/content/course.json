@@ -1,0 +1,31 @@
+{
+  "tracks": [
+    {
+      "id": "python",
+      "title": "Python",
+      "emoji": "🐍",
+      "units": ["python-1", "python-2", "python-3"]
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "emoji": "🗄️",
+      "units": ["sql-1", "sql-2", "sql-3"]
+    },
+    {
+      "id": "pandas",
+      "title": "Pandas",
+      "emoji": "🐼",
+      "requires": "py-functions",
+      "lockedNote": "Opens after the Python lesson \"Functions\".",
+      "lockedNote_hi": "Python lesson \"Functions\" ke baad khulega.",
+      "units": ["pandas-1", "pandas-2", "pandas-3"]
+    },
+    {
+      "id": "ml",
+      "title": "ML",
+      "emoji": "🤖",
+      "units": ["ml-1", "ml-2", "ml-3", "ml-4"]
+    }
+  ]
+}

@@ -1,0 +1,1130 @@
+{
+  "id": "python-1",
+  "track": "python",
+  "title": "Python Basics",
+  "title_hi": "Python Basics",
+  "subtitle": "Your very first steps with code",
+  "subtitle_hi": "Code ke saath tumhare pehle kadam",
+  "lessons": [
+    {
+      "id": "py-print",
+      "title": "print & comments",
+      "minutes": 4,
+      "hook": {
+        "emoji": "👋",
+        "title": "Say hello to Python",
+        "title_hi": "Python ko hello bolo",
+        "text": "A computer can't guess what you want. It only follows clear instructions, one by one. Your very first instruction: make Python **show a message** on the screen.",
+        "text_hi": "Computer guess nahi kar sakta ki tumhe kya chahiye. Woh sirf clear instructions follow karta hai, ek-ek karke. Tumhari pehli instruction: Python se screen pe **ek message dikhwao**."
+      },
+      "learn": [
+        {
+          "title": "print() shows things",
+          "title_hi": "print() cheezein dikhata hai",
+          "text": "`print()` (a command that shows something on the screen) is the first thing everyone learns. Put your message inside the brackets. Text must be inside quotes.",
+          "text_hi": "`print()` (ek command jo screen pe kuch dikhata hai) sabse pehle seekhte hain. Apna message brackets ke andar likho. Text hamesha quotes ke andar hota hai.",
+          "code": "print(\"Hello!\")\nprint(\"I am learning Python\")",
+          "output": "Hello!\nI am learning Python"
+        },
+        {
+          "title": "Numbers don't need quotes",
+          "title_hi": "Numbers ko quotes nahi chahiye",
+          "text": "You can print numbers without quotes. Use a comma to print several things on one line. Python puts a space between them for you.",
+          "text_hi": "Numbers bina quotes ke print kar sakte ho. Ek line mein kai cheezein dikhane ke liye comma lagao. Python beech mein khud space daal deta hai.",
+          "code": "print(25)\nprint(\"Age:\", 20)",
+          "output": "25\nAge: 20"
+        },
+        {
+          "title": "Comments are notes for humans",
+          "title_hi": "Comments insaanon ke liye notes hain",
+          "text": "A line that starts with `#` is a **comment** (a note that Python ignores). Use comments to explain your code to yourself. Python reads your code from top to bottom, but skips comments.",
+          "text_hi": "`#` se shuru hone wali line ek **comment** hai (ek note jise Python ignore karta hai). Comments se apne code ko khud ke liye samjhao. Python code upar se neeche padhta hai, par comments skip karta hai.",
+          "code": "# This is my first program\nprint(\"Good morning\")",
+          "output": "Good morning"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `print()` do?",
+          "question_hi": "`print()` kya karta hai?",
+          "options": ["Shows something on the screen", "Sends a document to the printer", "Deletes a file", "Saves your work"],
+          "answer": 0,
+          "explain": "`print()` shows text or numbers on the screen. It has nothing to do with a paper printer!",
+          "explain_hi": "`print()` screen pe text ya numbers dikhata hai. Paper wale printer se iska koi lena-dena nahi!",
+          "simpler": "Think of `print()` as Python talking to you. Whatever is in the brackets, Python says it out loud on the screen.",
+          "simpler_hi": "`print()` ko aise socho: Python tumse baat kar raha hai. Brackets mein jo hai, Python woh screen pe bol deta hai.",
+          "hints": ["It's about the screen, not paper.", "print = show."],
+          "hints_hi": ["Yeh screen ke baare mein hai, paper ke nahi.", "print = dikhao."]
+        },
+        {
+          "type": "predict",
+          "code": "print(\"Good night\")",
+          "options": ["Good night", "\"Good night\"", "print(Good night)", "Nothing"],
+          "answer": 0,
+          "explain": "The quotes only tell Python \"this is text\". They are not shown on the screen.",
+          "explain_hi": "Quotes sirf Python ko batate hain ki \"yeh text hai\". Screen pe quotes nahi dikhte.",
+          "simpler": "Quotes are like the packaging around a gift. You see the gift (the text), not the box.",
+          "simpler_hi": "Quotes gift ki packaging jaise hain. Tum gift (text) dekhte ho, dabba nahi.",
+          "hints": ["Are quotes shown on the screen?", "Only the words inside the quotes appear."],
+          "hints_hi": ["Kya quotes screen pe dikhte hain?", "Sirf quotes ke andar ke words dikhte hain."]
+        },
+        {
+          "type": "fill",
+          "question": "Make Python show: I love coffee",
+          "question_hi": "Python se dikhwao: I love coffee",
+          "code": "___(\"I love coffee\")",
+          "options": ["print", "Print", "show", "say"],
+          "answers": ["print"],
+          "explain": "The command is `print`, all small letters. Python cares about capital letters, so `Print` would not work.",
+          "explain_hi": "Command `print` hai, sab chhote letters mein. Python capital letters ka dhyan rakhta hai, isliye `Print` kaam nahi karega.",
+          "simpler": "Python is picky about spelling, like a password. `print` is the only right spelling.",
+          "simpler_hi": "Python spelling mein bahut picky hai, password jaisa. Sirf `print` sahi spelling hai.",
+          "hints": ["It's the command from this lesson.", "All small letters: p-r-i-n-t."],
+          "hints_hi": ["Is lesson wali command.", "Sab chhote letters: p-r-i-n-t."]
+        },
+        {
+          "type": "predict",
+          "code": "# print(\"A\")\nprint(\"B\")",
+          "options": ["B", "A", "A\nB", "# B"],
+          "answer": 0,
+          "explain": "The first line starts with `#`, so it's a comment. Python skips it and only runs `print(\"B\")`.",
+          "explain_hi": "Pehli line `#` se shuru hoti hai, toh woh comment hai. Python use skip karke sirf `print(\"B\")` chalata hai.",
+          "simpler": "`#` is like writing in invisible ink for Python. It can't see that line at all.",
+          "simpler_hi": "`#` Python ke liye invisible ink jaisa hai. Use woh line dikhti hi nahi.",
+          "hints": ["What does # do to a line?", "Comments are skipped."],
+          "hints_hi": ["# line ke saath kya karta hai?", "Comments skip hote hain."]
+        },
+        {
+          "type": "arrange",
+          "question": "Make Python show the shopping list in this order: **Shopping list**, then **milk**, then **bread**.",
+          "question_hi": "Python se shopping list is order mein dikhwao: **Shopping list**, phir **milk**, phir **bread**.",
+          "lines": ["print(\"Shopping list\")", "print(\"milk\")", "print(\"bread\")"],
+          "output": "Shopping list\nmilk\nbread",
+          "explain": "Python runs lines from top to bottom. So the line you want first must be at the top.",
+          "explain_hi": "Python lines upar se neeche chalata hai. Toh jo pehle chahiye woh sabse upar hona chahiye.",
+          "simpler": "Like reading a book: top line first, then the next one down.",
+          "simpler_hi": "Kitaab padhne jaisa: pehle upar wali line, phir neeche wali.",
+          "hints": ["The title comes first.", "Order: Shopping list → milk → bread."],
+          "hints_hi": ["Title sabse pehle aata hai.", "Order: Shopping list → milk → bread."]
+        },
+        {
+          "type": "bug",
+          "question": "This code should show the word **Hello**, but it gives an error. Tap the line with the bug.",
+          "question_hi": "Yeh code **Hello** dikhana chahiye, par error deta hai. Bug wali line pe tap karo.",
+          "lines": ["# Say hello", "print(Hello)"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["print(\"Hello\")", "print Hello", "Print(Hello)"],
+          "fixAnswer": 0,
+          "output": "Hello",
+          "explain": "Text must be inside quotes. Without quotes, Python thinks `Hello` is a name it should know, and gets confused.",
+          "explain_hi": "Text quotes ke andar hona chahiye. Bina quotes ke Python sochta hai `Hello` koi naam hai jo use pata hona chahiye, aur confuse ho jata hai.",
+          "simpler": "Quotes tell Python: \"just show these letters\". Forget them and Python gets lost.",
+          "simpler_hi": "Quotes Python ko bolte hain: \"bas yeh letters dikha do\". Quotes bhoole toh Python kho jata hai.",
+          "hints": ["Line 1 is a comment, so it's fine.", "Text needs quotes around it."],
+          "hints_hi": ["Line 1 comment hai, woh theek hai.", "Text ke around quotes chahiye."]
+        },
+        {
+          "type": "code",
+          "question": "Your turn to write real code! Make Python show exactly: **I am learning Python!**",
+          "question_hi": "Ab tum asli code likho! Python se exactly yeh dikhwao: **I am learning Python!**",
+          "starter": "# Write your code below\n",
+          "solution": "# Write your code below\nprint(\"I am learning Python!\")",
+          "tests": { "output": "I am learning Python!" },
+          "explain": "`print(\"I am learning Python!\")` shows the text. Spelling and the ! must match exactly.",
+          "explain_hi": "`print(\"I am learning Python!\")` text dikhata hai. Spelling aur ! bilkul same hone chahiye.",
+          "simpler": "Write print, then brackets, then your text inside quotes. Like: print(\"...\")",
+          "simpler_hi": "print likho, phir brackets, phir quotes ke andar apna text. Aise: print(\"...\")",
+          "hints": ["Start with print( and end with ).", "Put the sentence inside quotes: \"I am learning Python!\""],
+          "hints_hi": ["print( se shuru karo aur ) pe khatam.", "Sentence quotes mein rakho: \"I am learning Python!\""]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🛒 You're going to the supermarket. Write a tiny program: a **comment** on top that says what it does, then show these 3 lines: **Shopping list**, **eggs**, **apples**.",
+        "intro_hi": "🛒 Tum supermarket ja rahe ho. Ek chhota program likho: upar ek **comment** jo bataye program kya karta hai, phir yeh 3 lines dikhao: **Shopping list**, **eggs**, **apples**.",
+        "starter": "",
+        "solution": "# My shopping list\nprint(\"Shopping list\")\nprint(\"eggs\")\nprint(\"apples\")",
+        "tests": {
+          "output": "Shopping list\neggs\napples",
+          "mustContain": [{ "text": "#", "msg": "Add a comment line that starts with #.", "msg_hi": "# se shuru hone wali comment line add karo." }]
+        },
+        "explain": "One `print()` per line, in order, plus a comment starting with `#` on top.",
+        "explain_hi": "Har line ke liye ek `print()`, sahi order mein, aur upar `#` wala comment.",
+        "simpler": "Line 1: # your note. Lines 2–4: one print for each word.",
+        "simpler_hi": "Line 1: # tumhara note. Lines 2–4: har word ke liye ek print.",
+        "hints": ["First line: # My shopping list", "Then three print lines, one for each item."],
+        "hints_hi": ["Pehli line: # My shopping list", "Phir teen print lines, har item ke liye ek."]
+      },
+      "recap": [
+        "`print()` shows things on the screen. Text goes in quotes, numbers don't need them.",
+        "A comma inside `print()` shows several things on one line.",
+        "Lines starting with `#` are comments: notes that Python ignores."
+      ],
+      "recap_hi": [
+        "`print()` screen pe cheezein dikhata hai. Text quotes mein, numbers bina quotes.",
+        "`print()` mein comma se ek line mein kai cheezein dikhti hain.",
+        "`#` wali lines comments hain: notes jinhe Python ignore karta hai."
+      ]
+    },
+    {
+      "id": "py-variables",
+      "title": "Variables",
+      "minutes": 4,
+      "hook": {
+        "emoji": "📦",
+        "title": "Why do we need variables?",
+        "title_hi": "Variables kyun chahiye?",
+        "text": "You open a food delivery app. It remembers your name, your address and what's in your basket. How? It keeps each piece of information in a labelled box. In Python, that box is called a **variable**. Let's make some!",
+        "text_hi": "Tum food delivery app kholte ho. Use tumhara naam, address aur basket yaad rehta hai. Kaise? Har information ek label wale dabbe mein rakhi hoti hai. Python mein us dabbe ko **variable** kehte hain. Chalo banate hain!"
+      },
+      "learn": [
+        {
+          "title": "A variable is a labelled box",
+          "title_hi": "Variable ek label wala dabba hai",
+          "text": "A **variable** (a box with a name on it) keeps a piece of information for later. Think of a jar in your kitchen with the label \"sugar\". The label is the **name**, and what's inside is the **value**.",
+          "text_hi": "**Variable** (naam wala ek dabba) information ko baad ke liye rakhta hai. Kitchen ke \"sugar\" label wale jar ko socho. Label uska **naam** hai, aur andar jo hai woh **value** hai.",
+          "visual": { "type": "box", "name": "sugar", "value": "500" }
+        },
+        {
+          "title": "Make a box with =",
+          "title_hi": "= se dabba banao",
+          "text": "Write the name, then `=`, then the value. Here `=` means \"put this value into the box\", not \"equals\" like in maths. Text needs quotes, numbers don't.",
+          "text_hi": "Pehle naam likho, phir `=`, phir value. Yahan `=` ka matlab hai \"yeh value dabbe mein daalo\", maths wala \"equals\" nahi. Text ko quotes chahiye, numbers ko nahi.",
+          "code": "coffee_price = 3\ncafe_name = \"Bean Bar\""
+        },
+        {
+          "title": "Look inside with print()",
+          "title_hi": "print() se andar dekho",
+          "text": "Put the box name inside `print()`, with **no quotes**, to see its value. With quotes, Python shows the word itself, not what's inside the box. Names can't have spaces, so we use `_` instead.",
+          "text_hi": "Dabbe ka naam `print()` mein **bina quotes** ke likho, toh value dikhegi. Quotes ke saath Python sirf woh word dikhata hai, dabbe ke andar ki cheez nahi. Naam mein space nahi ho sakta, isliye `_` use karte hain.",
+          "code": "coffee_price = 3\nprint(coffee_price)\nprint(\"coffee_price\")",
+          "output": "3\ncoffee_price"
+        },
+        {
+          "title": "Boxes can change",
+          "title_hi": "Dabbe badal sakte hain",
+          "text": "You can put a new value into the same box. The old value is thrown away. Python always uses the **newest** value.",
+          "text_hi": "Same dabbe mein nayi value daal sakte ho. Purani value fenk di jaati hai. Python hamesha **sabse nayi** value use karta hai.",
+          "code": "battery = 80\nbattery = 75\nprint(battery)",
+          "output": "75"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What is a variable?",
+          "question_hi": "Variable kya hai?",
+          "options": ["A box with a name that stores a value", "A type of computer", "A maths problem you must solve", "A button on the keyboard"],
+          "answer": 0,
+          "explain": "A variable is a named box. You put a value in it and use it later by its name.",
+          "explain_hi": "Variable ek naam wala dabba hai. Usme value daalo aur baad mein naam se use karo.",
+          "simpler": "Imagine a shoebox with a sticky note that says \"shoes\". The sticky note is the name. The shoes inside are the value. That's a variable!",
+          "simpler_hi": "Ek shoebox socho jis pe sticky note hai \"shoes\". Sticky note naam hai. Andar ke shoes value hain. Yahi variable hai!",
+          "hints": ["Think of the sugar jar.", "It has a name and stores something."],
+          "hints_hi": ["Sugar wale jar ko socho.", "Iska naam hota hai aur yeh kuch store karta hai."]
+        },
+        {
+          "type": "match",
+          "question": "Tap a word on the left, then tap what it means on the right.",
+          "question_hi": "Left mein word pe tap karo, phir right mein uska matlab.",
+          "pairs": [
+            ["variable", "a named box for a value"],
+            ["=", "puts a value into the box"],
+            ["print()", "shows something on screen"],
+            ["\"Bean Bar\"", "text (it needs quotes)"]
+          ],
+          "explain": "These four ideas are the whole lesson so far!",
+          "explain_hi": "Yeh chaar ideas abhi tak ka poora lesson hain!",
+          "simpler": "Variable = box. `=` = put in. `print()` = show me. Quotes = text.",
+          "simpler_hi": "Variable = dabba. `=` = andar daalo. `print()` = dikhao. Quotes = text.",
+          "hints": ["`=` is the \"put in\" sign.", "Quotes always mean text."],
+          "hints_hi": ["`=` \"andar daalo\" wala sign hai.", "Quotes ka matlab hamesha text."]
+        },
+        {
+          "type": "fill",
+          "question": "Put the number 3 into a box called `coffee_price`.",
+          "question_hi": "Number 3 ko `coffee_price` naam ke dabbe mein daalo.",
+          "code": "coffee_price ___ 3",
+          "options": ["=", "print", ":", "+"],
+          "answers": ["="],
+          "explain": "The `=` sign puts the value on the right (3) into the box on the left (`coffee_price`).",
+          "explain_hi": "`=` sign right wali value (3) ko left wale dabbe (`coffee_price`) mein daalta hai.",
+          "simpler": "Think of `=` as an arrow pointing left: coffee_price ← 3. The 3 goes into the box.",
+          "simpler_hi": "`=` ko left ki taraf arrow socho: coffee_price ← 3. 3 dabbe mein chala gaya.",
+          "hints": ["Which sign means \"put into the box\"?", "It's the equals sign."],
+          "hints_hi": ["Kaunsa sign \"dabbe mein daalo\" matlab hai?", "Equals sign."]
+        },
+        {
+          "type": "predict",
+          "code": "pocket_money = 20\nprint(pocket_money)",
+          "options": ["20", "pocket_money", "print(20)", "Nothing"],
+          "answer": 0,
+          "explain": "`print(pocket_money)` has no quotes, so Python looks inside the box and shows what's there: 20.",
+          "explain_hi": "`print(pocket_money)` mein quotes nahi hain, toh Python dabbe ke andar dekhta hai aur 20 dikhata hai.",
+          "simpler": "No quotes means \"open the box and show me what's inside\". The box holds 20, so you see 20.",
+          "simpler_hi": "Bina quotes = \"dabba kholo aur andar ka dikhao\". Dabbe mein 20 hai, toh 20 dikhega.",
+          "hints": ["Are there quotes around pocket_money?", "No quotes → show the value inside."],
+          "hints_hi": ["Kya pocket_money ke around quotes hain?", "Bina quotes → andar ki value dikhao."]
+        },
+        {
+          "type": "code",
+          "question": "Make a box called `city` that holds the text **\"Paris\"**. Then show what's inside.",
+          "question_hi": "`city` naam ka dabba banao jisme text **\"Paris\"** ho. Phir andar ka dikhao.",
+          "starter": "",
+          "solution": "city = \"Paris\"\nprint(city)",
+          "tests": {
+            "output": "Paris",
+            "asserts": [{ "code": "city == 'Paris'", "msg": "The box `city` should hold \"Paris\".", "msg_hi": "`city` dabbe mein \"Paris\" hona chahiye." }]
+          },
+          "explain": "`city = \"Paris\"` fills the box. `print(city)` with no quotes shows Paris.",
+          "explain_hi": "`city = \"Paris\"` dabba bharta hai. `print(city)` bina quotes ke Paris dikhata hai.",
+          "simpler": "Step 1: name = value. Step 2: print(name).",
+          "simpler_hi": "Step 1: naam = value. Step 2: print(naam).",
+          "hints": ["Line 1: city = \"Paris\"", "Line 2: print the box name, without quotes."],
+          "hints_hi": ["Line 1: city = \"Paris\"", "Line 2: dabbe ka naam print karo, bina quotes."]
+        },
+        {
+          "type": "predict",
+          "code": "temperature = 18\ntemperature = 22\nprint(temperature)",
+          "options": ["18", "22", "18 22", "40"],
+          "answer": 1,
+          "explain": "The box first holds 18. Then 22 replaces it. `print` shows the newest value: 22.",
+          "explain_hi": "Pehle dabbe mein 18 hai. Phir 22 uski jagah le leta hai. `print` sabse nayi value dikhata hai: 22.",
+          "simpler": "It's like a whiteboard. You write 18, wipe it, then write 22. When you look at it, you see 22.",
+          "simpler_hi": "Whiteboard jaisa hai. 18 likha, mitaya, phir 22 likha. Dekhoge toh 22 dikhega.",
+          "hints": ["Which value was put in last?", "The newest value wins."],
+          "hints_hi": ["Sabse last mein kaunsi value daali?", "Sabse nayi value jeet-ti hai."]
+        },
+        {
+          "type": "arrange",
+          "question": "Your phone battery starts at 90, then drops to 70. Put the lines in order to show the battery **now**.",
+          "question_hi": "Phone ki battery 90 se shuru hui, phir 70 ho gayi. Lines ko order mein lagao taaki battery **abhi** kitni hai woh dikhe.",
+          "lines": ["battery = 90", "battery = 70", "print(battery)"],
+          "output": "70",
+          "explain": "First the box gets 90. Then 70 replaces it. Last, we print it, so we see 70.",
+          "explain_hi": "Pehle dabbe mein 90. Phir 70 uski jagah. Aakhir mein print, toh 70 dikhega.",
+          "simpler": "Code is like a recipe: step 1, then step 2, then step 3. If you print too early, you see an old value.",
+          "simpler_hi": "Code recipe jaisa hai: step 1, phir 2, phir 3. Jaldi print kiya toh purani value dikhegi.",
+          "hints": ["The story starts at 90.", "print comes last."],
+          "hints_hi": ["Kahani 90 se shuru hoti hai.", "print sabse last mein."]
+        },
+        {
+          "type": "bug",
+          "question": "This code should show **50**, but it shows the word `score` instead. Tap the line with the bug.",
+          "question_hi": "Yeh code **50** dikhana chahiye, par word `score` dikha raha hai. Bug wali line pe tap karo.",
+          "lines": ["score = 50", "print(\"score\")"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["print(score)", "print(\"score 50\")", "score = print"],
+          "fixAnswer": 0,
+          "output": "50",
+          "explain": "With quotes, Python prints the word \"score\" itself. Without quotes, it opens the box and prints 50.",
+          "explain_hi": "Quotes ke saath Python word \"score\" print karta hai. Bina quotes ke dabba kholke 50 print karta hai.",
+          "simpler": "Quotes are like reading the label out loud. No quotes means \"look inside the box\".",
+          "simpler_hi": "Quotes = label zor se padhna. Bina quotes = \"dabbe ke andar dekho\".",
+          "hints": ["Line 1 is fine.", "Remove the quotes to see inside the box."],
+          "hints_hi": ["Line 1 theek hai.", "Dabbe ke andar dekhne ke liye quotes hatao."]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🧁 You sell muffins at a school bake sale. A muffin costs 2 euros. They sell so fast that you raise the price to 3 euros. Make a box `muffin_price` with 2, change it to 3, then show the **new** price.",
+        "intro_hi": "🧁 Tum school bake sale mein muffins bech rahe ho. Ek muffin 2 euro ka hai. Itni jaldi bik rahe hain ki price 3 euro kar diya. `muffin_price` dabba 2 se banao, 3 mein badlo, phir **nayi** price dikhao.",
+        "starter": "# 1. make the box with 2\n# 2. change it to 3\n# 3. show it\n",
+        "solution": "muffin_price = 2\nmuffin_price = 3\nprint(muffin_price)",
+        "tests": {
+          "output": "3",
+          "asserts": [{ "code": "muffin_price == 3", "msg": "At the end, `muffin_price` should hold 3.", "msg_hi": "Aakhir mein `muffin_price` mein 3 hona chahiye." }]
+        },
+        "explain": "Line 1 puts 2 in the box. Line 2 replaces it with 3. Line 3, `print(muffin_price)` with no quotes, shows 3.",
+        "explain_hi": "Line 1 dabbe mein 2 daalti hai. Line 2 use 3 se badalti hai. Line 3, `print(muffin_price)` bina quotes, 3 dikhati hai.",
+        "simpler": "Fill the box with 2, swap it for 3, then look inside. No quotes when you look inside!",
+        "simpler_hi": "Dabbe mein 2 daalo, 3 se badlo, phir andar dekho. Andar dekhte waqt quotes nahi!",
+        "hints": ["You need 3 lines: two with = and one with print.", "muffin_price = 2, then muffin_price = 3, then print(muffin_price)"],
+        "hints_hi": ["3 lines chahiye: do = wali, ek print wali.", "muffin_price = 2, phir muffin_price = 3, phir print(muffin_price)"]
+      },
+      "recap": [
+        "A **variable** is a named box that stores a value.",
+        "`=` puts a value into the box. The newest value always wins.",
+        "`print(name)` shows what's inside. No quotes around the box name!"
+      ],
+      "recap_hi": [
+        "**Variable** ek naam wala dabba hai jisme value store hoti hai.",
+        "`=` dabbe mein value daalta hai. Sabse nayi value hamesha jeet-ti hai.",
+        "`print(naam)` andar ki value dikhata hai. Dabbe ke naam pe quotes nahi!"
+      ]
+    },
+    {
+      "id": "py-types",
+      "title": "Data types",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🧩",
+        "title": "Not all values are the same",
+        "title_hi": "Saari values ek jaisi nahi hoti",
+        "text": "Your phone shows your battery as a number, your name as text, and Wi-Fi as on or off. Python also sorts values into **types**. Knowing the type tells you what you can do with a value.",
+        "text_hi": "Phone battery ko number, naam ko text, aur Wi-Fi ko on ya off dikhata hai. Python bhi values ko **types** mein baant-ta hai. Type pata ho toh samajh aata hai ki value ke saath kya kar sakte ho."
+      },
+      "learn": [
+        {
+          "title": "Numbers: int and float",
+          "title_hi": "Numbers: int aur float",
+          "text": "An **int** (integer) is a whole number, like 7 or 2026. A **float** is a number with a decimal point, like 3.5 or 0.99. Even 3.0 is a float, because it has a point.",
+          "text_hi": "**int** (integer) poora number hota hai, jaise 7 ya 2026. **float** decimal point wala number hai, jaise 3.5 ya 0.99. 3.0 bhi float hai, kyunki usme point hai.",
+          "code": "apples = 7\nprice = 3.5"
+        },
+        {
+          "title": "Text: str",
+          "title_hi": "Text: str",
+          "text": "A **str** (string, which means text) is anything inside quotes. `\"5\"` with quotes is text, not a number. You can use \"double\" or 'single' quotes.",
+          "text_hi": "**str** (string, yaani text) quotes ke andar ki koi bhi cheez hai. `\"5\"` quotes ke saath text hai, number nahi. \"Double\" ya 'single' dono quotes chalte hain.",
+          "code": "name = \"Sara\"\nzip_code = \"6211\""
+        },
+        {
+          "title": "Yes or no: bool",
+          "title_hi": "Haan ya na: bool",
+          "text": "A **bool** (boolean) has only two values: `True` or `False`. Write them with a capital first letter and **no quotes**. They're like a light switch: on or off.",
+          "text_hi": "**bool** (boolean) ki sirf do values hoti hain: `True` ya `False`. Pehla letter capital aur **bina quotes**. Light switch jaisa: on ya off.",
+          "code": "wifi_on = True\nis_raining = False"
+        },
+        {
+          "title": "Ask Python with type()",
+          "title_hi": "type() se Python se poocho",
+          "text": "`type()` tells you the type of any value. Wrap it in `print()` to see the answer.",
+          "text_hi": "`type()` kisi bhi value ka type batata hai. Jawab dekhne ke liye use `print()` mein rakho.",
+          "code": "print(type(7))\nprint(type(3.5))\nprint(type(\"hi\"))\nprint(type(True))",
+          "output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>"
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match each type with an example.",
+          "question_hi": "Har type ko uske example se milao.",
+          "pairs": [
+            ["int", "42"],
+            ["float", "9.99"],
+            ["str", "\"hello\""],
+            ["bool", "True"]
+          ],
+          "explain": "int = whole number, float = decimal number, str = text in quotes, bool = True/False.",
+          "explain_hi": "int = poora number, float = decimal number, str = quotes mein text, bool = True/False.",
+          "simpler": "Look for clues: a point → float. Quotes → str. True/False → bool. Plain whole number → int.",
+          "simpler_hi": "Clues dekho: point → float. Quotes → str. True/False → bool. Simple poora number → int.",
+          "hints": ["Quotes mean text.", "A decimal point means float."],
+          "hints_hi": ["Quotes matlab text.", "Decimal point matlab float."]
+        },
+        {
+          "type": "mcq",
+          "question": "Which value is a **float**?",
+          "question_hi": "Kaunsi value **float** hai?",
+          "options": ["4.0", "4", "\"4\"", "True"],
+          "answer": 0,
+          "explain": "`4.0` has a decimal point, so it's a float. `4` is an int, and `\"4\"` is text.",
+          "explain_hi": "`4.0` mein decimal point hai, toh float. `4` int hai, aur `\"4\"` text hai.",
+          "simpler": "Float = has a dot. Only 4.0 has a dot.",
+          "simpler_hi": "Float = dot wala. Sirf 4.0 mein dot hai.",
+          "hints": ["Look for a decimal point.", "Quotes would make it text."],
+          "hints_hi": ["Decimal point dhoondho.", "Quotes hote toh text hota."]
+        },
+        {
+          "type": "predict",
+          "code": "x = \"25\"\nprint(type(x))",
+          "options": ["<class 'str'>", "<class 'int'>", "<class 'float'>", "25"],
+          "answer": 0,
+          "explain": "\"25\" is inside quotes, so it's text (str), even though it looks like a number.",
+          "explain_hi": "\"25\" quotes mein hai, toh text (str) hai, chahe number jaisa dikhe.",
+          "simpler": "Quotes turn anything into text. \"25\" is just the characters 2 and 5.",
+          "simpler_hi": "Quotes kisi bhi cheez ko text bana dete hain. \"25\" bas 2 aur 5 characters hain.",
+          "hints": ["Look carefully at the first line.", "There are quotes around 25."],
+          "hints_hi": ["Pehli line dhyan se dekho.", "25 ke around quotes hain."]
+        },
+        {
+          "type": "fill",
+          "question": "The shop is open. Store that as a yes/no value.",
+          "question_hi": "Shop khula hai. Ise haan/na value ke roop mein store karo.",
+          "code": "shop_open = ___",
+          "options": ["True", "true", "\"True\"", "yes"],
+          "answers": ["True"],
+          "explain": "A bool is written `True` with a capital T and no quotes.",
+          "explain_hi": "Bool `True` likha jaata hai: capital T aur bina quotes.",
+          "simpler": "Python only understands True exactly like that: capital T, no quotes.",
+          "simpler_hi": "Python sirf aise samajhta hai: True, capital T, bina quotes.",
+          "hints": ["Capital letters matter.", "No quotes, capital T."],
+          "hints_hi": ["Capital letters matter karte hain.", "Bina quotes, capital T."]
+        },
+        {
+          "type": "bug",
+          "question": "This code crashes. Tap the line with the bug.",
+          "question_hi": "Yeh code crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["is_raining = true", "print(is_raining)"],
+          "bugLine": 0,
+          "fixQuestion": "How do we fix line 1?",
+          "fixQuestion_hi": "Line 1 kaise theek karein?",
+          "fixOptions": ["is_raining = True", "is_raining = \"true\"", "is_raining = TRUE"],
+          "fixAnswer": 0,
+          "output": "True",
+          "explain": "Python only knows `True` with a capital T. Small `true` is an unknown name to Python.",
+          "explain_hi": "Python sirf capital T wala `True` jaanta hai. Chhota `true` Python ke liye anjaan naam hai.",
+          "simpler": "True and False are special words. They must start with a capital letter.",
+          "simpler_hi": "True aur False special words hain. Capital letter se shuru hone chahiye.",
+          "hints": ["Look at how true is written.", "It needs a capital T."],
+          "hints_hi": ["true kaise likha hai dekho.", "Capital T chahiye."]
+        },
+        {
+          "type": "mcq",
+          "question": "`zip_code = \"6211\"`. What type is `zip_code`?",
+          "question_hi": "`zip_code = \"6211\"`. `zip_code` ka type kya hai?",
+          "options": ["str (text)", "int (whole number)", "float (decimal number)", "bool (True/False)"],
+          "answer": 0,
+          "explain": "The value is inside quotes, so it's text. That's fine for zip codes: we never do maths with them.",
+          "explain_hi": "Value quotes mein hai, toh text hai. Zip code ke liye yeh theek hai: unke saath maths nahi karte.",
+          "simpler": "Quotes = text. Always.",
+          "simpler_hi": "Quotes = text. Hamesha.",
+          "hints": ["Check for quotes.", "Quotes always mean str."],
+          "hints_hi": ["Quotes check karo.", "Quotes matlab hamesha str."]
+        },
+        {
+          "type": "code",
+          "question": "Make four boxes: `age` = 20 (int), `height` = 1.65 (float), `name` = any name in quotes (str), and `likes_coffee` = True (bool).",
+          "question_hi": "Chaar dabbe banao: `age` = 20 (int), `height` = 1.65 (float), `name` = koi bhi naam quotes mein (str), aur `likes_coffee` = True (bool).",
+          "starter": "age = \n",
+          "solution": "age = 20\nheight = 1.65\nname = \"Sara\"\nlikes_coffee = True",
+          "tests": {
+            "asserts": [
+              { "code": "age == 20 and type(age) == int", "msg": "`age` should be the whole number 20.", "msg_hi": "`age` poora number 20 hona chahiye." },
+              { "code": "height == 1.65", "msg": "`height` should be 1.65.", "msg_hi": "`height` 1.65 hona chahiye." },
+              { "code": "type(name) == str and len(name) > 0", "msg": "`name` should be text in quotes.", "msg_hi": "`name` quotes mein text hona chahiye." },
+              { "code": "likes_coffee is True", "msg": "`likes_coffee` should be True (capital T, no quotes).", "msg_hi": "`likes_coffee` True hona chahiye (capital T, bina quotes)." }
+            ]
+          },
+          "explain": "Numbers without quotes, text with quotes, and True with a capital T.",
+          "explain_hi": "Numbers bina quotes, text quotes ke saath, aur True capital T se.",
+          "simpler": "Four lines, each: name = value. Only the name value gets quotes.",
+          "simpler_hi": "Chaar lines, har ek: naam = value. Sirf name wali value ko quotes.",
+          "hints": ["One box per line, like age = 20", "name = \"Sara\" and likes_coffee = True"],
+          "hints_hi": ["Har line mein ek dabba, jaise age = 20", "name = \"Sara\" aur likes_coffee = True"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📱 Describe your phone in code. Make `brand` (text), `battery` = 85 (int), `screen_size` = 6.1 (float), `is_charging` = False (bool). Then print the type of `screen_size`.",
+        "intro_hi": "📱 Apne phone ko code mein describe karo. `brand` (text), `battery` = 85 (int), `screen_size` = 6.1 (float), `is_charging` = False (bool) banao. Phir `screen_size` ka type print karo.",
+        "starter": "brand = \"\"\n",
+        "solution": "brand = \"Nokia\"\nbattery = 85\nscreen_size = 6.1\nis_charging = False\nprint(type(screen_size))",
+        "tests": {
+          "output": "<class 'float'>",
+          "asserts": [
+            { "code": "type(brand) == str and len(brand) > 0", "msg": "`brand` should be some text in quotes.", "msg_hi": "`brand` quotes mein koi text hona chahiye." },
+            { "code": "battery == 85 and type(battery) == int", "msg": "`battery` should be 85.", "msg_hi": "`battery` 85 hona chahiye." },
+            { "code": "screen_size == 6.1", "msg": "`screen_size` should be 6.1.", "msg_hi": "`screen_size` 6.1 hona chahiye." },
+            { "code": "is_charging is False", "msg": "`is_charging` should be False.", "msg_hi": "`is_charging` False hona chahiye." }
+          ]
+        },
+        "explain": "Four boxes, then `print(type(screen_size))` shows `<class 'float'>`.",
+        "explain_hi": "Chaar dabbe, phir `print(type(screen_size))` dikhata hai `<class 'float'>`.",
+        "simpler": "Make the boxes like before. The last line asks Python: what type is screen_size?",
+        "simpler_hi": "Pehle jaise dabbe banao. Last line Python se poochti hai: screen_size ka type kya hai?",
+        "hints": ["is_charging = False (capital F, no quotes).", "Last line: print(type(screen_size))"],
+        "hints_hi": ["is_charging = False (capital F, bina quotes).", "Last line: print(type(screen_size))"]
+      },
+      "recap": [
+        "**int** = whole number, **float** = number with a decimal point.",
+        "**str** = text in quotes. `\"5\"` is text, not a number!",
+        "**bool** = `True` or `False`. `type()` tells you a value's type."
+      ],
+      "recap_hi": [
+        "**int** = poora number, **float** = decimal point wala number.",
+        "**str** = quotes mein text. `\"5\"` text hai, number nahi!",
+        "**bool** = `True` ya `False`. `type()` value ka type batata hai."
+      ]
+    },
+    {
+      "id": "py-math",
+      "title": "Math operators",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🧮",
+        "title": "Python is a super calculator",
+        "title_hi": "Python ek super calculator hai",
+        "text": "Splitting rent with flatmates, adding up groceries, sharing pizza fairly… Every day has little sums. Python does them instantly, and never makes a mistake.",
+        "text_hi": "Flatmates ke saath rent baantna, groceries jodna, pizza barabar baantna… Har din chhote-chhote hisaab hote hain. Python unhe turant karta hai, bina galti ke."
+      },
+      "learn": [
+        {
+          "title": "The 4 basic signs",
+          "title_hi": "4 basic signs",
+          "text": "Use `+` to add, `-` to subtract, `*` to multiply and `/` to divide. Note: multiply is a star `*`, not an x.",
+          "text_hi": "`+` jodne ke liye, `-` ghatane ke liye, `*` multiply ke liye aur `/` divide ke liye. Dhyan do: multiply star `*` hai, x nahi.",
+          "code": "print(5 + 3)\nprint(10 - 4)\nprint(6 * 2)",
+          "output": "8\n6\n12"
+        },
+        {
+          "title": "Dividing gives a float",
+          "title_hi": "Divide karne se float milta hai",
+          "text": "`/` always gives a float, even when the answer is whole. So `10 / 2` gives `5.0`, not `5`.",
+          "text_hi": "`/` hamesha float deta hai, chahe jawab poora ho. Toh `10 / 2` ka jawab `5.0` hai, `5` nahi.",
+          "code": "print(10 / 2)\nprint(7 / 2)",
+          "output": "5.0\n3.5"
+        },
+        {
+          "title": "Sharing pizza: // and %",
+          "title_hi": "Pizza baantna: // aur %",
+          "text": "`//` divides and keeps only the whole part: 7 slices for 2 people is 3 each. `%` gives what's **left over**: 1 slice remains. That leftover is called the **remainder**.",
+          "text_hi": "`//` divide karke sirf poora hissa rakhta hai: 7 slices 2 logon mein = 3-3. `%` **bacha hua** batata hai: 1 slice bachi. Use **remainder** kehte hain.",
+          "code": "print(7 // 2)\nprint(7 % 2)",
+          "output": "3\n1"
+        },
+        {
+          "title": "Maths with boxes",
+          "title_hi": "Dabbon ke saath maths",
+          "text": "You can do maths with variables and save the answer in a new box. Like in school maths, `*` and `/` happen before `+` and `-`. Use brackets `( )` to make something happen first.",
+          "text_hi": "Variables ke saath maths karke jawab naye dabbe mein rakh sakte ho. School maths jaisa, `*` aur `/` pehle hote hain, `+` aur `-` baad mein. Kuch pehle karwana ho toh brackets `( )` lagao.",
+          "code": "price = 4\nquantity = 3\ntotal = price * quantity\nprint(total)\nprint((2 + 3) * 2)",
+          "output": "12\n10"
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match each sign with what it does.",
+          "question_hi": "Har sign ko uske kaam se milao.",
+          "pairs": [
+            ["*", "multiply"],
+            ["/", "divide (gives a float)"],
+            ["//", "divide, keep whole part"],
+            ["%", "remainder (left over)"]
+          ],
+          "explain": "`*` multiplies, `/` divides, `//` keeps the whole part and `%` gives the leftover.",
+          "explain_hi": "`*` multiply, `/` divide, `//` poora hissa, `%` bacha hua.",
+          "simpler": "Think of sharing pizza slices: `//` = slices each person gets, `%` = slices left in the box.",
+          "simpler_hi": "Pizza slices socho: `//` = har insaan ko kitni, `%` = dabbe mein kitni bachi.",
+          "hints": ["Multiply is the star.", "% is about what's left over."],
+          "hints_hi": ["Multiply star hai.", "% bache hue ke baare mein hai."]
+        },
+        {
+          "type": "predict",
+          "code": "print(12 / 4)",
+          "options": ["3.0", "3", "4", "0"],
+          "answer": 0,
+          "explain": "`/` always gives a float, so the answer is 3.0, not 3.",
+          "explain_hi": "`/` hamesha float deta hai, toh jawab 3.0 hai, 3 nahi.",
+          "simpler": "Single slash = always a decimal answer, even if it ends in .0",
+          "simpler_hi": "Single slash = hamesha decimal jawab, chahe .0 pe khatam ho.",
+          "hints": ["12 divided by 4 is 3…", "…but / always adds a decimal point."],
+          "hints_hi": ["12 ko 4 se divide = 3…", "…par / hamesha decimal point lagata hai."]
+        },
+        {
+          "type": "predict",
+          "code": "print(10 % 3)",
+          "options": ["1", "3", "3.33", "0"],
+          "answer": 0,
+          "explain": "10 sweets for 3 kids: each gets 3 (that's 9), and **1** is left over. `%` gives that 1.",
+          "explain_hi": "10 toffees 3 bachchon mein: har ek ko 3 (yaani 9), aur **1** bachi. `%` wahi 1 deta hai.",
+          "simpler": "% asks: after sharing fairly, how many are left?",
+          "simpler_hi": "% poochta hai: barabar baantne ke baad kitne bache?",
+          "hints": ["3 goes into 10 three times = 9.", "10 − 9 = ?"],
+          "hints_hi": ["3, 10 mein teen baar = 9.", "10 − 9 = ?"]
+        },
+        {
+          "type": "fill",
+          "question": "Calculate the total cost: price times quantity.",
+          "question_hi": "Total cost nikalo: price guna quantity.",
+          "code": "price = 2\nquantity = 5\ntotal = price ___ quantity\nprint(total)",
+          "options": ["*", "x", "+", "%"],
+          "answers": ["*"],
+          "output": "10",
+          "explain": "Multiply uses the star `*`. `x` would be a name, not a sign.",
+          "explain_hi": "Multiply star `*` se hota hai. `x` naam hota, sign nahi.",
+          "simpler": "In Python, times = *",
+          "simpler_hi": "Python mein guna = *",
+          "hints": ["You need to multiply.", "The star sign."],
+          "hints_hi": ["Multiply karna hai.", "Star sign."]
+        },
+        {
+          "type": "predict",
+          "code": "print(2 + 3 * 4)",
+          "options": ["14", "20", "24", "9"],
+          "answer": 0,
+          "explain": "`*` happens first: 3 * 4 = 12. Then 2 + 12 = 14.",
+          "explain_hi": "`*` pehle hota hai: 3 * 4 = 12. Phir 2 + 12 = 14.",
+          "simpler": "Multiply jumps the queue! Do 3 * 4 first, then add 2.",
+          "simpler_hi": "Multiply line tod ke aage aata hai! Pehle 3 * 4, phir 2 jodo.",
+          "hints": ["Which happens first, + or *?", "3 * 4 = 12, then add 2."],
+          "hints_hi": ["Pehle kya, + ya *?", "3 * 4 = 12, phir 2 jodo."]
+        },
+        {
+          "type": "bug",
+          "question": "This should give the average of 4 and 8 (which is 6.0), but it gives 8.0. Tap the buggy line.",
+          "question_hi": "Yeh 4 aur 8 ka average (6.0) dena chahiye, par 8.0 deta hai. Bug wali line pe tap karo.",
+          "lines": ["a = 4", "b = 8", "average = a + b / 2", "print(average)"],
+          "bugLine": 2,
+          "fixQuestion": "How do we fix line 3?",
+          "fixQuestion_hi": "Line 3 kaise theek karein?",
+          "fixOptions": ["average = (a + b) / 2", "average = a + (b / 2)", "average = a + b // 2"],
+          "fixAnswer": 0,
+          "output": "6.0",
+          "explain": "Without brackets, Python does `b / 2` first. Brackets make it add first, then divide.",
+          "explain_hi": "Brackets ke bina Python pehle `b / 2` karta hai. Brackets se pehle jod hota hai, phir divide.",
+          "simpler": "Average = add them up FIRST, then divide. Brackets say \"do me first\".",
+          "simpler_hi": "Average = PEHLE jodo, phir divide. Brackets kehte hain \"mujhe pehle karo\".",
+          "hints": ["Division happens before addition.", "Put brackets around a + b."],
+          "hints_hi": ["Division jod se pehle hota hai.", "a + b ke around brackets lagao."]
+        },
+        {
+          "type": "code",
+          "question": "🍕 3 pizzas, 8 slices each, shared by 4 friends. Make `total_slices` (3 * 8), `each` (slices per friend, use `//`) and `left` (leftover, use `%`). Print `each`.",
+          "question_hi": "🍕 3 pizza, har ek mein 8 slices, 4 dost. `total_slices` (3 * 8), `each` (har dost ko kitni, `//` use karo) aur `left` (bachi hui, `%` use karo) banao. `each` print karo.",
+          "starter": "total_slices = \n",
+          "solution": "total_slices = 3 * 8\neach = total_slices // 4\nleft = total_slices % 4\nprint(each)",
+          "tests": {
+            "output": "6",
+            "asserts": [
+              { "code": "total_slices == 24", "msg": "`total_slices` should be 3 * 8 = 24.", "msg_hi": "`total_slices` 3 * 8 = 24 hona chahiye." },
+              { "code": "each == 6", "msg": "`each` should be 24 // 4 = 6.", "msg_hi": "`each` 24 // 4 = 6 hona chahiye." },
+              { "code": "left == 0", "msg": "`left` should be 24 % 4 = 0.", "msg_hi": "`left` 24 % 4 = 0 hona chahiye." }
+            ]
+          },
+          "explain": "24 slices // 4 friends = 6 each, and 24 % 4 = 0 left over. Nobody fights!",
+          "explain_hi": "24 slices // 4 dost = 6-6, aur 24 % 4 = 0 bachi. Koi jhagda nahi!",
+          "simpler": "Three lines of maths, then print(each).",
+          "simpler_hi": "Maths ki teen lines, phir print(each).",
+          "hints": ["each = total_slices // 4", "left = total_slices % 4, then print(each)"],
+          "hints_hi": ["each = total_slices // 4", "left = total_slices % 4, phir print(each)"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🏠 Your flat costs 900 euros a month, and you share it with 2 flatmates (3 people in total). Make `rent` = 900, calculate `each` = rent divided by 3, and print `each`.",
+        "intro_hi": "🏠 Tumhare flat ka rent 900 euro mahina hai, aur tum 2 flatmates ke saath rehte ho (kul 3 log). `rent` = 900 banao, `each` = rent ko 3 se divide karo, aur `each` print karo.",
+        "starter": "rent = 900\n",
+        "solution": "rent = 900\neach = rent / 3\nprint(each)",
+        "tests": {
+          "output": "300.0",
+          "asserts": [{ "code": "each == 300", "msg": "`each` should be 900 / 3 = 300.0.", "msg_hi": "`each` 900 / 3 = 300.0 hona chahiye." }]
+        },
+        "explain": "`rent / 3` gives 300.0. It's a float because `/` always gives a float.",
+        "explain_hi": "`rent / 3` se 300.0 milta hai. Float hai kyunki `/` hamesha float deta hai.",
+        "simpler": "Divide the rent by the number of people.",
+        "simpler_hi": "Rent ko logon ki ginti se divide karo.",
+        "hints": ["each = rent / 3", "Then print(each)."],
+        "hints_hi": ["each = rent / 3", "Phir print(each)."]
+      },
+      "recap": [
+        "`+ - * /` do maths. `/` always gives a float like 5.0.",
+        "`//` keeps the whole part and `%` gives the remainder (leftover).",
+        "`*` and `/` happen before `+` and `-`. Brackets go first of all."
+      ],
+      "recap_hi": [
+        "`+ - * /` se maths hota hai. `/` hamesha float deta hai, jaise 5.0.",
+        "`//` poora hissa rakhta hai aur `%` remainder (bacha hua) deta hai.",
+        "`*` aur `/` pehle, `+` aur `-` baad mein. Brackets sabse pehle."
+      ]
+    },
+    {
+      "id": "py-strings",
+      "title": "Strings & f-strings",
+      "minutes": 5,
+      "hook": {
+        "emoji": "💬",
+        "title": "Make text do what you want",
+        "title_hi": "Text se apni marzi ka kaam karwao",
+        "text": "\"Hi Sara, your order of 2 lattes is ready!\" Apps build sentences like this all day. They glue fixed text together with values from boxes. Today you'll learn how.",
+        "text_hi": "\"Hi Sara, tumhare 2 lattes ready hain!\" Apps poore din aise sentences banate hain. Fixed text ko dabbon ki values ke saath jodte hain. Aaj tum yeh seekhoge."
+      },
+      "learn": [
+        {
+          "title": "Glue text with +",
+          "title_hi": "+ se text jodo",
+          "text": "`+` joins pieces of text together. It doesn't add spaces for you, so add them inside the quotes.",
+          "text_hi": "`+` text ke tukdon ko jodta hai. Khud se space nahi daalta, isliye quotes ke andar space daalo.",
+          "code": "first = \"ice\"\nprint(first + \"cream\")\nprint(\"Hello \" + \"Sara\")",
+          "output": "icecream\nHello Sara"
+        },
+        {
+          "title": "Text + number = error",
+          "title_hi": "Text + number = error",
+          "text": "You can't glue text and a number with `+`. Turn the number into text first with `str()`. Fun fact: `\"5\" + \"5\"` gives `\"55\"`, not 10!",
+          "text_hi": "Text aur number ko `+` se nahi jod sakte. Pehle number ko `str()` se text banao. Mazedaar baat: `\"5\" + \"5\"` ka jawab `\"55\"` hai, 10 nahi!",
+          "code": "age = 20\nprint(\"Age: \" + str(age))\nprint(\"5\" + \"5\")",
+          "output": "Age: 20\n55"
+        },
+        {
+          "title": "f-strings: the easy way",
+          "title_hi": "f-strings: aasaan tareeka",
+          "text": "Put an `f` before the quotes, then put box names inside `{ }`. Python fills in the values for you, numbers too. You can even do maths inside the `{ }`.",
+          "text_hi": "Quotes se pehle `f` lagao, phir dabbon ke naam `{ }` mein rakho. Python values khud bhar deta hai, numbers bhi. `{ }` ke andar maths bhi kar sakte ho.",
+          "code": "name = \"Sara\"\ncups = 2\nprint(f\"Hi {name}, you ordered {cups} lattes\")\nprint(f\"Double: {cups * 2}\")",
+          "output": "Hi Sara, you ordered 2 lattes\nDouble: 4"
+        },
+        {
+          "title": "Handy text tools",
+          "title_hi": "Kaam ke text tools",
+          "text": "`len(text)` counts the characters. `text.upper()` makes everything CAPITALS and `text.lower()` makes it small.",
+          "text_hi": "`len(text)` characters ginta hai. `text.upper()` sab CAPITAL kar deta hai aur `text.lower()` sab chhota.",
+          "code": "word = \"Pizza\"\nprint(len(word))\nprint(word.upper())\nprint(word.lower())",
+          "output": "5\nPIZZA\npizza"
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "print(\"sun\" + \"flower\")",
+          "options": ["sunflower", "sun flower", "sun+flower", "Error"],
+          "answer": 0,
+          "explain": "`+` glues text with no space in between: sunflower.",
+          "explain_hi": "`+` text ko bina space ke jodta hai: sunflower.",
+          "simpler": "+ is glue. It sticks the words right next to each other.",
+          "simpler_hi": "+ glue hai. Words ko bilkul chipka deta hai.",
+          "hints": ["Does + add a space?", "No space is added."],
+          "hints_hi": ["Kya + space daalta hai?", "Koi space nahi aata."]
+        },
+        {
+          "type": "mcq",
+          "question": "What does the `f` in `f\"Hi {name}\"` do?",
+          "question_hi": "`f\"Hi {name}\"` mein `f` kya karta hai?",
+          "options": ["It fills in the values of boxes inside { }", "It makes the text bold", "It deletes the text", "It means \"false\""],
+          "answer": 0,
+          "explain": "The `f` turns on \"fill-in mode\": anything in `{ }` gets replaced by its value.",
+          "explain_hi": "`f` \"fill-in mode\" on karta hai: `{ }` mein jo hai uski value aa jaati hai.",
+          "simpler": "Like a form with blanks: Hi {___}. The f tells Python to fill the blanks.",
+          "simpler_hi": "Khaali jagah wale form jaisa: Hi {___}. f Python ko blanks bharne ko kehta hai.",
+          "hints": ["Look at the curly braces { }.", "f = fill in."],
+          "hints_hi": ["Curly braces { } dekho.", "f = fill in."]
+        },
+        {
+          "type": "fill",
+          "question": "Show: **I am 21 years old** using an f-string.",
+          "question_hi": "f-string se dikhao: **I am 21 years old**",
+          "code": "age = 21\nprint(___\"I am ___ years old\")",
+          "options": ["f", "{age}", "age", "+"],
+          "answers": ["f", "{age}"],
+          "output": "I am 21 years old",
+          "explain": "`f` before the quotes, and the box name inside curly braces: `{age}`.",
+          "explain_hi": "Quotes se pehle `f`, aur dabbe ka naam curly braces mein: `{age}`.",
+          "simpler": "f-string recipe: f + \"text {box} text\".",
+          "simpler_hi": "f-string recipe: f + \"text {dabba} text\".",
+          "hints": ["Something goes right before the quote.", "The box name needs curly braces."],
+          "hints_hi": ["Quote se theek pehle kuch aata hai.", "Dabbe ke naam ko curly braces chahiye."]
+        },
+        {
+          "type": "predict",
+          "code": "city = \"Rome\"\nprint(len(city))",
+          "options": ["4", "1", "Rome", "5"],
+          "answer": 0,
+          "explain": "R-o-m-e has 4 characters, so `len` gives 4.",
+          "explain_hi": "R-o-m-e mein 4 characters hain, toh `len` 4 deta hai.",
+          "simpler": "len = count the letters.",
+          "simpler_hi": "len = letters gino.",
+          "hints": ["len counts characters.", "Count R, o, m, e."],
+          "hints_hi": ["len characters ginta hai.", "R, o, m, e gino."]
+        },
+        {
+          "type": "bug",
+          "question": "This should show **Total: 5**, but it crashes. Tap the buggy line.",
+          "question_hi": "Yeh **Total: 5** dikhana chahiye, par crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["items = 5", "print(\"Total: \" + items)"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["print(\"Total: \" + str(items))", "print(\"Total: \" + \"items\")", "print(Total: + items)"],
+          "fixAnswer": 0,
+          "output": "Total: 5",
+          "explain": "You can't glue text and a number. `str(items)` turns 5 into \"5\" first.",
+          "explain_hi": "Text aur number nahi jud sakte. `str(items)` pehle 5 ko \"5\" banata hai.",
+          "simpler": "+ only glues text to text. str() turns the number into text.",
+          "simpler_hi": "+ sirf text ko text se jodta hai. str() number ko text banata hai.",
+          "hints": ["items is a number, \"Total: \" is text.", "Use str() on the number."],
+          "hints_hi": ["items number hai, \"Total: \" text hai.", "Number pe str() lagao."]
+        },
+        {
+          "type": "predict",
+          "code": "word = \"hello\"\nprint(word.upper())",
+          "options": ["HELLO", "hello", "Hello", "5"],
+          "answer": 0,
+          "explain": "`.upper()` turns every letter into a capital: HELLO.",
+          "explain_hi": "`.upper()` har letter ko capital bana deta hai: HELLO.",
+          "simpler": "upper = UPPERCASE = SHOUTING.",
+          "simpler_hi": "upper = CAPITAL = CHILLANA.",
+          "hints": ["upper means capital letters.", "All 5 letters become capitals."],
+          "hints_hi": ["upper matlab capital letters.", "Saare 5 letters capital."]
+        },
+        {
+          "type": "code",
+          "question": "Make `name` = \"Lina\" and `age` = 21. Use an **f-string** to print: **Lina is 21 years old**",
+          "question_hi": "`name` = \"Lina\" aur `age` = 21 banao. **f-string** se print karo: **Lina is 21 years old**",
+          "starter": "name = \"Lina\"\nage = 21\n",
+          "solution": "name = \"Lina\"\nage = 21\nprint(f\"{name} is {age} years old\")",
+          "tests": {
+            "output": "Lina is 21 years old",
+            "mustContain": [{ "text": "f\"", "msg": "Use an f-string: put f right before the quotes.", "msg_hi": "f-string use karo: quotes se theek pehle f lagao." }]
+          },
+          "explain": "`f\"{name} is {age} years old\"` fills in both boxes.",
+          "explain_hi": "`f\"{name} is {age} years old\"` dono dabbe bhar deta hai.",
+          "simpler": "Write the sentence, and wherever a box goes, write {box}. Put f in front.",
+          "simpler_hi": "Sentence likho, jahan dabba aaye wahan {dabba} likho. Aage f lagao.",
+          "hints": ["print(f\"...\")", "Inside: {name} is {age} years old"],
+          "hints_hi": ["print(f\"...\")", "Andar: {name} is {age} years old"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "☕ You work in a café. `item` = \"latte\", `price` = 3.5, `qty` = 2. Print the receipt line: **2 x latte = 7.0 euros** (do the maths inside the f-string).",
+        "intro_hi": "☕ Tum café mein kaam karte ho. `item` = \"latte\", `price` = 3.5, `qty` = 2. Receipt line print karo: **2 x latte = 7.0 euros** (maths f-string ke andar karo).",
+        "starter": "item = \"latte\"\nprice = 3.5\nqty = 2\n",
+        "solution": "item = \"latte\"\nprice = 3.5\nqty = 2\nprint(f\"{qty} x {item} = {price * qty} euros\")",
+        "tests": {
+          "output": "2 x latte = 7.0 euros",
+          "mustContain": [{ "text": "f\"", "msg": "Use an f-string.", "msg_hi": "f-string use karo." }]
+        },
+        "explain": "`{price * qty}` does the maths inside the braces: 3.5 * 2 = 7.0.",
+        "explain_hi": "`{price * qty}` braces ke andar maths karta hai: 3.5 * 2 = 7.0.",
+        "simpler": "Write the line like a sentence: {qty} x {item} = {price * qty} euros.",
+        "simpler_hi": "Line ko sentence jaisa likho: {qty} x {item} = {price * qty} euros.",
+        "hints": ["Start: print(f\"{qty} x {item} = ...", "The total is {price * qty}"],
+        "hints_hi": ["Shuru: print(f\"{qty} x {item} = ...", "Total hai {price * qty}"]
+      },
+      "recap": [
+        "`+` glues text together. Use `str()` to turn numbers into text first.",
+        "f-strings: `f\"Hi {name}\"` fills in box values, even maths.",
+        "`len()` counts characters, `.upper()` and `.lower()` change capitals."
+      ],
+      "recap_hi": [
+        "`+` text ko jodta hai. Numbers ko pehle `str()` se text banao.",
+        "f-strings: `f\"Hi {name}\"` dabbon ki values bharta hai, maths bhi.",
+        "`len()` characters ginta hai, `.upper()` aur `.lower()` capitals badalte hain."
+      ]
+    },
+    {
+      "id": "py-input",
+      "title": "input()",
+      "minutes": 4,
+      "hook": {
+        "emoji": "⌨️",
+        "title": "Let your program ask questions",
+        "title_hi": "Program ko sawaal poochne do",
+        "text": "Until now, your programs only talked. Real apps also **listen**: they ask your name, your age, how many tickets you want. In Python, that's `input()`.",
+        "text_hi": "Ab tak tumhare programs sirf bolte the. Asli apps **sunte** bhi hain: naam, umar, kitne tickets chahiye. Python mein yeh `input()` se hota hai."
+      },
+      "learn": [
+        {
+          "title": "input() asks and waits",
+          "title_hi": "input() poochta hai aur wait karta hai",
+          "text": "`input(\"question\")` shows the question and waits for someone to type. Whatever they type gets saved in a box. In this app, the typing is done for you, and you'll see the question and answer on screen.",
+          "text_hi": "`input(\"sawaal\")` sawaal dikhata hai aur kisi ke type karne ka wait karta hai. Jo type hota hai woh dabbe mein save hota hai. Is app mein typing apne aap hoti hai, aur sawaal-jawab screen pe dikhte hain.",
+          "code": "name = input(\"Your name? \")\nprint(\"Hi\", name)",
+          "inputs": ["Sara"],
+          "output": "Your name? Sara\nHi Sara"
+        },
+        {
+          "title": "input() always gives text",
+          "title_hi": "input() hamesha text deta hai",
+          "text": "Even if someone types 20, `input()` gives you the text \"20\". You can't do maths with text yet.",
+          "text_hi": "Koi 20 bhi type kare, `input()` text \"20\" hi deta hai. Text ke saath abhi maths nahi ho sakta.",
+          "code": "age = input(\"Age? \")\nprint(type(age))",
+          "inputs": ["20"],
+          "output": "Age? 20\n<class 'str'>"
+        },
+        {
+          "title": "Turn it into a number",
+          "title_hi": "Use number banao",
+          "text": "Wrap `input()` in `int()` to get a whole number, or `float()` for a decimal number. Now maths works!",
+          "text_hi": "Poora number chahiye toh `input()` ko `int()` mein lapeto, decimal ke liye `float()`. Ab maths chalega!",
+          "code": "age = int(input(\"Age? \"))\nprint(age + 1)",
+          "inputs": ["20"],
+          "output": "Age? 20\n21"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Someone types **42** into `input()`. What do you get?",
+          "question_hi": "Koi `input()` mein **42** type karta hai. Tumhe kya milta hai?",
+          "options": ["The text \"42\"", "The number 42", "The float 42.0", "True"],
+          "answer": 0,
+          "explain": "`input()` always gives text, even when the person types digits.",
+          "explain_hi": "`input()` hamesha text deta hai, chahe digits type ho.",
+          "simpler": "input() is like a note on paper. Even numbers written on paper are just text until you convert them.",
+          "simpler_hi": "input() kaagaz pe likhe note jaisa hai. Kaagaz pe likhe numbers bhi text hain jab tak convert na karo.",
+          "hints": ["What type does input() always give?", "Always text (str)."],
+          "hints_hi": ["input() hamesha kaunsa type deta hai?", "Hamesha text (str)."]
+        },
+        {
+          "type": "predict",
+          "question": "Imagine the person types **Mo**.",
+          "question_hi": "Socho insaan **Mo** type karta hai.",
+          "code": "name = input(\"Name? \")\nprint(\"Welcome,\", name)",
+          "inputs": ["Mo"],
+          "options": ["Name? Mo\nWelcome, Mo", "Welcome, name", "Name?\nWelcome,", "Mo"],
+          "answer": 0,
+          "explain": "First the question and the typed answer appear. Then `print` shows Welcome, Mo.",
+          "explain_hi": "Pehle sawaal aur type kiya jawab dikhte hain. Phir `print` dikhata hai Welcome, Mo.",
+          "simpler": "Line 1 asks (Name? Mo). Line 2 greets (Welcome, Mo).",
+          "simpler_hi": "Line 1 poochti hai (Name? Mo). Line 2 welcome karti hai (Welcome, Mo).",
+          "hints": ["The question also shows on screen.", "name holds \"Mo\"."],
+          "hints_hi": ["Sawaal bhi screen pe dikhta hai.", "name mein \"Mo\" hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Get the age as a **whole number**, so we can do maths with it.",
+          "question_hi": "Age ko **poore number** ki tarah lo, taaki maths ho sake.",
+          "code": "age = ___(input(\"Age? \"))",
+          "options": ["int", "str", "print", "type"],
+          "answers": ["int"],
+          "inputs": ["19"],
+          "explain": "`int()` turns the text from `input()` into a whole number.",
+          "explain_hi": "`int()` `input()` ke text ko poore number mein badalta hai.",
+          "simpler": "int = integer = whole number. It converts \"19\" into 19.",
+          "simpler_hi": "int = integer = poora number. \"19\" ko 19 bana deta hai.",
+          "hints": ["Which tool makes a whole number?", "int()"],
+          "hints_hi": ["Kaunsa tool poora number banata hai?", "int()"]
+        },
+        {
+          "type": "bug",
+          "question": "This should show your age next year, but it crashes. Tap the buggy line.",
+          "question_hi": "Yeh agle saal ki age dikhana chahiye, par crash hota hai. Bug wali line pe tap karo.",
+          "lines": ["years = input(\"Age? \")", "print(years + 1)"],
+          "bugLine": 0,
+          "fixQuestion": "How do we fix line 1?",
+          "fixQuestion_hi": "Line 1 kaise theek karein?",
+          "fixOptions": ["years = int(input(\"Age? \"))", "years = str(input(\"Age? \"))", "years = input(\"Age? \" + 1)"],
+          "fixAnswer": 0,
+          "inputs": ["20"],
+          "output": "Age? 20\n21",
+          "explain": "`input()` gives text, and text + 1 crashes. `int()` turns it into a number first.",
+          "explain_hi": "`input()` text deta hai, aur text + 1 crash hota hai. `int()` pehle number banata hai.",
+          "simpler": "Convert first, then do maths.",
+          "simpler_hi": "Pehle convert, phir maths.",
+          "hints": ["What type is years?", "Wrap input() in int()."],
+          "hints_hi": ["years ka type kya hai?", "input() ko int() mein lapeto."]
+        },
+        {
+          "type": "arrange",
+          "question": "Ask for a price (decimal number), then show double the price.",
+          "question_hi": "Price poocho (decimal number), phir double price dikhao.",
+          "lines": ["price = float(input(\"Price? \"))", "double = price * 2", "print(double)"],
+          "inputs": ["2.5"],
+          "output": "Price? 2.5\n5.0",
+          "explain": "First get the number, then calculate, then show the result.",
+          "explain_hi": "Pehle number lo, phir calculate karo, phir result dikhao.",
+          "simpler": "Ask → calculate → show. Always in that order.",
+          "simpler_hi": "Poocho → calculate → dikhao. Hamesha isi order mein.",
+          "hints": ["You can't use price before asking for it.", "print is last."],
+          "hints_hi": ["Poochne se pehle price use nahi kar sakte.", "print sabse last."]
+        },
+        {
+          "type": "code",
+          "question": "Ask for the person's name with `input()`, then print **Welcome, NAME!** using their name. (The app will type **Ravi**.)",
+          "question_hi": "`input()` se naam poocho, phir unke naam ke saath **Welcome, NAAM!** print karo. (App **Ravi** type karegi.)",
+          "starter": "",
+          "inputs": ["Ravi"],
+          "solution": "name = input(\"What is your name? \")\nprint(f\"Welcome, {name}!\")",
+          "alsoCorrect": ["name = input()\nprint(\"Welcome, \" + name + \"!\")"],
+          "tests": {
+            "contains": [{ "text": "Welcome, Ravi!", "msg": "The output should include: Welcome, Ravi!", "msg_hi": "Output mein yeh hona chahiye: Welcome, Ravi!" }],
+            "mustContain": [{ "text": "input(", "msg": "Use input() to ask for the name.", "msg_hi": "Naam poochne ke liye input() use karo." }]
+          },
+          "explain": "Save the answer in a box, then use it in the message, for example with an f-string.",
+          "explain_hi": "Jawab dabbe mein save karo, phir message mein use karo, jaise f-string se.",
+          "simpler": "Line 1: name = input(...). Line 2: print the welcome with {name}.",
+          "simpler_hi": "Line 1: name = input(...). Line 2: {name} ke saath welcome print karo.",
+          "hints": ["name = input(\"What is your name? \")", "print(f\"Welcome, {name}!\")"],
+          "hints_hi": ["name = input(\"What is your name? \")", "print(f\"Welcome, {name}!\")"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🎂 Make an age calculator. Ask for the birth year (it will be **2004**), turn it into a number, calculate `age` = 2026 − year, and print **You are about 22 years old** using the `age` box.",
+        "intro_hi": "🎂 Age calculator banao. Birth year poocho (**2004** type hoga), use number banao, `age` = 2026 − year nikalo, aur `age` dabbe se print karo **You are about 22 years old**.",
+        "starter": "",
+        "inputs": ["2004"],
+        "solution": "year = int(input(\"Birth year? \"))\nage = 2026 - year\nprint(f\"You are about {age} years old\")",
+        "tests": {
+          "contains": [{ "text": "You are about 22 years old", "msg": "The output should include: You are about 22 years old", "msg_hi": "Output mein hona chahiye: You are about 22 years old" }],
+          "asserts": [{ "code": "age == 22", "msg": "Make a box called `age` that holds 2026 − year.", "msg_hi": "`age` naam ka dabba banao jisme 2026 − year ho." }]
+        },
+        "explain": "`int(input(...))` gives the year as a number, so 2026 − 2004 = 22 works.",
+        "explain_hi": "`int(input(...))` year ko number deta hai, toh 2026 − 2004 = 22 chalta hai.",
+        "simpler": "Ask (as int) → subtract → print with f-string.",
+        "simpler_hi": "Poocho (int mein) → ghatao → f-string se print.",
+        "hints": ["year = int(input(\"Birth year? \"))", "age = 2026 - year, then print(f\"You are about {age} years old\")"],
+        "hints_hi": ["year = int(input(\"Birth year? \"))", "age = 2026 - year, phir print(f\"You are about {age} years old\")"]
+      },
+      "recap": [
+        "`input(\"question\")` asks the user and saves what they type.",
+        "`input()` always gives **text**, even if they type a number.",
+        "Use `int()` or `float()` to turn it into a number for maths."
+      ],
+      "recap_hi": [
+        "`input(\"sawaal\")` user se poochta hai aur type kiya save karta hai.",
+        "`input()` hamesha **text** deta hai, chahe number type ho.",
+        "Maths ke liye `int()` ya `float()` se number banao."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "🧾",
+    "title": "Café receipt",
+    "title_hi": "Café receipt",
+    "story": "The café owner's till is broken! 😱 Customers are waiting. Use everything from this unit (variables, maths, f-strings and input) to build the receipts by hand.",
+    "story_hi": "Café ke owner ki billing machine kharab ho gayi! 😱 Customers wait kar rahe hain. Is unit ki saari cheezein (variables, maths, f-strings aur input) use karke receipts banao.",
+    "tasks": [
+      {
+        "type": "code",
+        "intro": "A customer orders 3 cappuccinos at 3.5 euros each. Make `item`, `price`, `qty`, then `total` = price × qty, and print **Total: 10.5 euros**.",
+        "intro_hi": "Customer ne 3 cappuccino order kiye, 3.5 euro each. `item`, `price`, `qty` banao, phir `total` = price × qty, aur print karo **Total: 10.5 euros**.",
+        "starter": "item = \"cappuccino\"\n",
+        "solution": "item = \"cappuccino\"\nprice = 3.5\nqty = 3\ntotal = price * qty\nprint(f\"Total: {total} euros\")",
+        "tests": {
+          "output": "Total: 10.5 euros",
+          "asserts": [{ "code": "total == 10.5", "msg": "`total` should be 3.5 * 3 = 10.5.", "msg_hi": "`total` 3.5 * 3 = 10.5 hona chahiye." }]
+        },
+        "explain": "3.5 × 3 = 10.5, then an f-string builds the line.",
+        "explain_hi": "3.5 × 3 = 10.5, phir f-string line banati hai.",
+        "simpler": "Make the boxes, multiply, print with f\"Total: {total} euros\".",
+        "simpler_hi": "Dabbe banao, multiply karo, f\"Total: {total} euros\" se print.",
+        "hints": ["price = 3.5 and qty = 3", "total = price * qty, then print(f\"Total: {total} euros\")"],
+        "hints_hi": ["price = 3.5 aur qty = 3", "total = price * qty, phir print(f\"Total: {total} euros\")"]
+      },
+      {
+        "type": "code",
+        "intro": "Ask the customer's name with `input()` (they'll type **Mo**) and print **Thanks, Mo! Your order is ready.**",
+        "intro_hi": "`input()` se customer ka naam poocho (woh **Mo** type karenge) aur print karo **Thanks, Mo! Your order is ready.**",
+        "starter": "",
+        "inputs": ["Mo"],
+        "solution": "name = input(\"Name? \")\nprint(f\"Thanks, {name}! Your order is ready.\")",
+        "tests": {
+          "contains": [{ "text": "Thanks, Mo! Your order is ready.", "msg": "The output should include: Thanks, Mo! Your order is ready.", "msg_hi": "Output mein hona chahiye: Thanks, Mo! Your order is ready." }],
+          "mustContain": [{ "text": "input(", "msg": "Use input() to ask the name.", "msg_hi": "Naam poochne ke liye input() use karo." }]
+        },
+        "explain": "Save the name from `input()`, then use it inside an f-string.",
+        "explain_hi": "`input()` se naam save karo, phir f-string mein use karo.",
+        "simpler": "Two lines: ask, then thank.",
+        "simpler_hi": "Do lines: poocho, phir thank you.",
+        "hints": ["name = input(\"Name? \")", "print(f\"Thanks, {name}! Your order is ready.\")"],
+        "hints_hi": ["name = input(\"Name? \")", "print(f\"Thanks, {name}! Your order is ready.\")"]
+      },
+      {
+        "type": "code",
+        "intro": "A table's bill is 20 euros and they want to tip 15%. Make `bill` = 20 and `percent` = 15, calculate `tip` = bill × percent / 100, and print **Tip: 3.0**.",
+        "intro_hi": "Ek table ka bill 20 euro hai aur woh 15% tip dena chahte hain. `bill` = 20 aur `percent` = 15 banao, `tip` = bill × percent / 100 nikalo, aur print karo **Tip: 3.0**.",
+        "starter": "bill = 20\npercent = 15\n",
+        "solution": "bill = 20\npercent = 15\ntip = bill * percent / 100\nprint(f\"Tip: {tip}\")",
+        "tests": {
+          "output": "Tip: 3.0",
+          "asserts": [{ "code": "tip == 3.0", "msg": "`tip` should be 20 * 15 / 100 = 3.0.", "msg_hi": "`tip` 20 * 15 / 100 = 3.0 hona chahiye." }]
+        },
+        "explain": "20 × 15 = 300, and 300 / 100 = 3.0. A float, because of `/`.",
+        "explain_hi": "20 × 15 = 300, aur 300 / 100 = 3.0. `/` ki wajah se float.",
+        "simpler": "Percent means \"out of 100\": multiply, then divide by 100.",
+        "simpler_hi": "Percent matlab \"100 mein se\": multiply karo, phir 100 se divide.",
+        "hints": ["tip = bill * percent / 100", "print(f\"Tip: {tip}\")"],
+        "hints_hi": ["tip = bill * percent / 100", "print(f\"Tip: {tip}\")"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,820 @@
+{
+  "id": "sql-1",
+  "track": "sql",
+  "title": "First Queries",
+  "title_hi": "Pehli Queries",
+  "subtitle": "Ask a database questions and get answers",
+  "subtitle_hi": "Database se sawaal poocho aur jawab pao",
+  "lessons": [
+    {
+      "id": "sql-intro",
+      "title": "Databases & tables",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🗄️",
+        "title": "Where apps keep their data",
+        "title_hi": "Apps apna data kahan rakhte hain",
+        "text": "Every online shop knows every customer, every product and every order ever made. That's millions of rows! They keep it all in a **database**, and they ask it questions using a language called **SQL**.",
+        "text_hi": "Har online shop ko har customer, har product aur har order pata hota hai. Yeh lakhon rows hain! Sab ek **database** mein rakha hota hai, aur usse sawaal **SQL** naam ki language mein poochte hain."
+      },
+      "learn": [
+        {
+          "title": "A database is a set of tables",
+          "title_hi": "Database tables ka set hai",
+          "text": "A **database** stores information in **tables**, a bit like sheets in Excel. Our practice shop has three tables: customers, products and orders. Each table is about one kind of thing.",
+          "text_hi": "**Database** information **tables** mein rakhta hai, Excel ki sheets jaisa. Hamari practice shop mein teen tables hain: customers, products aur orders. Har table ek tarah ki cheez ke baare mein hai."
+        },
+        {
+          "title": "Rows and columns",
+          "title_hi": "Rows aur columns",
+          "text": "Each **row** is one thing, like one product. Each **column** is one detail about it, like the name or the price. Every row has the same columns.",
+          "text_hi": "Har **row** ek cheez hai, jaise ek product. Har **column** uski ek detail hai, jaise naam ya price. Har row ke columns same hote hain.",
+          "showTable": "products"
+        },
+        {
+          "title": "id: every row's own number",
+          "title_hi": "id: har row ka apna number",
+          "text": "The **id** column gives every row a unique number, so rows never get mixed up. In orders, `customer_id` and `product_id` point to rows in the other tables.",
+          "text_hi": "**id** column har row ko ek unique number deta hai, taaki rows kabhi mix na hon. Orders mein `customer_id` aur `product_id` doosri tables ki rows ki taraf ishaara karte hain.",
+          "showTable": "orders"
+        },
+        {
+          "title": "Your first query",
+          "title_hi": "Tumhari pehli query",
+          "text": "A **query** (a question you ask the database) is written in SQL. `SELECT * FROM customers` means \"show me everything in the customers table\". The `*` means \"all columns\".",
+          "text_hi": "**Query** (database se poocha gaya sawaal) SQL mein likhi jaati hai. `SELECT * FROM customers` ka matlab \"customers table mein sab kuch dikhao\". `*` ka matlab \"saare columns\".",
+          "code": "SELECT * FROM customers"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "In a table, what is a **row**?",
+          "question_hi": "Table mein **row** kya hai?",
+          "options": ["One item, like one product", "One detail, like price", "The whole database", "A type of query"],
+          "answer": 0,
+          "explain": "A row is one complete item. Columns are the details of that item.",
+          "explain_hi": "Row ek poora item hai. Columns us item ki details hain.",
+          "simpler": "Row = one line across = one thing. Column = one line down = one detail.",
+          "simpler_hi": "Row = aadi line = ek cheez. Column = khadi line = ek detail.",
+          "hints": ["Rows go across.", "One row = one product."],
+          "hints_hi": ["Rows aadi hoti hain.", "Ek row = ek product."]
+        },
+        {
+          "type": "match",
+          "question": "Match each word with its meaning.",
+          "question_hi": "Har word ko uske matlab se milao.",
+          "pairs": [
+            ["database", "a collection of tables"],
+            ["table", "rows and columns about one topic"],
+            ["row", "one item, like one customer"],
+            ["column", "one detail, like age"]
+          ],
+          "explain": "Database ⊃ tables ⊃ rows and columns.",
+          "explain_hi": "Database ke andar tables, tables ke andar rows aur columns.",
+          "simpler": "Database = folder, table = sheet, row = line, column = heading.",
+          "simpler_hi": "Database = folder, table = sheet, row = line, column = heading.",
+          "hints": ["The biggest thing is the database.", "A column is one detail."],
+          "hints_hi": ["Sabse badi cheez database hai.", "Column ek detail hai."]
+        },
+        {
+          "type": "mcq",
+          "question": "Look at the products table. What is the price of the **Backpack**?",
+          "question_hi": "Products table dekho. **Backpack** ki price kya hai?",
+          "showTable": "products",
+          "options": ["45", "30", "60", "12"],
+          "answer": 0,
+          "checkSql": "SELECT price FROM products WHERE name = 'Backpack'",
+          "explain": "Find the Backpack row, then read across to the price column: 45.",
+          "explain_hi": "Backpack wali row dhoondho, phir price column tak padho: 45.",
+          "simpler": "Row = Backpack. Column = price. Where they meet: 45.",
+          "simpler_hi": "Row = Backpack. Column = price. Jahan milte hain: 45.",
+          "hints": ["Find the row with name Backpack.", "Read the price column in that row."],
+          "hints_hi": ["Backpack naam wali row dhoondho.", "Us row mein price column padho."]
+        },
+        {
+          "type": "mcq",
+          "question": "How many **columns** does the products table have?",
+          "question_hi": "Products table mein kitne **columns** hain?",
+          "showTable": "products",
+          "options": ["5", "12", "4", "3"],
+          "answer": 0,
+          "checkSql": "SELECT COUNT(*) FROM pragma_table_info('products')",
+          "explain": "id, name, category, price, stock: that's 5 columns. (12 is the number of rows.)",
+          "explain_hi": "id, name, category, price, stock: 5 columns. (12 rows ki ginti hai.)",
+          "simpler": "Count the headings at the top.",
+          "simpler_hi": "Upar ki headings gino.",
+          "hints": ["Columns are the headings.", "Don't count the rows."],
+          "hints_hi": ["Columns headings hain.", "Rows mat gino."]
+        },
+        {
+          "type": "mcq",
+          "question": "In the orders table, which **customer_id** placed order number 3?",
+          "question_hi": "Orders table mein order number 3 kis **customer_id** ne diya?",
+          "showTable": "orders",
+          "options": ["2", "3", "1", "8"],
+          "answer": 0,
+          "checkSql": "SELECT customer_id FROM orders WHERE id = 3",
+          "explain": "The row with id 3 has customer_id 2. That's Liam in the customers table!",
+          "explain_hi": "id 3 wali row mein customer_id 2 hai. Customers table mein woh Liam hai!",
+          "simpler": "Find id = 3, read customer_id.",
+          "simpler_hi": "id = 3 dhoondho, customer_id padho.",
+          "hints": ["Look in the id column for 3.", "Then read the customer_id column."],
+          "hints_hi": ["id column mein 3 dhoondho.", "Phir customer_id column padho."]
+        },
+        {
+          "type": "fill",
+          "question": "Show everything in the products table.",
+          "question_hi": "Products table ka sab kuch dikhao.",
+          "code": "SELECT * ___ products",
+          "options": ["FROM", "IN", "TO", "AT"],
+          "answers": ["FROM"],
+          "explain": "The pattern is `SELECT … FROM table`. FROM says which table to look in.",
+          "explain_hi": "Pattern hai `SELECT … FROM table`. FROM batata hai kaunsi table dekhni hai.",
+          "simpler": "SELECT what, FROM where.",
+          "simpler_hi": "SELECT kya, FROM kahan se.",
+          "hints": ["It names the table to read from.", "F-R-O-M"],
+          "hints_hi": ["Yeh table ka naam batata hai.", "F-R-O-M"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🛍️ The shop manager wants to see every order. Write a query that shows **the whole orders table**. Press Run to see the result, then Check.",
+        "intro_hi": "🛍️ Shop manager har order dekhna chahta hai. Ek query likho jo **poori orders table** dikhaye. Result dekhne ke liye Run dabao, phir Check.",
+        "starter": "SELECT ",
+        "solution": "SELECT * FROM orders",
+        "explain": "`SELECT * FROM orders` shows all columns and all rows of orders.",
+        "explain_hi": "`SELECT * FROM orders` orders ke saare columns aur saari rows dikhata hai.",
+        "simpler": "Copy the shape of card 4 and change the table name.",
+        "simpler_hi": "Card 4 ka shape copy karo aur table ka naam badlo.",
+        "hints": ["SELECT * FROM …", "SELECT * FROM orders"],
+        "hints_hi": ["SELECT * FROM …", "SELECT * FROM orders"]
+      },
+      "recap": [
+        "A **database** holds **tables**; tables have **rows** (items) and **columns** (details).",
+        "Each row has a unique **id**. Other tables point to it with columns like `customer_id`.",
+        "`SELECT * FROM table` shows a whole table."
+      ],
+      "recap_hi": [
+        "**Database** mein **tables**; tables mein **rows** (items) aur **columns** (details).",
+        "Har row ka unique **id** hota hai. Doosri tables `customer_id` jaise columns se usse judti hain.",
+        "`SELECT * FROM table` poori table dikhata hai."
+      ]
+    },
+    {
+      "id": "sql-select",
+      "title": "SELECT",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🎯",
+        "title": "Pick only what you need",
+        "title_hi": "Sirf woh lo jo chahiye",
+        "text": "A full table can be huge. Usually you only need a few columns, like just the names and prices. `SELECT` lets you choose exactly which columns to see.",
+        "text_hi": "Poori table bahut badi ho sakti hai. Aksar sirf kuch columns chahiye hote hain, jaise sirf naam aur price. `SELECT` se tum chunte ho kaunse columns dekhne hain."
+      },
+      "learn": [
+        {
+          "title": "SELECT column FROM table",
+          "title_hi": "SELECT column FROM table",
+          "text": "Write the column you want after `SELECT`, and the table after `FROM`. You get that one column for every row.",
+          "text_hi": "`SELECT` ke baad jo column chahiye woh likho, aur `FROM` ke baad table. Har row ka woh ek column milega.",
+          "code": "SELECT name FROM products"
+        },
+        {
+          "title": "Several columns",
+          "title_hi": "Kai columns",
+          "text": "Separate several columns with commas. They appear in the order you write them.",
+          "text_hi": "Kai columns commas se alag karo. Jis order mein likho, usi order mein aate hain.",
+          "code": "SELECT name, price FROM products"
+        },
+        {
+          "title": "DISTINCT: no repeats",
+          "title_hi": "DISTINCT: koi repeat nahi",
+          "text": "`SELECT DISTINCT` shows each different value only once. It's handy for questions like \"which cities do our customers live in?\"",
+          "text_hi": "`SELECT DISTINCT` har alag value sirf ek baar dikhata hai. \"Customers kaun-kaunse shehron mein rehte hain?\" jaise sawaalon ke liye kaam ka hai.",
+          "code": "SELECT DISTINCT city FROM customers"
+        },
+        {
+          "title": "Maths and new names",
+          "title_hi": "Maths aur naye naam",
+          "text": "You can do maths inside SELECT, like `price * 2`. Use `AS` to give the new column a nice name.",
+          "text_hi": "SELECT ke andar maths kar sakte ho, jaise `price * 2`. `AS` se naye column ko achha naam do.",
+          "code": "SELECT name, price * 2 AS double_price FROM products"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "In `SELECT * FROM products`, what does `*` mean?",
+          "question_hi": "`SELECT * FROM products` mein `*` ka matlab?",
+          "options": ["All columns", "Multiply", "All tables", "The first row"],
+          "answer": 0,
+          "explain": "Right after SELECT, `*` means \"every column\".",
+          "explain_hi": "SELECT ke theek baad `*` ka matlab \"har column\".",
+          "simpler": "* = everything.",
+          "simpler_hi": "* = sab kuch.",
+          "hints": ["It's a shortcut.", "Shortcut for every column."],
+          "hints_hi": ["Yeh shortcut hai.", "Har column ka shortcut."]
+        },
+        {
+          "type": "fill",
+          "question": "Show the name and city of every customer.",
+          "question_hi": "Har customer ka name aur city dikhao.",
+          "code": "SELECT name, city ___ customers",
+          "options": ["FROM", "WITH", "IN", "AND"],
+          "answers": ["FROM"],
+          "explain": "Columns go after SELECT, the table goes after FROM.",
+          "explain_hi": "Columns SELECT ke baad, table FROM ke baad.",
+          "simpler": "SELECT what FROM where.",
+          "simpler_hi": "SELECT kya FROM kahan se.",
+          "hints": ["Which word comes before the table name?", "FROM"],
+          "hints_hi": ["Table ke naam se pehle kaunsa word?", "FROM"]
+        },
+        {
+          "type": "predict",
+          "question": "How many rows does this give?",
+          "question_hi": "Isse kitni rows milengi?",
+          "code": "SELECT DISTINCT category FROM products",
+          "showTable": "products",
+          "options": ["6 rows", "12 rows", "5 rows", "1 row"],
+          "answer": 0,
+          "explain": "There are 6 different categories: Electronics, Stationery, Bags, Kitchen, Home, Sports.",
+          "explain_hi": "6 alag categories hain: Electronics, Stationery, Bags, Kitchen, Home, Sports.",
+          "simpler": "DISTINCT counts each category once, no matter how many products it has.",
+          "simpler_hi": "DISTINCT har category ek baar ginta hai, chahe kitne products hon.",
+          "hints": ["DISTINCT removes repeats.", "List the different categories."],
+          "hints_hi": ["DISTINCT repeats hatata hai.", "Alag categories list karo."]
+        },
+        {
+          "type": "bug",
+          "question": "This should show two columns, name and price, but it only shows one. Tap the buggy line.",
+          "question_hi": "Yeh do columns dikhana chahiye, name aur price, par sirf ek dikhata hai. Bug wali line pe tap karo.",
+          "lines": ["SELECT name price", "FROM products"],
+          "bugLine": 0,
+          "fixQuestion": "How do we fix line 1?",
+          "fixQuestion_hi": "Line 1 kaise theek karein?",
+          "fixOptions": ["SELECT name, price", "SELECT name AND price", "SELECT name + price"],
+          "fixAnswer": 0,
+          "explain": "Columns need commas between them. Without the comma, SQL thinks \"price\" is a new name for the name column!",
+          "explain_hi": "Columns ke beech comma chahiye. Comma ke bina SQL sochta hai \"price\" name column ka naya naam hai!",
+          "simpler": "Lists of columns are like shopping lists: comma, comma, comma.",
+          "simpler_hi": "Columns ki list shopping list jaisi: comma, comma, comma.",
+          "hints": ["Look between name and price.", "A comma is missing."],
+          "hints_hi": ["name aur price ke beech dekho.", "Comma missing hai."]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **name** and **age** of every customer.",
+          "question_hi": "Har customer ka **name** aur **age** dikhao.",
+          "starter": "SELECT ",
+          "solution": "SELECT name, age FROM customers",
+          "explain": "Two columns separated by a comma, then FROM customers.",
+          "explain_hi": "Comma se alag do columns, phir FROM customers.",
+          "simpler": "SELECT name, age FROM customers",
+          "simpler_hi": "SELECT name, age FROM customers",
+          "hints": ["Which table has ages?", "SELECT name, age FROM …"],
+          "hints_hi": ["Kis table mein age hai?", "SELECT name, age FROM …"]
+        },
+        {
+          "type": "sql",
+          "question": "Show each **city** our customers live in, but each city only **once**.",
+          "question_hi": "Customers jin **cities** mein rehte hain woh dikhao, par har city sirf **ek baar**.",
+          "starter": "SELECT ",
+          "solution": "SELECT DISTINCT city FROM customers",
+          "explain": "DISTINCT removes the repeated cities. You get 5 cities.",
+          "explain_hi": "DISTINCT repeated cities hatata hai. 5 cities milti hain.",
+          "simpler": "Add DISTINCT right after SELECT.",
+          "simpler_hi": "SELECT ke theek baad DISTINCT lagao.",
+          "hints": ["You need DISTINCT.", "SELECT DISTINCT city FROM customers"],
+          "hints_hi": ["DISTINCT chahiye.", "SELECT DISTINCT city FROM customers"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "📦 The shop wants to know how much money is sitting on the shelves. Show each product's **name** and its **stock value** (price × stock), called `stock_value`.",
+        "intro_hi": "📦 Shop jaanna chahti hai shelves pe kitna paisa pada hai. Har product ka **name** aur uski **stock value** (price × stock) dikhao, naam `stock_value`.",
+        "starter": "SELECT name, ",
+        "solution": "SELECT name, price * stock AS stock_value FROM products",
+        "explain": "`price * stock` does the maths for each row, and `AS stock_value` names the column.",
+        "explain_hi": "`price * stock` har row ka maths karta hai, aur `AS stock_value` column ko naam deta hai.",
+        "simpler": "Like card 4, but multiply price by stock.",
+        "simpler_hi": "Card 4 jaisa, par price ko stock se guna karo.",
+        "hints": ["price * stock", "SELECT name, price * stock AS stock_value FROM products"],
+        "hints_hi": ["price * stock", "SELECT name, price * stock AS stock_value FROM products"]
+      },
+      "recap": [
+        "`SELECT col1, col2 FROM table` picks columns. `*` means all.",
+        "`SELECT DISTINCT` shows each value only once.",
+        "You can do maths in SELECT and rename with `AS`."
+      ],
+      "recap_hi": [
+        "`SELECT col1, col2 FROM table` columns chunta hai. `*` matlab sab.",
+        "`SELECT DISTINCT` har value ek baar dikhata hai.",
+        "SELECT mein maths kar sakte ho aur `AS` se naam badal sakte ho."
+      ]
+    },
+    {
+      "id": "sql-where",
+      "title": "WHERE",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🔍",
+        "title": "Filter the rows",
+        "title_hi": "Rows filter karo",
+        "text": "\"Show me products under 10 euros.\" \"Which customers live in Utrecht?\" Nobody wants every row. `WHERE` keeps only the rows that match your rule.",
+        "text_hi": "\"10 euro se sasta product dikhao.\" \"Kaunse customers Utrecht mein rehte hain?\" Har row kisi ko nahi chahiye. `WHERE` sirf woh rows rakhta hai jo tumhare rule se match karein."
+      },
+      "learn": [
+        {
+          "title": "WHERE keeps matching rows",
+          "title_hi": "WHERE match hone wali rows rakhta hai",
+          "text": "Add `WHERE` and a rule after FROM. Only rows where the rule is true appear.",
+          "text_hi": "FROM ke baad `WHERE` aur ek rule lagao. Sirf woh rows aati hain jahan rule true ho.",
+          "code": "SELECT name, price FROM products WHERE price < 10"
+        },
+        {
+          "title": "Text needs single quotes",
+          "title_hi": "Text ko single quotes chahiye",
+          "text": "When you compare with text, put it in single quotes: `'Utrecht'`. Numbers don't need quotes.",
+          "text_hi": "Text se compare karte waqt use single quotes mein rakho: `'Utrecht'`. Numbers ko quotes nahi chahiye.",
+          "code": "SELECT name, city FROM customers WHERE city = 'Utrecht'"
+        },
+        {
+          "title": "The comparison signs",
+          "title_hi": "Compare karne ke signs",
+          "text": "SQL uses `=` `!=` `>` `<` `>=` `<=`. Watch out: in SQL, a single `=` compares, unlike Python's `==`.",
+          "text_hi": "SQL mein `=` `!=` `>` `<` `>=` `<=` hote hain. Dhyan do: SQL mein ek `=` compare karta hai, Python ke `==` jaisa nahi.",
+          "code": "SELECT name, age FROM customers WHERE age >= 30"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `WHERE` do?",
+          "question_hi": "`WHERE` kya karta hai?",
+          "options": ["Keeps only rows that match a rule", "Picks which columns to show", "Sorts the rows", "Deletes rows"],
+          "answer": 0,
+          "explain": "WHERE filters rows. SELECT picks columns, WHERE picks rows.",
+          "explain_hi": "WHERE rows filter karta hai. SELECT columns chunta hai, WHERE rows.",
+          "simpler": "WHERE = a bouncer that only lets matching rows in.",
+          "simpler_hi": "WHERE = bouncer jo sirf match hone wali rows andar aane deta hai.",
+          "hints": ["It's a filter.", "It works on rows."],
+          "hints_hi": ["Yeh filter hai.", "Rows pe kaam karta hai."]
+        },
+        {
+          "type": "fill",
+          "question": "Show customers who live in Amsterdam.",
+          "question_hi": "Amsterdam mein rehne wale customers dikhao.",
+          "code": "SELECT name FROM customers WHERE city ___ 'Amsterdam'",
+          "options": ["=", ">", "<", "!="],
+          "answers": ["="],
+          "explain": "In SQL, a single `=` checks if two values are the same.",
+          "explain_hi": "SQL mein ek `=` check karta hai do values same hain ya nahi.",
+          "simpler": "city = 'Amsterdam' → \"the city is Amsterdam\".",
+          "simpler_hi": "city = 'Amsterdam' → \"city Amsterdam hai\".",
+          "hints": ["We want an exact match.", "One equals sign."],
+          "hints_hi": ["Exact match chahiye.", "Ek equals sign."]
+        },
+        {
+          "type": "predict",
+          "question": "How many rows does this give?",
+          "question_hi": "Isse kitni rows milengi?",
+          "code": "SELECT name FROM products WHERE price > 30",
+          "showTable": "products",
+          "options": ["3 rows", "4 rows", "5 rows", "12 rows"],
+          "answer": 0,
+          "explain": "Headphones (60), Backpack (45) and Laptop Stand (35). Desk Lamp is exactly 30, and 30 is not **more than** 30.",
+          "explain_hi": "Headphones (60), Backpack (45) aur Laptop Stand (35). Desk Lamp bilkul 30 hai, aur 30, 30 se **zyada** nahi.",
+          "simpler": "Only prices bigger than 30 count. 30 itself doesn't.",
+          "simpler_hi": "Sirf 30 se badi prices. 30 khud nahi.",
+          "hints": ["Look for prices above 30.", "Careful with the Desk Lamp."],
+          "hints_hi": ["30 se upar wali prices dhoondho.", "Desk Lamp se savdhaan."]
+        },
+        {
+          "type": "bug",
+          "question": "This gives an error \"no such column: Utrecht\". Tap the buggy line.",
+          "question_hi": "Yeh error deta hai \"no such column: Utrecht\". Bug wali line pe tap karo.",
+          "lines": ["SELECT name", "FROM customers", "WHERE city = Utrecht"],
+          "bugLine": 2,
+          "fixQuestion": "How do we fix line 3?",
+          "fixQuestion_hi": "Line 3 kaise theek karein?",
+          "fixOptions": ["WHERE city = 'Utrecht'", "WHERE 'city' = Utrecht", "WHERE city == Utrecht"],
+          "fixAnswer": 0,
+          "explain": "Text values need single quotes. Without them, SQL thinks Utrecht is a column name.",
+          "explain_hi": "Text values ko single quotes chahiye. Bina quotes ke SQL sochta hai Utrecht column ka naam hai.",
+          "simpler": "Quotes say \"this is a word, not a column\".",
+          "simpler_hi": "Quotes kehte hain \"yeh word hai, column nahi\".",
+          "hints": ["Utrecht is text.", "Text needs 'single quotes'."],
+          "hints_hi": ["Utrecht text hai.", "Text ko 'single quotes' chahiye."]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **name** and **price** of products that cost **less than 10**.",
+          "question_hi": "**10 se kam** price wale products ka **name** aur **price** dikhao.",
+          "starter": "SELECT name, price FROM products",
+          "solution": "SELECT name, price FROM products WHERE price < 10",
+          "explain": "`WHERE price < 10` keeps Notebook, Pen Set, USB Cable and Coffee Mug.",
+          "explain_hi": "`WHERE price < 10` Notebook, Pen Set, USB Cable aur Coffee Mug rakhta hai.",
+          "simpler": "Add a WHERE rule at the end.",
+          "simpler_hi": "End mein WHERE rule lagao.",
+          "hints": ["Add WHERE after the table name.", "WHERE price < 10"],
+          "hints_hi": ["Table ke naam ke baad WHERE lagao.", "WHERE price < 10"]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **names** of customers who live in **Rotterdam**.",
+          "question_hi": "**Rotterdam** mein rehne wale customers ke **names** dikhao.",
+          "starter": "SELECT name FROM customers",
+          "solution": "SELECT name FROM customers WHERE city = 'Rotterdam'",
+          "explain": "Text in single quotes: `WHERE city = 'Rotterdam'` gives Liam and Mia.",
+          "explain_hi": "Text single quotes mein: `WHERE city = 'Rotterdam'` se Liam aur Mia milte hain.",
+          "simpler": "Same as Utrecht in card 2, but Rotterdam.",
+          "simpler_hi": "Card 2 ke Utrecht jaisa, par Rotterdam.",
+          "hints": ["WHERE city = …", "WHERE city = 'Rotterdam'"],
+          "hints_hi": ["WHERE city = …", "WHERE city = 'Rotterdam'"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🚨 Some products are sold out and need reordering! Show the **name** of every product with **0** in stock.",
+        "intro_hi": "🚨 Kuch products khatam ho gaye hain, dobara mangwane hain! Jin products ka stock **0** hai unka **name** dikhao.",
+        "starter": "",
+        "solution": "SELECT name FROM products WHERE stock = 0",
+        "explain": "`WHERE stock = 0` finds the Phone Case. Time to order more!",
+        "explain_hi": "`WHERE stock = 0` Phone Case dhoondhta hai. Aur mangwane ka time!",
+        "simpler": "SELECT name FROM products WHERE stock is 0.",
+        "simpler_hi": "SELECT name FROM products WHERE stock 0 ho.",
+        "hints": ["Which column holds the stock?", "SELECT name FROM products WHERE stock = 0"],
+        "hints_hi": ["Stock kis column mein hai?", "SELECT name FROM products WHERE stock = 0"]
+      },
+      "recap": [
+        "`WHERE rule` keeps only the rows where the rule is true.",
+        "Text goes in **single quotes**: `'Utrecht'`. Numbers don't.",
+        "SQL compares with `=` `!=` `>` `<` `>=` `<=` (a single `=`!)."
+      ],
+      "recap_hi": [
+        "`WHERE rule` sirf woh rows rakhta hai jahan rule true ho.",
+        "Text **single quotes** mein: `'Utrecht'`. Numbers nahi.",
+        "SQL `=` `!=` `>` `<` `>=` `<=` se compare karta hai (ek hi `=`!)."
+      ]
+    },
+    {
+      "id": "sql-andor",
+      "title": "AND, OR, NOT",
+      "minutes": 5,
+      "hook": {
+        "emoji": "🧠",
+        "title": "Ask smarter questions",
+        "title_hi": "Smart sawaal poocho",
+        "text": "\"Electronics **and** under 30 euros.\" \"From Utrecht **or** Maastricht.\" \"Anything **not** in Electronics.\" Real questions often have more than one rule. Let's combine them.",
+        "text_hi": "\"Electronics **aur** 30 euro se kam.\" \"Utrecht **ya** Maastricht se.\" \"Electronics ke **alawa** kuch bhi.\" Asli sawaalon mein aksar ek se zyada rule hote hain. Chalo unhe jodte hain."
+      },
+      "learn": [
+        {
+          "title": "AND: both must be true",
+          "title_hi": "AND: dono true hone chahiye",
+          "text": "`AND` keeps a row only if **both** rules are true. Each extra AND makes the result smaller.",
+          "text_hi": "`AND` row tabhi rakhta hai jab **dono** rules true hon. Har extra AND result ko chhota karta hai.",
+          "code": "SELECT name, price FROM products\nWHERE category = 'Electronics' AND price < 30"
+        },
+        {
+          "title": "OR: at least one is true",
+          "title_hi": "OR: kam se kam ek true",
+          "text": "`OR` keeps a row if **either** rule is true. Write the column name again on both sides of OR.",
+          "text_hi": "`OR` row rakhta hai agar **koi bhi** rule true ho. OR ke dono taraf column ka naam dobara likho.",
+          "code": "SELECT name, city FROM customers\nWHERE city = 'Utrecht' OR city = 'Maastricht'"
+        },
+        {
+          "title": "NOT: flip it",
+          "title_hi": "NOT: ulta karo",
+          "text": "`NOT` turns a rule around: it keeps the rows that do **not** match. `!=` often does the same job.",
+          "text_hi": "`NOT` rule ko ulta kar deta hai: woh rows rakhta hai jo match **nahi** karti. `!=` aksar yahi kaam karta hai.",
+          "code": "SELECT name, category FROM products\nWHERE NOT category = 'Electronics'"
+        },
+        {
+          "title": "Mixing? Use brackets",
+          "title_hi": "Mix kar rahe ho? Brackets lagao",
+          "text": "When you mix AND with OR, put brackets around the OR part. Then SQL checks it first, just like in maths.",
+          "text_hi": "AND aur OR mix karo toh OR wale hisse pe brackets lagao. Tab SQL use pehle check karta hai, maths jaisa.",
+          "code": "SELECT name, city, age FROM customers\nWHERE (city = 'Amsterdam' OR city = 'Utrecht') AND age < 25"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "`WHERE a AND b` keeps a row when…",
+          "question_hi": "`WHERE a AND b` row tab rakhta hai jab…",
+          "options": ["both a and b are true", "a or b is true", "neither is true", "always"],
+          "answer": 0,
+          "explain": "AND is strict: every rule must be true.",
+          "explain_hi": "AND strict hai: har rule true hona chahiye.",
+          "simpler": "\"Tea AND cake\" means you get both, not just one.",
+          "simpler_hi": "\"Chai AND cake\" matlab dono milenge, sirf ek nahi.",
+          "hints": ["AND = both.", "OR would be either."],
+          "hints_hi": ["AND = dono.", "OR hota toh koi bhi ek."]
+        },
+        {
+          "type": "predict",
+          "question": "Which names does this show?",
+          "question_hi": "Yeh kaunse names dikhayega?",
+          "code": "SELECT name FROM customers\nWHERE city = 'Amsterdam' AND age > 25",
+          "showTable": "customers",
+          "options": ["Sofia\nZara", "Emma\nSofia\nZara", "Zara", "Emma"],
+          "answer": 0,
+          "explain": "Amsterdam customers are Emma (22), Sofia (28) and Zara (31). Only Sofia and Zara are over 25.",
+          "explain_hi": "Amsterdam ke customers Emma (22), Sofia (28) aur Zara (31) hain. Sirf Sofia aur Zara 25 se upar hain.",
+          "simpler": "First find Amsterdam, then keep only the ones older than 25.",
+          "simpler_hi": "Pehle Amsterdam dhoondho, phir sirf 25 se bade rakho.",
+          "hints": ["Who lives in Amsterdam?", "Which of them are older than 25?"],
+          "hints_hi": ["Amsterdam mein kaun rehta hai?", "Unme se 25 se bada kaun?"]
+        },
+        {
+          "type": "fill",
+          "question": "Show customers who are **younger than 20 or older than 40**.",
+          "question_hi": "Woh customers dikhao jo **20 se chhote ya 40 se bade** hain.",
+          "code": "SELECT name, age FROM customers WHERE age < 20 ___ age > 40",
+          "options": ["OR", "AND", "NOT", ","],
+          "answers": ["OR"],
+          "explain": "Nobody can be under 20 AND over 40 at once, so we need OR. You get Noah (19) and Mia (41).",
+          "explain_hi": "Koi ek saath 20 se chhota AUR 40 se bada nahi ho sakta, toh OR chahiye. Noah (19) aur Mia (41) milte hain.",
+          "simpler": "Either rule is fine → OR.",
+          "simpler_hi": "Koi bhi rule chalega → OR.",
+          "hints": ["Can both be true at the same time?", "Either one → OR."],
+          "hints_hi": ["Kya dono ek saath true ho sakte hain?", "Koi bhi ek → OR."]
+        },
+        {
+          "type": "bug",
+          "question": "This should show customers from Utrecht **or** Maastricht, but Maastricht is missing. Tap the buggy line.",
+          "question_hi": "Yeh Utrecht **ya** Maastricht ke customers dikhana chahiye, par Maastricht missing hai. Bug wali line pe tap karo.",
+          "lines": ["SELECT name FROM customers", "WHERE city = 'Utrecht' OR 'Maastricht'"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["WHERE city = 'Utrecht' OR city = 'Maastricht'", "WHERE city = 'Utrecht' AND 'Maastricht'", "WHERE city = 'Utrecht', 'Maastricht'"],
+          "fixAnswer": 0,
+          "explain": "Each side of OR needs a full rule: `city = '…'`. Just `'Maastricht'` on its own isn't a rule.",
+          "explain_hi": "OR ke dono taraf poora rule chahiye: `city = '…'`. Akela `'Maastricht'` rule nahi hai.",
+          "simpler": "Say the full sentence twice: city is Utrecht OR city is Maastricht.",
+          "simpler_hi": "Poora sentence do baar bolo: city Utrecht hai YA city Maastricht hai.",
+          "hints": ["Look at the right side of OR.", "Repeat city = on that side."],
+          "hints_hi": ["OR ki right side dekho.", "Us taraf city = dobara likho."]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **name** and **price** of **Electronics** products that cost **less than 30**.",
+          "question_hi": "**30 se kam** price wale **Electronics** products ka **name** aur **price** dikhao.",
+          "starter": "SELECT name, price FROM products\nWHERE ",
+          "solution": "SELECT name, price FROM products\nWHERE category = 'Electronics' AND price < 30",
+          "explain": "Both rules must be true, so use AND. You get Wireless Mouse, USB Cable and Phone Case.",
+          "explain_hi": "Dono rules true hone chahiye, toh AND. Wireless Mouse, USB Cable aur Phone Case milte hain.",
+          "simpler": "category is Electronics AND price under 30.",
+          "simpler_hi": "category Electronics hai AND price 30 se kam.",
+          "hints": ["Two rules joined with AND.", "category = 'Electronics' AND price < 30"],
+          "hints_hi": ["AND se jude do rules.", "category = 'Electronics' AND price < 30"]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **names** of all products that are **not** in the Electronics category.",
+          "question_hi": "Electronics category mein **nahi** hain aise saare products ke **names** dikhao.",
+          "starter": "SELECT name FROM products\nWHERE ",
+          "solution": "SELECT name FROM products\nWHERE NOT category = 'Electronics'",
+          "alsoCorrect": ["SELECT name FROM products WHERE category != 'Electronics'"],
+          "explain": "`NOT category = 'Electronics'` (or `!=`) keeps the other 7 products.",
+          "explain_hi": "`NOT category = 'Electronics'` (ya `!=`) baaki 7 products rakhta hai.",
+          "simpler": "Flip the rule with NOT.",
+          "simpler_hi": "NOT se rule ulta karo.",
+          "hints": ["Use NOT or !=.", "WHERE NOT category = 'Electronics'"],
+          "hints_hi": ["NOT ya != use karo.", "WHERE NOT category = 'Electronics'"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🎓 The shop wants to send a student discount to young Amsterdammers. Show the **name** and **age** of customers from **Amsterdam** aged **20 to 30** (20 and 30 included).",
+        "intro_hi": "🎓 Shop Amsterdam ke young logon ko student discount bhejna chahti hai. **Amsterdam** ke customers jinki age **20 se 30** hai (20 aur 30 shaamil) unka **name** aur **age** dikhao.",
+        "starter": "SELECT name, age FROM customers\nWHERE ",
+        "solution": "SELECT name, age FROM customers\nWHERE city = 'Amsterdam' AND age >= 20 AND age <= 30",
+        "explain": "Three rules, all with AND: the city, at least 20, at most 30. Emma (22) and Sofia (28).",
+        "explain_hi": "Teen rules, sab AND se: city, kam se kam 20, zyada se zyada 30. Emma (22) aur Sofia (28).",
+        "simpler": "city is Amsterdam AND age ≥ 20 AND age ≤ 30.",
+        "simpler_hi": "city Amsterdam AND age ≥ 20 AND age ≤ 30.",
+        "hints": ["You can chain AND twice.", "city = 'Amsterdam' AND age >= 20 AND age <= 30"],
+        "hints_hi": ["AND do baar laga sakte ho.", "city = 'Amsterdam' AND age >= 20 AND age <= 30"]
+      },
+      "recap": [
+        "`AND`: every rule must be true. `OR`: at least one must be true.",
+        "`NOT` flips a rule. Repeat the column name on both sides of OR.",
+        "Mixing AND and OR? Put brackets around the OR part."
+      ],
+      "recap_hi": [
+        "`AND`: har rule true. `OR`: kam se kam ek true.",
+        "`NOT` rule ulta karta hai. OR ke dono taraf column naam dobara likho.",
+        "AND aur OR mix? OR wale hisse pe brackets."
+      ]
+    },
+    {
+      "id": "sql-order",
+      "title": "ORDER BY & LIMIT",
+      "minutes": 4,
+      "hook": {
+        "emoji": "🏆",
+        "title": "Top 3, cheapest first, A to Z",
+        "title_hi": "Top 3, sabse sasta pehle, A se Z",
+        "text": "\"Top 3 best sellers.\" \"Sort by price: low to high.\" Every shopping site lets you sort. In SQL that's `ORDER BY`, and `LIMIT` keeps just the top few.",
+        "text_hi": "\"Top 3 best sellers.\" \"Price se sort: kam se zyada.\" Har shopping site sort karne deti hai. SQL mein yeh `ORDER BY` hai, aur `LIMIT` sirf upar ke kuch rakhta hai."
+      },
+      "learn": [
+        {
+          "title": "ORDER BY sorts the rows",
+          "title_hi": "ORDER BY rows sort karta hai",
+          "text": "`ORDER BY column` sorts the result, smallest first (A to Z for text). This normal direction is called **ASC** (ascending).",
+          "text_hi": "`ORDER BY column` result sort karta hai, sabse chhota pehle (text ke liye A se Z). Is normal direction ko **ASC** (ascending) kehte hain.",
+          "code": "SELECT name, price FROM products ORDER BY price"
+        },
+        {
+          "title": "DESC: biggest first",
+          "title_hi": "DESC: sabse bada pehle",
+          "text": "Add `DESC` (descending) to flip the order: biggest first, or Z to A for text.",
+          "text_hi": "Order ulta karne ke liye `DESC` (descending) lagao: sabse bada pehle, ya text mein Z se A.",
+          "code": "SELECT name, price FROM products ORDER BY price DESC"
+        },
+        {
+          "title": "LIMIT: only the first few",
+          "title_hi": "LIMIT: sirf pehle kuch",
+          "text": "`LIMIT 3` keeps only the first 3 rows. Together with ORDER BY, it gives you a top 3.",
+          "text_hi": "`LIMIT 3` sirf pehli 3 rows rakhta hai. ORDER BY ke saath yeh top 3 deta hai.",
+          "code": "SELECT name, price FROM products ORDER BY price DESC LIMIT 3"
+        },
+        {
+          "title": "The order of the words",
+          "title_hi": "Words ka order",
+          "text": "SQL words must come in this order: SELECT, FROM, WHERE, ORDER BY, LIMIT. You can skip parts, but never swap them.",
+          "text_hi": "SQL words is order mein aane chahiye: SELECT, FROM, WHERE, ORDER BY, LIMIT. Hisse skip kar sakte ho, par jagah badal nahi sakte.",
+          "code": "SELECT name, age FROM customers\nWHERE city = 'Amsterdam'\nORDER BY age\nLIMIT 2"
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does `DESC` do in `ORDER BY price DESC`?",
+          "question_hi": "`ORDER BY price DESC` mein `DESC` kya karta hai?",
+          "options": ["Sorts from biggest to smallest", "Sorts from smallest to biggest", "Deletes the prices", "Describes the table"],
+          "answer": 0,
+          "explain": "DESC = descending = going down, from the biggest value to the smallest.",
+          "explain_hi": "DESC = descending = neeche jaana, sabse badi value se sabse chhoti tak.",
+          "simpler": "DESC = start at the top of the mountain and walk down.",
+          "simpler_hi": "DESC = pahaad ki choti se shuru karke neeche aao.",
+          "hints": ["The normal order is smallest first.", "DESC flips it."],
+          "hints_hi": ["Normal order mein chhota pehle.", "DESC ulta karta hai."]
+        },
+        {
+          "type": "predict",
+          "question": "Which name does this show?",
+          "question_hi": "Yeh kaunsa naam dikhayega?",
+          "code": "SELECT name FROM customers\nORDER BY age\nLIMIT 1",
+          "showTable": "customers",
+          "options": ["Noah", "Mia", "Emma", "Priya"],
+          "answer": 0,
+          "explain": "Sorted by age (youngest first), the first row is Noah, who is 19.",
+          "explain_hi": "Age se sort (sabse chhota pehle), pehli row Noah hai, jo 19 ka hai.",
+          "simpler": "Line everyone up from young to old, take the first person.",
+          "simpler_hi": "Sabko chhote se bade tak line mein lagao, pehla insaan lo.",
+          "hints": ["ORDER BY age puts the youngest first.", "Who is the youngest customer?"],
+          "hints_hi": ["ORDER BY age sabse chhote ko pehle rakhta hai.", "Sabse chhota customer kaun?"]
+        },
+        {
+          "type": "arrange",
+          "question": "Show Kitchen products, cheapest first. Put the lines in the right order.",
+          "question_hi": "Kitchen products dikhao, sabse sasta pehle. Lines sahi order mein lagao.",
+          "lines": ["SELECT name, price", "FROM products", "WHERE category = 'Kitchen'", "ORDER BY price"],
+          "explain": "Always SELECT → FROM → WHERE → ORDER BY.",
+          "explain_hi": "Hamesha SELECT → FROM → WHERE → ORDER BY.",
+          "simpler": "What → from where → which rows → in what order.",
+          "simpler_hi": "Kya → kahan se → kaunsi rows → kis order mein.",
+          "hints": ["SELECT is always first.", "ORDER BY comes after WHERE."],
+          "hints_hi": ["SELECT hamesha pehle.", "ORDER BY, WHERE ke baad."]
+        },
+        {
+          "type": "bug",
+          "question": "This gives a syntax error. Tap the buggy line.",
+          "question_hi": "Yeh syntax error deta hai. Bug wali line pe tap karo.",
+          "lines": ["SELECT name FROM products", "LIMIT 3 ORDER BY price"],
+          "bugLine": 1,
+          "fixQuestion": "How do we fix line 2?",
+          "fixQuestion_hi": "Line 2 kaise theek karein?",
+          "fixOptions": ["ORDER BY price LIMIT 3", "ORDER price BY LIMIT 3", "LIMIT ORDER BY price 3"],
+          "fixAnswer": 0,
+          "explain": "ORDER BY must come before LIMIT. First sort, then cut.",
+          "explain_hi": "ORDER BY, LIMIT se pehle aana chahiye. Pehle sort, phir kaato.",
+          "simpler": "You sort the queue first, then let the first 3 people in.",
+          "simpler_hi": "Pehle line sort karo, phir pehle 3 logon ko andar jaane do.",
+          "hints": ["Remember the word order from card 4.", "LIMIT is always last."],
+          "hints_hi": ["Card 4 ka word order yaad karo.", "LIMIT hamesha last."]
+        },
+        {
+          "type": "sql",
+          "question": "Show the **name** and **price** of the **3 cheapest** products, cheapest first.",
+          "question_hi": "**3 sabse saste** products ka **name** aur **price** dikhao, sabse sasta pehle.",
+          "starter": "SELECT name, price FROM products\n",
+          "solution": "SELECT name, price FROM products\nORDER BY price\nLIMIT 3",
+          "ordered": true,
+          "explain": "ORDER BY price (cheapest first), then LIMIT 3: Notebook, Pen Set, USB Cable.",
+          "explain_hi": "ORDER BY price (sasta pehle), phir LIMIT 3: Notebook, Pen Set, USB Cable.",
+          "simpler": "Sort → cut after 3.",
+          "simpler_hi": "Sort → 3 ke baad kaato.",
+          "hints": ["ORDER BY price", "Then LIMIT 3"],
+          "hints_hi": ["ORDER BY price", "Phir LIMIT 3"]
+        },
+        {
+          "type": "sql",
+          "question": "Show all customer **names** sorted **A to Z**.",
+          "question_hi": "Saare customer **names** **A se Z** sort karke dikhao.",
+          "starter": "SELECT name FROM customers\n",
+          "solution": "SELECT name FROM customers\nORDER BY name",
+          "ordered": true,
+          "explain": "Sorting text with ORDER BY goes alphabetically: Daan, Emma, Liam…",
+          "explain_hi": "Text ko ORDER BY se sort karo toh alphabetical: Daan, Emma, Liam…",
+          "simpler": "ORDER BY name.",
+          "simpler_hi": "ORDER BY name.",
+          "hints": ["Sort by the name column.", "ORDER BY name"],
+          "hints_hi": ["name column se sort karo.", "ORDER BY name"]
+        }
+      ],
+      "apply": {
+        "type": "sql",
+        "intro": "🎁 Marketing wants to send a gift to the **3 youngest** customers. Show their **name** and **age**, youngest first.",
+        "intro_hi": "🎁 Marketing **3 sabse young** customers ko gift bhejna chahti hai. Unka **name** aur **age** dikhao, sabse chhota pehle.",
+        "starter": "",
+        "solution": "SELECT name, age FROM customers\nORDER BY age\nLIMIT 3",
+        "ordered": true,
+        "explain": "ORDER BY age then LIMIT 3: Noah (19), Priya (21), Emma (22).",
+        "explain_hi": "ORDER BY age phir LIMIT 3: Noah (19), Priya (21), Emma (22).",
+        "simpler": "Pick the columns, sort by age, keep 3.",
+        "simpler_hi": "Columns chuno, age se sort, 3 rakho.",
+        "hints": ["SELECT name, age FROM customers", "ORDER BY age LIMIT 3"],
+        "hints_hi": ["SELECT name, age FROM customers", "ORDER BY age LIMIT 3"]
+      },
+      "recap": [
+        "`ORDER BY col` sorts smallest first (ASC). Add `DESC` for biggest first.",
+        "`LIMIT n` keeps only the first n rows. Great for top 3s.",
+        "Word order: SELECT → FROM → WHERE → ORDER BY → LIMIT."
+      ],
+      "recap_hi": [
+        "`ORDER BY col` chhota pehle sort karta hai (ASC). Bada pehle ke liye `DESC`.",
+        "`LIMIT n` sirf pehli n rows rakhta hai. Top 3 ke liye badhiya.",
+        "Words ka order: SELECT → FROM → WHERE → ORDER BY → LIMIT."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "🛒",
+    "title": "Shop search",
+    "title_hi": "Shop search",
+    "story": "The shop's search bar is broken and customers are asking the staff instead. 😬 Answer their questions with SQL, using everything from this unit.",
+    "story_hi": "Shop ka search bar kharab hai aur customers staff se pooch rahe hain. 😬 Is unit ki har cheez use karke SQL se unke sawaalon ke jawab do.",
+    "tasks": [
+      {
+        "type": "sql",
+        "intro": "\"Which **Electronics** do you have **in stock**? Most expensive first, please.\" Show **name** and **price**.",
+        "intro_hi": "\"Aapke paas kaunse **Electronics** **stock mein** hain? Sabse mehenga pehle.\" **name** aur **price** dikhao.",
+        "starter": "",
+        "solution": "SELECT name, price FROM products\nWHERE category = 'Electronics' AND stock > 0\nORDER BY price DESC",
+        "ordered": true,
+        "explain": "Two rules with AND (category and stock > 0), then ORDER BY price DESC. Phone Case is out because its stock is 0.",
+        "explain_hi": "AND se do rules (category aur stock > 0), phir ORDER BY price DESC. Phone Case bahar hai kyunki stock 0 hai.",
+        "simpler": "Filter Electronics, filter in stock, sort expensive first.",
+        "simpler_hi": "Electronics filter, stock wale filter, mehenga pehle sort.",
+        "hints": ["WHERE category = 'Electronics' AND stock > 0", "ORDER BY price DESC"],
+        "hints_hi": ["WHERE category = 'Electronics' AND stock > 0", "ORDER BY price DESC"]
+      },
+      {
+        "type": "sql",
+        "intro": "\"Who are our **new customers** from **2024**?\" Show their **names** sorted **A to Z**.",
+        "intro_hi": "\"Hamare **2024** ke **naye customers** kaun hain?\" Unke **names** **A se Z** sort karke dikhao.",
+        "starter": "",
+        "solution": "SELECT name FROM customers\nWHERE joined_year = 2024\nORDER BY name",
+        "ordered": true,
+        "explain": "`WHERE joined_year = 2024` then `ORDER BY name`: Daan, Noah, Priya, Sofia.",
+        "explain_hi": "`WHERE joined_year = 2024` phir `ORDER BY name`: Daan, Noah, Priya, Sofia.",
+        "simpler": "Filter on joined_year, sort by name.",
+        "simpler_hi": "joined_year pe filter, name se sort.",
+        "hints": ["The column is called joined_year.", "WHERE joined_year = 2024 ORDER BY name"],
+        "hints_hi": ["Column ka naam joined_year hai.", "WHERE joined_year = 2024 ORDER BY name"]
+      },
+      {
+        "type": "sql",
+        "intro": "\"What are your **2 cheapest** products that are **not Stationery**?\" Show **name** and **price**, cheapest first.",
+        "intro_hi": "\"Aapke **2 sabse saste** products jo **Stationery nahi** hain?\" **name** aur **price** dikhao, sasta pehle.",
+        "starter": "",
+        "solution": "SELECT name, price FROM products\nWHERE NOT category = 'Stationery'\nORDER BY price\nLIMIT 2",
+        "ordered": true,
+        "alsoCorrect": ["SELECT name, price FROM products WHERE category != 'Stationery' ORDER BY price LIMIT 2"],
+        "explain": "NOT (or !=) removes Stationery, ORDER BY price sorts, LIMIT 2 keeps USB Cable and Coffee Mug.",
+        "explain_hi": "NOT (ya !=) Stationery hatata hai, ORDER BY price sort karta hai, LIMIT 2 se USB Cable aur Coffee Mug.",
+        "simpler": "Filter → sort → keep 2.",
+        "simpler_hi": "Filter → sort → 2 rakho.",
+        "hints": ["WHERE NOT category = 'Stationery'", "ORDER BY price LIMIT 2"],
+        "hints_hi": ["WHERE NOT category = 'Stationery'", "ORDER BY price LIMIT 2"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "id": "pandas-3",
+  "track": "pandas",
+  "title": "Combining & ML-ready",
+  "title_hi": "Jodna aur ML ke liye taiyaar",
+  "subtitle": "merge, concat, pivot tables, dates, one-hot, scikit-learn",
+  "subtitle_hi": "merge, concat, pivot tables, dates, one-hot, scikit-learn",
+  "lessons": [
+    {
+      "id": "pd-merge",
+      "title": "Joining tables: merge",
+      "minutes": 6,
+      "hook": {
+        "emoji": "🔗",
+        "title": "JOIN, the pandas way",
+        "title_hi": "JOIN, pandas wala tareeka",
+        "text": "The shop keeps **orders** in one file and **customers** in another, linked by `customer_id`. In SQL you used `JOIN`. In pandas it's `merge`.",
+        "text_hi": "Shop **orders** ek file mein aur **customers** doosri mein rakhta hai, `customer_id` se jude hue. SQL mein tumne `JOIN` use kiya tha. pandas mein yeh `merge` hai."
+      },
+      "learn": [
+        {
+          "title": "pd.merge(left, right, on=…)",
+          "title_hi": "pd.merge(left, right, on=…)",
+          "text": "`pd.merge(orders, customers, on='customer_id')` puts each order next to its customer's details. The `on` column must exist in **both** tables. By default only rows that match on both sides stay, like SQL `INNER JOIN`.",
+          "text_hi": "`pd.merge(orders, customers, on='customer_id')` har order ke saath uske customer ki details rakhta hai. `on` column **dono** tables mein hona chahiye. Default mein sirf dono taraf match hone wali rows bachti hain, SQL `INNER JOIN` jaisa.",
+          "code": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\nmerged = pd.merge(orders, customers, on='customer_id')\nprint(merged)",
+          "output": "   order_id  customer_id product  qty name     city\n0       101            1     Mug    2  Ana    Delft\n1       102            2     Pen   10  Ben  Utrecht\n2       103            1    Lamp    1  Ana    Delft",
+          "liveTable": true,
+          "files": {
+            "orders.csv": "order_id,customer_id,product,qty\n101,1,Mug,2\n102,2,Pen,10\n103,1,Lamp,1\n104,4,Notebook,3\n",
+            "customers.csv": "customer_id,name,city\n1,Ana,Delft\n2,Ben,Utrecht\n3,Cy,Leiden\n"
+          }
+        },
+        {
+          "title": "Keep everything: how='left'",
+          "title_hi": "Sab rakho: how='left'",
+          "text": "Order 104 belongs to customer 4, who isn't in the customer file, so the inner merge dropped it. `how='left'` keeps **every** row of the left table and puts NaN where there's no match, like SQL `LEFT JOIN`.",
+          "text_hi": "Order 104 customer 4 ka hai, jo customer file mein nahi hai, toh inner merge ne use hata diya. `how='left'` left table ki **har** row rakhta hai aur jahan match nahi wahan NaN daalta hai, SQL `LEFT JOIN` jaisa.",
+          "code": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\nmerged = pd.merge(orders, customers, on='customer_id', how='left')\nprint(len(merged), merged['name'].isna().sum())",
+          "output": "4 1",
+          "files": {
+            "orders.csv": "order_id,customer_id,product,qty\n101,1,Mug,2\n102,2,Pen,10\n103,1,Lamp,1\n104,4,Notebook,3\n",
+            "customers.csv": "customer_id,name,city\n1,Ana,Delft\n2,Ben,Utrecht\n3,Cy,Leiden\n"
+          }
+        },
+        {
+          "title": "Why merge?",
+          "title_hi": "merge kyun?",
+          "text": "After merging, all your tools work on the combined table. Example: merge, then `groupby('city')['qty'].sum()` tells you how much each city ordered.",
+          "text_hi": "Merge ke baad tumhare saare tools jude hue table pe chalte hain. Jaise: merge, phir `groupby('city')['qty'].sum()` batata hai har city ne kitna order kiya."
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "What does the `on='customer_id'` part do?",
+          "question_hi": "`on='customer_id'` kya karta hai?",
+          "options": ["It names the column used to match rows from both tables", "It sorts the table by customer_id", "It deletes the customer_id column", "It renames customer_id"],
+          "answer": 0,
+          "explain": "merge looks for rows with the same customer_id in both tables and glues them together.",
+          "explain_hi": "merge dono tables mein same customer_id wali rows dhoondh kar unhe jod deta hai.",
+          "simpler": "on = the matching column.",
+          "simpler_hi": "on = match karne wala column.",
+          "hints": ["Like SQL ON orders.customer_id = customers.customer_id.", "Card 1."],
+          "hints_hi": ["SQL ON orders.customer_id = customers.customer_id jaisa.", "Card 1."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\nm = pd.merge(orders, customers, on='customer_id')\nprint(len(m[m['name'] == 'Ana']))",
+          "files": {
+            "orders.csv": "order_id,customer_id,product,qty\n101,1,Mug,2\n102,2,Pen,10\n103,1,Lamp,1\n104,4,Notebook,3\n",
+            "customers.csv": "customer_id,name,city\n1,Ana,Delft\n2,Ben,Utrecht\n3,Cy,Leiden\n"
+          },
+          "options": ["2", "1", "3", "0"],
+          "answer": 0,
+          "explain": "Ana is customer 1, and customer 1 placed orders 101 and 103.",
+          "explain_hi": "Ana customer 1 hai, aur customer 1 ne orders 101 aur 103 diye.",
+          "simpler": "How many orders have customer_id 1?",
+          "simpler_hi": "Kitne orders ka customer_id 1 hai?",
+          "hints": ["Find Ana's id.", "Count orders with that id."],
+          "hints_hi": ["Ana ki id dhoondho.", "Us id ke orders gino."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\nm = pd.merge(customers, orders, on='customer_id', how='left')\nprint(len(m))",
+          "files": {
+            "orders.csv": "order_id,customer_id,product,qty\n101,1,Mug,2\n102,2,Pen,10\n103,1,Lamp,1\n104,4,Notebook,3\n",
+            "customers.csv": "customer_id,name,city\n1,Ana,Delft\n2,Ben,Utrecht\n3,Cy,Leiden\n"
+          },
+          "options": ["4", "3", "5", "2"],
+          "answer": 0,
+          "explain": "Now **customers** is on the left. Ana has 2 orders (2 rows), Ben 1, Cy none but is kept with NaN (1 row) = 4.",
+          "explain_hi": "Ab **customers** left mein hai. Ana ke 2 orders (2 rows), Ben 1, Cy ka koi nahi par NaN ke saath rakha (1 row) = 4.",
+          "simpler": "Every customer stays; one row per order.",
+          "simpler_hi": "Har customer rehta hai; har order ki ek row.",
+          "hints": ["Which table is on the left?", "Ana 2 + Ben 1 + Cy 1."],
+          "hints_hi": ["Left mein kaunsi table hai?", "Ana 2 + Ben 1 + Cy 1."]
+        },
+        {
+          "type": "match",
+          "question": "Match pandas with SQL.",
+          "question_hi": "pandas ko SQL se milao.",
+          "pairs": [
+            ["pd.merge(a, b, on='id')", "INNER JOIN … ON id"],
+            ["how='left'", "LEFT JOIN"],
+            ["NaN after a left merge", "no matching row"],
+            ["on='id'", "the key column"]
+          ],
+          "explain": "Same ideas as SQL joins: a key column, inner keeps matches, left keeps everything on the left.",
+          "explain_hi": "SQL joins wale hi ideas: key column, inner matches rakhta hai, left, left wali sab rows.",
+          "simpler": "merge = JOIN.",
+          "simpler_hi": "merge = JOIN.",
+          "hints": ["Default merge = inner.", "NaN = nothing found."],
+          "hints_hi": ["Default merge = inner.", "NaN = kuch nahi mila."]
+        },
+        {
+          "type": "bug",
+          "question": "This should list every order with the customer's name. Tap the buggy line.",
+          "question_hi": "Yeh har order customer ke naam ke saath dikhana chahiye. Galat line tap karo.",
+          "files": {
+            "orders.csv": "order_id,customer_id,product,qty\n101,1,Mug,2\n102,2,Pen,10\n103,1,Lamp,1\n104,4,Notebook,3\n",
+            "customers.csv": "customer_id,name,city\n1,Ana,Delft\n2,Ben,Utrecht\n3,Cy,Leiden\n"
+          },
+          "lines": ["import pandas as pd", "orders = pd.read_csv('orders.csv')", "customers = pd.read_csv('customers.csv')", "m = pd.merge(orders, customers, on='name')", "print(len(m))"],
+          "bugLine": 3,
+          "fixOptions": ["m = pd.merge(orders, customers, on='customer_id')", "m = pd.merge(orders, customers)", "m = orders + customers"],
+          "fixAnswer": 0,
+          "output": "3",
+          "explain": "The orders table has no `name` column; the shared column is customer_id.",
+          "explain_hi": "Orders table mein `name` column nahi hai; dono mein common column customer_id hai.",
+          "simpler": "Join on the column both tables have.",
+          "simpler_hi": "Us column pe jodo jo dono mein hai.",
+          "hints": ["Look at the orders columns.", "Which column is in both files?"],
+          "hints_hi": ["Orders ke columns dekho.", "Kaunsa column dono files mein hai?"]
+        },
+        {
+          "type": "code",
+          "question": "Merge orders with customers (inner) and store the **total qty per city** in `per_city`.",
+          "question_hi": "Orders ko customers ke saath merge karo (inner) aur **har city ki kul qty** `per_city` mein rakho.",
+          "files": {
+            "orders.csv": "order_id,customer_id,product,qty\n101,1,Mug,2\n102,2,Pen,10\n103,1,Lamp,1\n104,4,Notebook,3\n",
+            "customers.csv": "customer_id,name,city\n1,Ana,Delft\n2,Ben,Utrecht\n3,Cy,Leiden\n"
+          },
+          "starter": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\n",
+          "solution": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\nm = pd.merge(orders, customers, on='customer_id')\nper_city = m.groupby('city')['qty'].sum()\nprint(per_city)",
+          "tests": {
+            "asserts": [{ "code": "dict(per_city) == {'Delft': 3, 'Utrecht': 10}", "msg": "per_city should be Delft 3, Utrecht 10.", "msg_hi": "per_city Delft 3, Utrecht 10 hona chahiye." }]
+          },
+          "explain": "Ana (Delft) ordered 2 + 1 = 3; Ben (Utrecht) ordered 10. Order 104 has no customer, so it drops out.",
+          "explain_hi": "Ana (Delft) ne 2 + 1 = 3 order kiye; Ben (Utrecht) ne 10. Order 104 ka customer nahi, toh woh hat jaata hai.",
+          "simpler": "merge, then groupby('city').",
+          "simpler_hi": "merge, phir groupby('city').",
+          "hints": ["m = pd.merge(orders, customers, on='customer_id')", "per_city = m.groupby('city')['qty'].sum()"],
+          "hints_hi": ["m = pd.merge(orders, customers, on='customer_id')", "per_city = m.groupby('city')['qty'].sum()"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🕵️ Find the lost order: do a **left** merge of orders with customers, and store the `order_id` of the order with **no known customer** in `lost`.",
+        "intro_hi": "🕵️ Khoya order dhoondho: orders ko customers ke saath **left** merge karo, aur jis order ka **koi customer nahi** uska `order_id` `lost` mein rakho.",
+        "files": {
+          "orders.csv": "order_id,customer_id,product,qty\n101,1,Mug,2\n102,2,Pen,10\n103,1,Lamp,1\n104,4,Notebook,3\n",
+          "customers.csv": "customer_id,name,city\n1,Ana,Delft\n2,Ben,Utrecht\n3,Cy,Leiden\n"
+        },
+        "starter": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\n",
+        "solution": "import pandas as pd\n\norders = pd.read_csv('orders.csv')\ncustomers = pd.read_csv('customers.csv')\nm = pd.merge(orders, customers, on='customer_id', how='left')\nmissing = m[m['name'].isna()]\nlost = missing['order_id'].iloc[0]\nprint(lost)",
+        "tests": {
+          "output": "104",
+          "asserts": [{ "code": "lost == 104", "msg": "`lost` should be 104.", "msg_hi": "`lost` 104 hona chahiye." }]
+        },
+        "explain": "The left merge keeps order 104 with NaN for name; isna() finds it.",
+        "explain_hi": "Left merge order 104 ko name NaN ke saath rakhta hai; isna() use dhoondhta hai.",
+        "simpler": "Left merge → rows where name is NaN.",
+        "simpler_hi": "Left merge → woh rows jahan name NaN hai.",
+        "hints": ["m = pd.merge(orders, customers, on='customer_id', how='left')", "lost = m[m['name'].isna()]['order_id'].iloc[0]"],
+        "hints_hi": ["m = pd.merge(orders, customers, on='customer_id', how='left')", "lost = m[m['name'].isna()]['order_id'].iloc[0]"]
+      },
+      "recap": [
+        "`pd.merge(a, b, on='key')` joins two tables on a shared column (= INNER JOIN).",
+        "`how='left'` keeps every left row and fills NaN where nothing matches (= LEFT JOIN).",
+        "After a merge, use filter / groupby on the combined table as usual."
+      ],
+      "recap_hi": [
+        "`pd.merge(a, b, on='key')` do tables ko common column pe jodta hai (= INNER JOIN).",
+        "`how='left'` left ki har row rakhta hai aur jahan match nahi wahan NaN (= LEFT JOIN).",
+        "Merge ke baad jude table pe hamesha ki tarah filter / groupby karo."
+      ]
+    },
+    {
+      "id": "pd-reshape",
+      "title": "Stacking & pivot tables",
+      "minutes": 6,
+      "hook": {
+        "emoji": "🧱",
+        "title": "More rows, or a new shape",
+        "title_hi": "Zyada rows, ya naya shape",
+        "text": "January and February sales come in **two files**: stack them. And the owner wants a grid with days down the side and categories across the top: a **pivot table**, like in Excel.",
+        "text_hi": "January aur February ki sales **do files** mein aati hain: unhe upar-neeche jodo. Aur owner ko ek grid chahiye, side mein din aur upar categories: ek **pivot table**, Excel jaisa."
+      },
+      "learn": [
+        {
+          "title": "pd.concat: stack tables",
+          "title_hi": "pd.concat: tables jodo",
+          "text": "`pd.concat([jan, feb])` puts feb's rows **under** jan's rows. The columns must have the same names. Add `ignore_index=True` for fresh row labels 0, 1, 2 ….",
+          "text_hi": "`pd.concat([jan, feb])` feb ki rows ko jan ki rows ke **neeche** rakhta hai. Columns ke naam same hone chahiye. Naye labels 0, 1, 2 … ke liye `ignore_index=True` lagao.",
+          "code": "import pandas as pd\n\njan = pd.read_csv('jan.csv')\nfeb = pd.read_csv('feb.csv')\nboth = pd.concat([jan, feb], ignore_index=True)\nprint(both)",
+          "output": "     item  qty\n0   Latte   40\n1     Tea   25\n2   Latte   35\n3     Tea   30\n4  Muffin   12",
+          "liveTable": true,
+          "files": { "jan.csv": "item,qty\nLatte,40\nTea,25\n", "feb.csv": "item,qty\nLatte,35\nTea,30\nMuffin,12\n" }
+        },
+        {
+          "title": "merge vs concat",
+          "title_hi": "merge vs concat",
+          "text": "**concat** adds more rows of the **same kind** (more sales). **merge** adds more **columns** by matching a key (sales + customer details). Pick by asking: do I want a longer table or a wider one?",
+          "text_hi": "**concat** **same tarah** ki aur rows jodta hai (aur sales). **merge** key match karke aur **columns** jodta hai (sales + customer details). Poochho: lambi table chahiye ya chaudi?"
+        },
+        {
+          "title": "pivot_table: a summary grid",
+          "title_hi": "pivot_table: summary grid",
+          "text": "`df.pivot_table(index='day', columns='category', values='qty', aggfunc='sum', fill_value=0)` puts days as rows, categories as columns, and the summed qty in each box. `fill_value=0` puts 0 in empty boxes.",
+          "text_hi": "`df.pivot_table(index='day', columns='category', values='qty', aggfunc='sum', fill_value=0)` din ko rows, categories ko columns, aur har dabbe mein qty ka sum rakhta hai. `fill_value=0` khaali dabbon mein 0 daalta hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ngrid = df.pivot_table(index='day', columns='category', values='qty', aggfunc='sum', fill_value=0)\nprint(grid)",
+          "output": "category  coffee  food  tea\nday                        \nMon           12    10    8\nTue           15     7    5\nWed           20     6    0",
+          "liveTable": true,
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\njan = pd.read_csv('jan.csv')\nfeb = pd.read_csv('feb.csv')\nboth = pd.concat([jan, feb], ignore_index=True)\nprint(both.shape)",
+          "files": { "jan.csv": "item,qty\nLatte,40\nTea,25\n", "feb.csv": "item,qty\nLatte,35\nTea,30\nMuffin,12\n" },
+          "options": ["(5, 2)", "(2, 5)", "(3, 2)", "(5, 4)"],
+          "answer": 0,
+          "explain": "2 rows + 3 rows = 5 rows; still the same 2 columns.",
+          "explain_hi": "2 rows + 3 rows = 5 rows; columns wahi 2.",
+          "simpler": "concat makes the table longer, not wider.",
+          "simpler_hi": "concat table lambi karta hai, chaudi nahi.",
+          "hints": ["Add the rows.", "Columns don't change."],
+          "hints_hi": ["Rows jodo.", "Columns nahi badalte."]
+        },
+        {
+          "type": "mcq",
+          "question": "You have this week's café sales and a file with each item's **supplier**. Which do you use to add the supplier to each sale?",
+          "question_hi": "Tumhare paas is hafte ki café sales aur har item ke **supplier** wali file hai. Har sale mein supplier jodne ke liye kya use karoge?",
+          "options": ["merge on 'item'", "concat", "pivot_table", "sort_values"],
+          "answer": 0,
+          "explain": "You want a new **column** (supplier) matched by item, so merge.",
+          "explain_hi": "Tumhe item se match karke naya **column** (supplier) chahiye, toh merge.",
+          "simpler": "Wider table → merge.",
+          "simpler_hi": "Chaudi table → merge.",
+          "hints": ["Card 2.", "Longer or wider?"],
+          "hints_hi": ["Card 2.", "Lambi ya chaudi?"]
+        },
+        {
+          "type": "fill",
+          "question": "Make a grid of **total qty** with days as rows and categories as columns.",
+          "question_hi": "**Kul qty** ka grid banao, din rows aur categories columns.",
+          "code": "import pandas as pd\ndf = pd.read_csv('cafe.csv')\ngrid = df.pivot_table(index='___', columns='___', values='qty', aggfunc='sum', fill_value=0)\nprint(grid.loc['Wed', 'tea'])",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["day", "category", "item", "price"],
+          "answers": ["day", "category"],
+          "output": "0",
+          "explain": "index = the rows (day), columns = across the top (category). No tea on Wednesday, so fill_value gives 0.",
+          "explain_hi": "index = rows (day), columns = upar (category). Wednesday ko tea nahi, toh fill_value 0 deta hai.",
+          "simpler": "index → down, columns → across.",
+          "simpler_hi": "index → neeche, columns → upar.",
+          "hints": ["Days go down the side.", "Categories go across the top."],
+          "hints_hi": ["Din side mein neeche.", "Categories upar."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ngrid = df.pivot_table(index='day', columns='category', values='qty', aggfunc='sum', fill_value=0)\nprint(grid.loc['Wed', 'coffee'])",
+          "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+          "options": ["20", "11", "9", "2"],
+          "answer": 0,
+          "explain": "Wednesday has two coffee rows, Espresso 9 and Latte 11, and aggfunc='sum' adds them: 20.",
+          "explain_hi": "Wednesday ki do coffee rows hain, Espresso 9 aur Latte 11, aur aggfunc='sum' unhe jodta hai: 20.",
+          "simpler": "All Wednesday coffee, added up.",
+          "simpler_hi": "Wednesday ki saari coffee, jodi hui.",
+          "hints": ["Espresso is coffee too.", "9 + 11"],
+          "hints_hi": ["Espresso bhi coffee hai.", "9 + 11"]
+        },
+        {
+          "type": "code",
+          "question": "Stack jan and feb (fresh index) into `both`, then store the total qty **per item** over both months in `per_item`.",
+          "question_hi": "jan aur feb ko (naye index ke saath) `both` mein jodo, phir dono mahinon ki **har item** ki kul qty `per_item` mein rakho.",
+          "files": { "jan.csv": "item,qty\nLatte,40\nTea,25\n", "feb.csv": "item,qty\nLatte,35\nTea,30\nMuffin,12\n" },
+          "starter": "import pandas as pd\n\njan = pd.read_csv('jan.csv')\nfeb = pd.read_csv('feb.csv')\n",
+          "solution": "import pandas as pd\n\njan = pd.read_csv('jan.csv')\nfeb = pd.read_csv('feb.csv')\nboth = pd.concat([jan, feb], ignore_index=True)\nper_item = both.groupby('item')['qty'].sum()\nprint(per_item)",
+          "tests": {
+            "asserts": [
+              { "code": "len(both) == 5 and list(both.index) == [0, 1, 2, 3, 4]", "msg": "`both` should have 5 rows with index 0–4 (ignore_index=True).", "msg_hi": "`both` mein 5 rows index 0–4 ke saath (ignore_index=True)." },
+              { "code": "dict(per_item) == {'Latte': 75, 'Muffin': 12, 'Tea': 55}", "msg": "per_item should be Latte 75, Muffin 12, Tea 55.", "msg_hi": "per_item Latte 75, Muffin 12, Tea 55 hona chahiye." }
+            ]
+          },
+          "explain": "concat stacks the months, groupby adds them per item: Latte 40 + 35 = 75.",
+          "explain_hi": "concat mahine jodta hai, groupby har item ka jod: Latte 40 + 35 = 75.",
+          "simpler": "concat, then groupby('item').",
+          "simpler_hi": "concat, phir groupby('item').",
+          "hints": ["both = pd.concat([jan, feb], ignore_index=True)", "per_item = both.groupby('item')['qty'].sum()"],
+          "hints_hi": ["both = pd.concat([jan, feb], ignore_index=True)", "per_item = both.groupby('item')['qty'].sum()"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "📋 Make the owner's grid of **revenue**: add `revenue` = price × qty, then a pivot table `grid` with **items** as rows, **days** as columns, summed revenue, and 0 in empty boxes. Store Latte's Tuesday revenue in `latte_tue`.",
+        "intro_hi": "📋 Owner ke liye **revenue** ka grid banao: `revenue` = price × qty jodo, phir pivot table `grid` jisme **items** rows, **days** columns, revenue ka sum, aur khaali dabbon mein 0. Latte ka Tuesday revenue `latte_tue` mein rakho.",
+        "files": { "cafe.csv": "day,item,category,price,qty\nMon,Latte,coffee,3.5,12\nMon,Tea,tea,2.0,8\nMon,Croissant,food,2.5,10\nTue,Latte,coffee,3.5,15\nTue,Tea,tea,2.0,5\nTue,Muffin,food,3.0,7\nWed,Espresso,coffee,2.5,9\nWed,Latte,coffee,3.5,11\nWed,Croissant,food,2.5,6\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('cafe.csv')\ndf['revenue'] = df['price'] * df['qty']\ngrid = df.pivot_table(index='item', columns='day', values='revenue', aggfunc='sum', fill_value=0)\nlatte_tue = grid.loc['Latte', 'Tue']\nprint(grid)",
+        "tests": {
+          "asserts": [
+            { "code": "grid.shape == (5, 3)", "msg": "grid should have 5 items as rows and 3 days as columns.", "msg_hi": "grid mein 5 items rows aur 3 din columns hone chahiye." },
+            { "code": "grid.loc['Muffin', 'Mon'] == 0", "msg": "Use fill_value=0 so empty boxes show 0.", "msg_hi": "fill_value=0 use karo taaki khaali dabbe 0 dikhayein." },
+            { "code": "abs(latte_tue - 52.5) < 1e-9", "msg": "`latte_tue` should be 3.5 × 15 = 52.5.", "msg_hi": "`latte_tue` 3.5 × 15 = 52.5 hona chahiye." }
+          ]
+        },
+        "explain": "index='item', columns='day', values='revenue'. Latte on Tuesday: 3.5 × 15 = 52.5.",
+        "explain_hi": "index='item', columns='day', values='revenue'. Tuesday ko Latte: 3.5 × 15 = 52.5.",
+        "simpler": "Card 3 with item/day swapped in.",
+        "simpler_hi": "Card 3, item/day badal ke.",
+        "hints": ["df['revenue'] = df['price'] * df['qty']", "grid = df.pivot_table(index='item', columns='day', values='revenue', aggfunc='sum', fill_value=0)"],
+        "hints_hi": ["df['revenue'] = df['price'] * df['qty']", "grid = df.pivot_table(index='item', columns='day', values='revenue', aggfunc='sum', fill_value=0)"]
+      },
+      "recap": [
+        "`pd.concat([a, b], ignore_index=True)` stacks rows: a longer table.",
+        "merge = wider (new columns by key); concat = longer (more rows).",
+        "`pivot_table(index=…, columns=…, values=…, aggfunc='sum', fill_value=0)` makes a summary grid."
+      ],
+      "recap_hi": [
+        "`pd.concat([a, b], ignore_index=True)` rows jodta hai: lambi table.",
+        "merge = chaudi (key se naye columns); concat = lambi (aur rows).",
+        "`pivot_table(index=…, columns=…, values=…, aggfunc='sum', fill_value=0)` summary grid banata hai."
+      ]
+    },
+    {
+      "id": "pd-dates",
+      "title": "Working with dates",
+      "minutes": 5,
+      "hook": {
+        "emoji": "📅",
+        "title": "Is Saturday busier?",
+        "title_hi": "Kya Saturday zyada busy hai?",
+        "text": "Dates in a CSV are just text like \"2026-03-07\". Turn them into **real dates** and pandas can tell you the weekday, the month, and how many days passed.",
+        "text_hi": "CSV mein dates sirf \"2026-03-07\" jaisa text hoti hain. Unhe **asli dates** banao toh pandas weekday, mahina, aur kitne din beete, sab bata sakta hai."
+      },
+      "learn": [
+        {
+          "title": "pd.to_datetime",
+          "title_hi": "pd.to_datetime",
+          "text": "`df['date'] = pd.to_datetime(df['date'])` turns text into dates. The safest text format is year-month-day: **2026-03-07**.",
+          "text_hi": "`df['date'] = pd.to_datetime(df['date'])` text ko dates banata hai. Sabse safe text format year-month-day hai: **2026-03-07**."
+        },
+        {
+          "title": "The .dt toolbox",
+          "title_hi": ".dt toolbox",
+          "text": "Like `.str` for text, dates have `.dt`: `.dt.day_name()` gives 'Monday' etc., `.dt.month` gives 1–12, `.dt.day` the day of the month. Great for new columns.",
+          "text_hi": "Text ke `.str` jaisa, dates ke paas `.dt` hai: `.dt.day_name()` 'Monday' wagairah deta hai, `.dt.month` 1–12, `.dt.day` mahine ka din. Naye columns ke liye badhiya.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('visits.csv')\ndf['date'] = pd.to_datetime(df['date'])\ndf['weekday'] = df['date'].dt.day_name()\nprint(df[['customer', 'weekday', 'spent']])",
+          "output": "  customer    weekday  spent\n0      Ana     Monday    4.5\n1      Ben  Wednesday    7.0\n2      Ana   Saturday    3.0\n3       Cy     Sunday    9.5\n4      Ben    Tuesday    5.0",
+          "liveTable": true,
+          "files": { "visits.csv": "date,customer,spent\n2026-03-02,Ana,4.5\n2026-03-04,Ben,7.0\n2026-03-07,Ana,3.0\n2026-03-08,Cy,9.5\n2026-03-10,Ben,5.0\n" }
+        },
+        {
+          "title": "Comparing and subtracting",
+          "title_hi": "Compare aur ghatana",
+          "text": "You can filter with dates: `df[df['date'] >= '2026-03-07']`. Subtracting two dates gives a gap; `.dt.days` turns it into a number of days.",
+          "text_hi": "Dates se filter kar sakte ho: `df[df['date'] >= '2026-03-07']`. Do dates ghataane se gap milta hai; `.dt.days` use dinon ki ginti banata hai.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('visits.csv')\ndf['date'] = pd.to_datetime(df['date'])\nprint(len(df[df['date'] >= '2026-03-07']))\nprint((df['date'] - df['date'].min()).dt.days.tolist())",
+          "output": "3\n[0, 2, 5, 6, 8]",
+          "files": { "visits.csv": "date,customer,spent\n2026-03-02,Ana,4.5\n2026-03-04,Ben,7.0\n2026-03-07,Ana,3.0\n2026-03-08,Cy,9.5\n2026-03-10,Ben,5.0\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Why use `pd.to_datetime` first?",
+          "question_hi": "Pehle `pd.to_datetime` kyun use karte hain?",
+          "options": ["So pandas treats the text as real dates (weekday, month, subtracting…)", "To make the file smaller", "To sort the columns", "Dates can't be read from a CSV at all"],
+          "answer": 0,
+          "explain": "From the CSV, \"2026-03-07\" is just text. After to_datetime, .dt and date maths work.",
+          "explain_hi": "CSV se \"2026-03-07\" sirf text hai. to_datetime ke baad .dt aur date maths chalte hain.",
+          "simpler": "Text → real date.",
+          "simpler_hi": "Text → asli date.",
+          "hints": ["Card 1.", "Can text know it's a Saturday?"],
+          "hints_hi": ["Card 1.", "Kya text jaanta hai ki Saturday hai?"]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.read_csv('visits.csv')\ndf['date'] = pd.to_datetime(df['date'])\nprint(df['date'].dt.day.max())",
+          "files": { "visits.csv": "date,customer,spent\n2026-03-02,Ana,4.5\n2026-03-04,Ben,7.0\n2026-03-07,Ana,3.0\n2026-03-08,Cy,9.5\n2026-03-10,Ben,5.0\n" },
+          "options": ["10", "3", "2026", "8"],
+          "answer": 0,
+          "explain": ".dt.day is the day of the month: 2, 4, 7, 8, 10. The biggest is 10.",
+          "explain_hi": ".dt.day mahine ka din hai: 2, 4, 7, 8, 10. Sabse bada 10.",
+          "simpler": "The last number in each date.",
+          "simpler_hi": "Har date ka aakhri number.",
+          "hints": ["day, not month or year.", "Look at the end of each date."],
+          "hints_hi": ["day, month ya year nahi.", "Har date ka ant dekho."]
+        },
+        {
+          "type": "fill",
+          "question": "Add a `month` column (1–12) to the visits.",
+          "question_hi": "Visits mein `month` column (1–12) jodo.",
+          "code": "import pandas as pd\ndf = pd.read_csv('visits.csv')\ndf['date'] = pd.___(df['date'])\ndf['month'] = df['date'].___.month\nprint(df['month'].unique().tolist())",
+          "files": { "visits.csv": "date,customer,spent\n2026-03-02,Ana,4.5\n2026-03-04,Ben,7.0\n2026-03-07,Ana,3.0\n2026-03-08,Cy,9.5\n2026-03-10,Ben,5.0\n" },
+          "options": ["to_datetime", "dt", "str", "read_csv"],
+          "answers": ["to_datetime", "dt"],
+          "output": "[3]",
+          "explain": "to_datetime makes real dates; .dt.month takes the month. All visits are in March (3).",
+          "explain_hi": "to_datetime asli dates banata hai; .dt.month mahina leta hai. Saari visits March (3) mein hain.",
+          "simpler": "Dates use .dt, text uses .str.",
+          "simpler_hi": "Dates .dt use karti hain, text .str.",
+          "hints": ["First convert.", "The date toolbox is .dt."],
+          "hints_hi": ["Pehle convert karo.", "Date toolbox .dt hai."]
+        },
+        {
+          "type": "arrange",
+          "question": "Arrange the lines to print how much was spent at the **weekend**.",
+          "question_hi": "**Weekend** pe kitna kharch hua, print karne ke liye lines lagao.",
+          "files": { "visits.csv": "date,customer,spent\n2026-03-02,Ana,4.5\n2026-03-04,Ben,7.0\n2026-03-07,Ana,3.0\n2026-03-08,Cy,9.5\n2026-03-10,Ben,5.0\n" },
+          "lines": ["import pandas as pd", "df = pd.read_csv('visits.csv')", "df['date'] = pd.to_datetime(df['date'])", "df['weekday'] = df['date'].dt.day_name()", "weekend = df[df['weekday'].isin(['Saturday', 'Sunday'])]", "print(weekend['spent'].sum())"],
+          "output": "12.5",
+          "explain": "Read → convert → weekday column → filter Saturday/Sunday → sum: 3.0 + 9.5 = 12.5.",
+          "explain_hi": "Padho → convert → weekday column → Saturday/Sunday filter → sum: 3.0 + 9.5 = 12.5.",
+          "simpler": "You need the weekday before you can filter on it.",
+          "simpler_hi": "Filter karne se pehle weekday chahiye.",
+          "hints": ["Convert before using .dt.", "Filter after making weekday."],
+          "hints_hi": [".dt se pehle convert.", "weekday banane ke baad filter."]
+        },
+        {
+          "type": "code",
+          "question": "Convert the dates, then store the visits **from 2026-03-05 on** in `late` and their total spent in `late_spent`.",
+          "question_hi": "Dates convert karo, phir **2026-03-05 se** wali visits `late` mein aur unka kul kharch `late_spent` mein rakho.",
+          "files": { "visits.csv": "date,customer,spent\n2026-03-02,Ana,4.5\n2026-03-04,Ben,7.0\n2026-03-07,Ana,3.0\n2026-03-08,Cy,9.5\n2026-03-10,Ben,5.0\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('visits.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('visits.csv')\ndf['date'] = pd.to_datetime(df['date'])\nlate = df[df['date'] >= '2026-03-05']\nlate_spent = late['spent'].sum()\nprint(late_spent)",
+          "tests": {
+            "output": "17.5",
+            "asserts": [
+              { "code": "len(late) == 3", "msg": "`late` should have 3 visits (7th, 8th, 10th).", "msg_hi": "`late` mein 3 visits (7, 8, 10 tareekh)." },
+              { "code": "abs(late_spent - 17.5) < 1e-9", "msg": "`late_spent` should be 3.0 + 9.5 + 5.0 = 17.5.", "msg_hi": "`late_spent` 3.0 + 9.5 + 5.0 = 17.5 hona chahiye." }
+            ]
+          },
+          "explain": "After to_datetime you can compare a date column with a date written as text.",
+          "explain_hi": "to_datetime ke baad date column ko text mein likhi date se compare kar sakte ho.",
+          "simpler": "Convert, filter with >=, sum.",
+          "simpler_hi": "Convert, >= se filter, sum.",
+          "hints": ["df['date'] = pd.to_datetime(df['date'])", "late = df[df['date'] >= '2026-03-05']"],
+          "hints_hi": ["df['date'] = pd.to_datetime(df['date'])", "late = df[df['date'] >= '2026-03-05']"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🗓️ Which **weekday** earns the most? Add a `weekday` column and store the total spent **per weekday** in `per_weekday`, and the best weekday in `best`.",
+        "intro_hi": "🗓️ Kaunsa **weekday** sabse zyada kamaata hai? `weekday` column jodo aur **har weekday** ka kul kharch `per_weekday` mein, aur best weekday `best` mein rakho.",
+        "files": { "visits.csv": "date,customer,spent\n2026-03-02,Ana,4.5\n2026-03-04,Ben,7.0\n2026-03-07,Ana,3.0\n2026-03-08,Cy,9.5\n2026-03-10,Ben,5.0\n2026-03-14,Dev,6.0\n2026-03-15,Ana,8.0\n" },
+        "starter": "import pandas as pd\n\ndf = pd.read_csv('visits.csv')\n",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv('visits.csv')\ndf['date'] = pd.to_datetime(df['date'])\ndf['weekday'] = df['date'].dt.day_name()\nper_weekday = df.groupby('weekday')['spent'].sum()\nbest = per_weekday.idxmax()\nprint(per_weekday)\nprint(best)",
+        "tests": {
+          "asserts": [
+            { "code": "abs(per_weekday['Sunday'] - 17.5) < 1e-9 and abs(per_weekday['Saturday'] - 9.0) < 1e-9", "msg": "per_weekday: Sunday 17.5, Saturday 9.0, …", "msg_hi": "per_weekday: Sunday 17.5, Saturday 9.0, …" },
+            { "code": "best == 'Sunday'", "msg": "`best` should be 'Sunday'.", "msg_hi": "`best` 'Sunday' hona chahiye." }
+          ]
+        },
+        "explain": "Two Sundays (8th and 15th): 9.5 + 8.0 = 17.5, more than any other weekday.",
+        "explain_hi": "Do Sundays (8 aur 15): 9.5 + 8.0 = 17.5, baaki kisi bhi weekday se zyada.",
+        "simpler": "weekday column → groupby → idxmax.",
+        "simpler_hi": "weekday column → groupby → idxmax.",
+        "hints": ["df['weekday'] = pd.to_datetime(df['date']).dt.day_name()", "per_weekday = df.groupby('weekday')['spent'].sum(); best = per_weekday.idxmax()"],
+        "hints_hi": ["df['weekday'] = pd.to_datetime(df['date']).dt.day_name()", "per_weekday = df.groupby('weekday')['spent'].sum(); best = per_weekday.idxmax()"]
+      },
+      "recap": [
+        "`pd.to_datetime(col)` turns date text into real dates.",
+        "`.dt.day_name()`, `.dt.month`, `.dt.day` pull out parts of a date.",
+        "Compare dates (`>= '2026-03-05'`) and subtract them (`.dt.days`)."
+      ],
+      "recap_hi": [
+        "`pd.to_datetime(col)` date text ko asli dates banata hai.",
+        "`.dt.day_name()`, `.dt.month`, `.dt.day` date ke hisse nikaalte hain.",
+        "Dates compare karo (`>= '2026-03-05'`) aur ghatao (`.dt.days`)."
+      ]
+    },
+    {
+      "id": "pd-mlready",
+      "title": "From table to model",
+      "minutes": 7,
+      "hook": {
+        "emoji": "🤝",
+        "title": "pandas meets scikit-learn",
+        "title_hi": "pandas, scikit-learn se milta hai",
+        "text": "ML models only understand **numbers**, with no gaps. Your last pandas job is to get a table into that shape and hand it to scikit-learn.",
+        "text_hi": "ML models sirf **numbers** samajhte hain, bina gaps ke. Tumhara aakhri pandas kaam table ko us shape mein laana aur scikit-learn ko dena hai."
+      },
+      "learn": [
+        {
+          "title": "One-hot encoding: get_dummies",
+          "title_hi": "One-hot encoding: get_dummies",
+          "text": "A text column like course = 'python' / 'stats' can't go into a model. `pd.get_dummies(df, columns=['course'], dtype=int)` replaces it with **one 0/1 column per value**: course_python and course_stats. This is called **one-hot encoding**.",
+          "text_hi": "course = 'python' / 'stats' jaisa text column model mein nahi ja sakta. `pd.get_dummies(df, columns=['course'], dtype=int)` use **har value ke liye ek 0/1 column** se badalta hai: course_python aur course_stats. Ise **one-hot encoding** kehte hain.",
+          "code": "import pandas as pd\n\ndf = pd.DataFrame({'name': ['Ana', 'Ben'], 'course': ['python', 'stats']})\nprint(pd.get_dummies(df, columns=['course'], dtype=int))",
+          "output": "  name  course_python  course_stats\n0  Ana              1             0\n1  Ben              0             1",
+          "liveTable": true
+        },
+        {
+          "title": "X and y",
+          "title_hi": "X aur y",
+          "text": "**X** = the input columns (features), **y** = the column to predict (target). With pandas: `X = df[['hours', 'sleep']]` and `y = df['score']`. Names, ids and other non-useful columns stay out of X.",
+          "text_hi": "**X** = input columns (features), **y** = predict karne wala column (target). pandas se: `X = df[['hours', 'sleep']]` aur `y = df['score']`. Naam, ids jaise bekaar columns X se bahar rehte hain."
+        },
+        {
+          "title": "Hand it to scikit-learn",
+          "title_hi": "scikit-learn ko do",
+          "text": "scikit-learn models take a DataFrame directly: `model.fit(X, y)` learns from the table, `model.predict(new_X)` predicts for new rows. `new_X` must have the **same columns** as X.",
+          "text_hi": "scikit-learn models DataFrame seedha lete hain: `model.fit(X, y)` table se seekhta hai, `model.predict(new_X)` nayi rows ke liye predict karta hai. `new_X` mein X jaise **same columns** hone chahiye.",
+          "code": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndf = pd.read_csv('students.csv')\nX = df[['hours', 'sleep']]\ny = df['score']\nmodel = LinearRegression().fit(X, y)\nnew = pd.DataFrame({'hours': [4], 'sleep': [8]})\nprint(round(model.predict(new)[0], 1))",
+          "output": "80.5",
+          "files": { "students.csv": "name,hours,sleep,course,score\nAna,2,7,python,63\nBen,5,6,stats,83\nCy,1,8,python,60\nDev,4,7,stats,80\nEla,6,5,python,81\nFin,3,6,stats,71\nGia,2,8,stats,71\nHal,5,7,python,81\n" }
+        }
+      ],
+      "practice": [
+        {
+          "type": "mcq",
+          "question": "Why do we one-hot encode the `course` column?",
+          "question_hi": "`course` column ko one-hot encode kyun karte hain?",
+          "options": ["Models need numbers, and 0/1 columns turn text into numbers", "To make the table shorter", "To remove missing values", "To sort the courses"],
+          "answer": 0,
+          "explain": "A model can't multiply 'python' by a weight; it can multiply 0 or 1.",
+          "explain_hi": "Model 'python' ko weight se guna nahi kar sakta; 0 ya 1 ko kar sakta hai.",
+          "simpler": "Text → 0/1 numbers.",
+          "simpler_hi": "Text → 0/1 numbers.",
+          "hints": ["What do models understand?", "Card 1."],
+          "hints_hi": ["Models kya samajhte hain?", "Card 1."]
+        },
+        {
+          "type": "predict",
+          "code": "import pandas as pd\n\ndf = pd.DataFrame({'drink': ['tea', 'latte', 'tea', 'mocha']})\nprint(pd.get_dummies(df, columns=['drink'], dtype=int).shape)",
+          "options": ["(4, 3)", "(4, 1)", "(3, 4)", "(4, 4)"],
+          "answer": 0,
+          "explain": "3 different drinks → 3 columns (drink_latte, drink_mocha, drink_tea); still 4 rows.",
+          "explain_hi": "3 alag drinks → 3 columns (drink_latte, drink_mocha, drink_tea); rows wahi 4.",
+          "simpler": "One column per different value.",
+          "simpler_hi": "Har alag value ka ek column.",
+          "hints": ["How many different drinks?", "tea appears twice but is one value."],
+          "hints_hi": ["Kitni alag drinks?", "tea do baar par ek value hai."]
+        },
+        {
+          "type": "match",
+          "question": "Match each word with its meaning.",
+          "question_hi": "Har shabd ko uske matlab se milao.",
+          "pairs": [
+            ["X", "the input columns (features)"],
+            ["y", "the column to predict (target)"],
+            ["get_dummies", "text → 0/1 columns"],
+            ["fillna", "removes the gaps models can't handle"]
+          ],
+          "explain": "Clean (fillna), encode (get_dummies), then split into X and y.",
+          "explain_hi": "Saaf (fillna), encode (get_dummies), phir X aur y mein baanto.",
+          "simpler": "X = inputs, y = answer.",
+          "simpler_hi": "X = inputs, y = jawab.",
+          "hints": ["y is what you predict.", "dummies = 0/1 columns."],
+          "hints_hi": ["y woh hai jo predict karte ho.", "dummies = 0/1 columns."]
+        },
+        {
+          "type": "bug",
+          "question": "This should train a model on the student table. Tap the buggy line.",
+          "question_hi": "Yeh student table pe model train karna chahiye. Galat line tap karo.",
+          "files": { "students.csv": "name,hours,sleep,course,score\nAna,2,7,python,63\nBen,5,6,stats,83\nCy,1,8,python,60\nDev,4,7,stats,80\nEla,6,5,python,81\nFin,3,6,stats,71\nGia,2,8,stats,71\nHal,5,7,python,81\n" },
+          "lines": ["import pandas as pd", "from sklearn.linear_model import LinearRegression", "df = pd.read_csv('students.csv')", "X = df[['name', 'hours', 'sleep']]", "y = df['score']", "model = LinearRegression().fit(X, y)", "print(len(model.coef_))"],
+          "bugLine": 3,
+          "fixOptions": ["X = df[['hours', 'sleep']]", "X = df['name']", "X = df"],
+          "fixAnswer": 0,
+          "output": "2",
+          "explain": "`name` is text (and useless for predicting), so the model crashes. Keep only number features in X.",
+          "explain_hi": "`name` text hai (aur predict ke liye bekaar), toh model crash hota hai. X mein sirf number features rakho.",
+          "simpler": "No names in X.",
+          "simpler_hi": "X mein naam nahi.",
+          "hints": ["Which column is text?", "Card 2."],
+          "hints_hi": ["Kaunsa column text hai?", "Card 2."]
+        },
+        {
+          "type": "code",
+          "question": "Read **students.csv**, one-hot encode `course` (with `dtype=int`) into `df2`, and store `X` = hours, sleep, course_python, course_stats and `y` = score.",
+          "question_hi": "**students.csv** padho, `course` ko one-hot encode karo (`dtype=int` ke saath) `df2` mein, aur `X` = hours, sleep, course_python, course_stats aur `y` = score rakho.",
+          "files": { "students.csv": "name,hours,sleep,course,score\nAna,2,7,python,63\nBen,5,6,stats,83\nCy,1,8,python,60\nDev,4,7,stats,80\nEla,6,5,python,81\nFin,3,6,stats,71\nGia,2,8,stats,71\nHal,5,7,python,81\n" },
+          "starter": "import pandas as pd\n\ndf = pd.read_csv('students.csv')\n",
+          "solution": "import pandas as pd\n\ndf = pd.read_csv('students.csv')\ndf2 = pd.get_dummies(df, columns=['course'], dtype=int)\nX = df2[['hours', 'sleep', 'course_python', 'course_stats']]\ny = df2['score']\nprint(X.head(3))",
+          "tests": {
+            "asserts": [
+              { "code": "list(X.columns) == ['hours', 'sleep', 'course_python', 'course_stats']", "msg": "X should have exactly: hours, sleep, course_python, course_stats.", "msg_hi": "X mein bilkul yeh hon: hours, sleep, course_python, course_stats." },
+              { "code": "X['course_stats'].tolist() == [0, 1, 0, 1, 0, 1, 1, 0]", "msg": "course_stats should be 0/1 numbers (use dtype=int).", "msg_hi": "course_stats 0/1 numbers hone chahiye (dtype=int use karo)." },
+              { "code": "y.tolist() == [63, 83, 60, 80, 81, 71, 71, 81]", "msg": "y should be the score column.", "msg_hi": "y score column hona chahiye." }
+            ]
+          },
+          "explain": "get_dummies adds course_python and course_stats; then pick the feature columns for X and score for y.",
+          "explain_hi": "get_dummies course_python aur course_stats jodta hai; phir X ke liye features aur y ke liye score chuno.",
+          "simpler": "Encode, then X = df2[[...]], y = df2['score'].",
+          "simpler_hi": "Encode, phir X = df2[[...]], y = df2['score'].",
+          "hints": ["df2 = pd.get_dummies(df, columns=['course'], dtype=int)", "X = df2[['hours', 'sleep', 'course_python', 'course_stats']]; y = df2['score']"],
+          "hints_hi": ["df2 = pd.get_dummies(df, columns=['course'], dtype=int)", "X = df2[['hours', 'sleep', 'course_python', 'course_stats']]; y = df2['score']"]
+        }
+      ],
+      "apply": {
+        "type": "code",
+        "intro": "🎯 Train it! Using the encoded `X` and `y`, fit a `LinearRegression` and predict the score of a **stats** student who studies **4** hours and sleeps **8**. Store it (rounded to 1 decimal) in `pred`.",
+        "intro_hi": "🎯 Train karo! Encoded `X` aur `y` se `LinearRegression` fit karo aur ek **stats** student ka score predict karo jo **4** ghante padhta aur **8** ghante sota hai. Use (1 decimal tak round) `pred` mein rakho.",
+        "files": { "students.csv": "name,hours,sleep,course,score\nAna,2,7,python,63\nBen,5,6,stats,83\nCy,1,8,python,60\nDev,4,7,stats,80\nEla,6,5,python,81\nFin,3,6,stats,71\nGia,2,8,stats,71\nHal,5,7,python,81\n" },
+        "starter": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndf = pd.read_csv('students.csv')\ndf2 = pd.get_dummies(df, columns=['course'], dtype=int)\nX = df2[['hours', 'sleep', 'course_python', 'course_stats']]\ny = df2['score']\n",
+        "solution": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\ndf = pd.read_csv('students.csv')\ndf2 = pd.get_dummies(df, columns=['course'], dtype=int)\nX = df2[['hours', 'sleep', 'course_python', 'course_stats']]\ny = df2['score']\nmodel = LinearRegression().fit(X, y)\nnew = pd.DataFrame({'hours': [4], 'sleep': [8], 'course_python': [0], 'course_stats': [1]})\npred = round(model.predict(new)[0], 1)\nprint(pred)",
+        "tests": {
+          "output": "83.0",
+          "asserts": [{ "code": "abs(pred - 83.0) < 0.05", "msg": "`pred` should be 83.0. Is the new row stats (course_python 0, course_stats 1)?", "msg_hi": "`pred` 83.0 hona chahiye. Kya nayi row stats hai (course_python 0, course_stats 1)?" }]
+        },
+        "explain": "The new row needs the same 4 columns as X. A stats student gets course_python = 0, course_stats = 1.",
+        "explain_hi": "Nayi row mein X jaise same 4 columns chahiye. Stats student ko course_python = 0, course_stats = 1.",
+        "simpler": "fit, build a 1-row DataFrame, predict.",
+        "simpler_hi": "fit, 1-row DataFrame banao, predict.",
+        "hints": ["model = LinearRegression().fit(X, y)", "new = pd.DataFrame({'hours': [4], 'sleep': [8], 'course_python': [0], 'course_stats': [1]}); pred = round(model.predict(new)[0], 1)"],
+        "hints_hi": ["model = LinearRegression().fit(X, y)", "new = pd.DataFrame({'hours': [4], 'sleep': [8], 'course_python': [0], 'course_stats': [1]}); pred = round(model.predict(new)[0], 1)"]
+      },
+      "recap": [
+        "Models need numbers with no gaps: fillna first, then `get_dummies` for text columns.",
+        "**X** = feature columns, **y** = target column, both straight from the DataFrame.",
+        "`model.fit(X, y)` then `model.predict(new_X)`; new_X needs the same columns as X."
+      ],
+      "recap_hi": [
+        "Models ko bina gaps ke numbers chahiye: pehle fillna, phir text columns ke liye `get_dummies`.",
+        "**X** = feature columns, **y** = target column, dono seedha DataFrame se.",
+        "`model.fit(X, y)` phir `model.predict(new_X)`; new_X mein X jaise same columns chahiye."
+      ]
+    }
+  ],
+  "boss": {
+    "emoji": "🎓",
+    "title": "Student data to model",
+    "title_hi": "Student data se model tak",
+    "story": "The study-skills team has two messy files: student habits and exam results. 🎓 Combine them, clean them and train a model, all in pandas.",
+    "story_hi": "Study-skills team ke paas do messy files hain: student habits aur exam results. 🎓 Unhe jodo, saaf karo aur model train karo, sab pandas mein.",
+    "tasks": [
+      {
+        "type": "predict",
+        "intro": "First look: the habits file has a gap. How many sleep values are missing?",
+        "intro_hi": "Pehli nazar: habits file mein gap hai. Kitni sleep values missing hain?",
+        "code": "import pandas as pd\n\nhabits = pd.read_csv('habits.csv')\nprint(habits['sleep'].isna().sum())",
+        "files": { "habits.csv": "student_id,hours,sleep,course\n1,2,7,python\n2,5,6,stats\n3,1,,python\n4,4,7,stats\n5,6,5,python\n6,3,6,stats\n" },
+        "options": ["1", "0", "2", "6"],
+        "answer": 0,
+        "explain": "Student 3 has no sleep value: 1 gap.",
+        "explain_hi": "Student 3 ki sleep value nahi hai: 1 gap.",
+        "simpler": "Look for an empty spot between commas.",
+        "simpler_hi": "Commas ke beech khaali jagah dhoondho.",
+        "hints": ["Look at student 3.", "Two commas in a row (,,) means empty."],
+        "hints_hi": ["Student 3 dekho.", "Do commas saath (,,) matlab khaali."]
+      },
+      {
+        "type": "code",
+        "intro": "Combine and clean: merge habits with results on `student_id` into `df`, fill the missing sleep with the **median** sleep, then one-hot encode `course` (dtype=int) into `df2`.",
+        "intro_hi": "Jodo aur saaf karo: habits ko results ke saath `student_id` pe merge karke `df` banao, missing sleep ko **median** sleep se bharo, phir `course` ko one-hot encode karo (dtype=int) `df2` mein.",
+        "files": {
+          "habits.csv": "student_id,hours,sleep,course\n1,2,7,python\n2,5,6,stats\n3,1,,python\n4,4,7,stats\n5,6,5,python\n6,3,6,stats\n",
+          "results.csv": "student_id,score\n1,63\n2,83\n3,60\n4,80\n5,81\n6,71\n"
+        },
+        "starter": "import pandas as pd\n\nhabits = pd.read_csv('habits.csv')\nresults = pd.read_csv('results.csv')\n",
+        "solution": "import pandas as pd\n\nhabits = pd.read_csv('habits.csv')\nresults = pd.read_csv('results.csv')\ndf = pd.merge(habits, results, on='student_id')\ndf['sleep'] = df['sleep'].fillna(df['sleep'].median())\ndf2 = pd.get_dummies(df, columns=['course'], dtype=int)\nprint(df2)",
+        "tests": {
+          "asserts": [
+            { "code": "len(df) == 6 and 'score' in df.columns", "msg": "Merge habits and results on student_id (6 rows with a score column).", "msg_hi": "habits aur results ko student_id pe merge karo (score column ke saath 6 rows)." },
+            { "code": "df['sleep'].isna().sum() == 0 and df.loc[2, 'sleep'] == 6", "msg": "Fill the missing sleep with the median (6).", "msg_hi": "Missing sleep ko median (6) se bharo." },
+            { "code": "'course_python' in df2.columns and 'course_stats' in df2.columns and 'course' not in df2.columns", "msg": "df2 should have course_python and course_stats instead of course.", "msg_hi": "df2 mein course ki jagah course_python aur course_stats hone chahiye." }
+          ]
+        },
+        "explain": "merge → fillna(median) → get_dummies: the three steps of getting data ML-ready.",
+        "explain_hi": "merge → fillna(median) → get_dummies: data ko ML-ready banane ke teen steps.",
+        "simpler": "Three lines: merge, fill, encode.",
+        "simpler_hi": "Teen lines: merge, bharo, encode.",
+        "hints": ["df = pd.merge(habits, results, on='student_id')", "df['sleep'] = df['sleep'].fillna(df['sleep'].median()); df2 = pd.get_dummies(df, columns=['course'], dtype=int)"],
+        "hints_hi": ["df = pd.merge(habits, results, on='student_id')", "df['sleep'] = df['sleep'].fillna(df['sleep'].median()); df2 = pd.get_dummies(df, columns=['course'], dtype=int)"]
+      },
+      {
+        "type": "code",
+        "intro": "Final step: make `X` (hours, sleep, course_python, course_stats) and `y` (score), fit a `LinearRegression` as `model`, and store how many weights it learned (`len(model.coef_)`) in `n_weights`.",
+        "intro_hi": "Aakhri step: `X` (hours, sleep, course_python, course_stats) aur `y` (score) banao, `LinearRegression` ko `model` naam se fit karo, aur usne kitne weights seekhe (`len(model.coef_)`) `n_weights` mein rakho.",
+        "files": {
+          "habits.csv": "student_id,hours,sleep,course\n1,2,7,python\n2,5,6,stats\n3,1,,python\n4,4,7,stats\n5,6,5,python\n6,3,6,stats\n",
+          "results.csv": "student_id,score\n1,63\n2,83\n3,60\n4,80\n5,81\n6,71\n"
+        },
+        "starter": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\nhabits = pd.read_csv('habits.csv')\nresults = pd.read_csv('results.csv')\ndf = pd.merge(habits, results, on='student_id')\ndf['sleep'] = df['sleep'].fillna(df['sleep'].median())\ndf2 = pd.get_dummies(df, columns=['course'], dtype=int)\n",
+        "solution": "import pandas as pd\nfrom sklearn.linear_model import LinearRegression\n\nhabits = pd.read_csv('habits.csv')\nresults = pd.read_csv('results.csv')\ndf = pd.merge(habits, results, on='student_id')\ndf['sleep'] = df['sleep'].fillna(df['sleep'].median())\ndf2 = pd.get_dummies(df, columns=['course'], dtype=int)\nX = df2[['hours', 'sleep', 'course_python', 'course_stats']]\ny = df2['score']\nmodel = LinearRegression().fit(X, y)\nn_weights = len(model.coef_)\nprint(n_weights)",
+        "tests": {
+          "output": "4",
+          "asserts": [
+            { "code": "list(X.columns) == ['hours', 'sleep', 'course_python', 'course_stats']", "msg": "X should be hours, sleep, course_python, course_stats.", "msg_hi": "X hours, sleep, course_python, course_stats hona chahiye." },
+            { "code": "hasattr(model, 'coef_') and n_weights == 4", "msg": "Fit the model; it learns one weight per column of X (4).", "msg_hi": "Model fit karo; woh X ke har column ka ek weight seekhta hai (4)." }
+          ]
+        },
+        "explain": "One weight per feature column: 4. You took two messy files all the way to a trained model. 🎉",
+        "explain_hi": "Har feature column ka ek weight: 4. Tum do messy files ko trained model tak le gaye. 🎉",
+        "simpler": "X, y, fit, count the weights.",
+        "simpler_hi": "X, y, fit, weights gino.",
+        "hints": ["X = df2[['hours', 'sleep', 'course_python', 'course_stats']]; y = df2['score']", "model = LinearRegression().fit(X, y); n_weights = len(model.coef_)"],
+        "hints_hi": ["X = df2[['hours', 'sleep', 'course_python', 'course_stats']]; y = df2['score']", "model = LinearRegression().fit(X, y); n_weights = len(model.coef_)"]
+      }
+    ]
+  }
+}
