@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { Bar, Btn } from './ui.jsx'
 import {
   bossStatus,
+  exams,
   exercisesByKey,
   isTrackUnlocked,
   itemFromKey,
@@ -61,7 +62,36 @@ function Node({ label, status, offset, onClick, color, icon, sub }) {
   )
 }
 
-export function HomeTab({ progress, onStartLesson, onStartSession }) {
+// Practice exam: open for everyone, any time.
+function ExamCard({ exam, progress, onStart }) {
+  const { lang } = useApp()
+  const hi = lang === 'hi'
+  const best = progress.exams[exam.id]?.best
+  return (
+    <div className="rounded-3xl border-2 border-slate-200 bg-white p-5">
+      <div className="flex items-center gap-4">
+        <div className="text-4xl">📝</div>
+        <div className="flex-1">
+          <div className="text-lg font-black text-slate-800">{tx(exam, 'title', lang)}</div>
+          <div className="text-sm text-slate-500">
+            {exam.questions.length} {hi ? 'questions' : 'questions'} · {exam.total} {hi ? 'points' : 'points'} · {hi ? 'pass' : 'pass'}: {exam.pass}
+            {best && (
+              <strong className="text-amber-600">
+                {' '}
+                · {hi ? 'best grade' : 'best grade'}: {best.grade.toFixed(1)}
+              </strong>
+            )}
+          </div>
+        </div>
+      </div>
+      <Btn className="mt-4 w-full" variant="purple" onClick={() => onStart(exam.id)}>
+        {hi ? 'Practice exam kholo' : 'Open the practice exam'}
+      </Btn>
+    </div>
+  )
+}
+
+export function HomeTab({ progress, onStartLesson, onStartSession, onStartExam }) {
   const { api, lang } = useApp()
   const hi = lang === 'hi'
   const [toast, setToast] = useState(null)
@@ -177,6 +207,11 @@ export function HomeTab({ progress, onStartLesson, onStartSession }) {
           )
         })}
 
+      {unlocked &&
+        exams
+          .filter((e) => e.track === track.id)
+          .map((e) => <ExamCard key={e.id} exam={e} progress={progress} onStart={onStartExam} />)}
+
       {toast && (
         <div className="fixed inset-x-0 bottom-24 z-40 flex justify-center px-4">
           <div className="rounded-2xl bg-slate-800 px-4 py-3 text-sm font-bold text-white shadow-lg animate-pop">{toast}</div>
@@ -188,7 +223,7 @@ export function HomeTab({ progress, onStartLesson, onStartSession }) {
 
 /* ---------------- PRACTICE ---------------- */
 
-export function PracticeTab({ progress, onStart }) {
+export function PracticeTab({ progress, onStart, onStartExam }) {
   const { lang } = useApp()
   const hi = lang === 'hi'
   const now = Date.now()
@@ -253,6 +288,10 @@ export function PracticeTab({ progress, onStart }) {
           {hi ? 'Review shuru karo' : 'Start review'}
         </Btn>
       </div>
+
+      {exams.map((e) => (
+        <ExamCard key={e.id} exam={e} progress={progress} onStart={onStartExam} />
+      ))}
     </div>
   )
 }

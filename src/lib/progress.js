@@ -16,6 +16,7 @@ export const DEFAULTS = {
   lessonsByDay: {}, // { "2026-12-15": 2 }
   completed: {}, // { "py-variables": { at, times }, "boss:python-1": {...} }
   mistakes: [], // [{ key: "py-variables#3", level: 0, due: 1700000000000 }]
+  exams: {}, // { "ml-exam-1": { best: { points, grade, passed }, last: {…}, times, at } }
   badges: {}, // { "first-code": 1700000000000 }
   stats: DEFAULT_STATS,
   dailyGoal: 20,
@@ -26,6 +27,7 @@ export const DEFAULTS = {
 
 export function migrate(saved) {
   const p = { ...DEFAULTS, ...(saved || {}) }
+  p.exams = p.exams || {}
   p.stats = { ...DEFAULT_STATS, ...(p.stats || {}) }
   // Phase 1 stored mistakes as plain strings.
   p.mistakes = (p.mistakes || []).map((m) => (typeof m === 'string' ? { key: m, level: 0, due: 0 } : m))

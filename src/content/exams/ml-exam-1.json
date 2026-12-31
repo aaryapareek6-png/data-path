@@ -1,0 +1,1283 @@
+{
+  "id": "ml-exam-1",
+  "track": "ml",
+  "title": "ML practice exam",
+  "title_hi": "ML practice exam",
+  "intro": "17 questions in the style of a written ML exam: explain, calculate, choose. No code.",
+  "intro_hi": "17 questions, written ML exam ke style mein: samjhao, calculate karo, chuno. Code nahi.",
+  "rules": [
+    "Use **pen and paper** for the calculations, like in the real exam.",
+    "There are no hints. You see the answers only **after you hand in**.",
+    "You mark the written answers yourself, with a model answer and a checklist.",
+    "You can stop any time: your answers are saved on this device."
+  ],
+  "rules_hi": [
+    "Calculations ke liye **pen aur paper** use karo, asli exam jaisa.",
+    "Hints nahi hain. Answers sirf **submit karne ke baad** dikhte hain.",
+    "Likhe hue answers ko tum khud mark karte ho, model answer aur checklist ke saath.",
+    "Kabhi bhi ruk sakte ho: answers is device pe save hain."
+  ],
+  "total": 46,
+  "pass": 26,
+  "guess": 1.4,
+  "topics": {
+    "metrics": {
+      "name": "Metrics & validation",
+      "lessons": [
+        "Precision, recall, F1, AUC",
+        "Reading a classification report",
+        "k-fold cross-validation"
+      ]
+    },
+    "mlr": {
+      "name": "Linear regression",
+      "lessons": [
+        "Solving for the weights",
+        "Tall or wide data?",
+        "Ridge: calming the weights"
+      ]
+    },
+    "svm": {
+      "name": "SVM",
+      "lessons": [
+        "SVM: the widest street",
+        "Soft margin, C & scaling"
+      ]
+    },
+    "trees": {
+      "name": "Trees & forests",
+      "lessons": [
+        "Decision trees",
+        "Tree settings & pruning",
+        "Bagging & random forests"
+      ]
+    },
+    "dimred": {
+      "name": "Dimensionality reduction",
+      "lessons": [
+        "Too many features & PCA",
+        "PCA by hand: covariance",
+        "LDA & eigenfaces"
+      ]
+    },
+    "cluster": {
+      "name": "Clustering",
+      "lessons": [
+        "Measuring distance",
+        "k-means clustering",
+        "Hierarchical clustering"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "topic": "metrics",
+      "points": 2,
+      "type": "explain",
+      "question": "A clinic has data of only **80 patients**. One train/validation split gave 91% accuracy, another split gave 72%. Which validation method do you recommend, and why?",
+      "question_hi": "Clinic ke paas sirf **80 patients** ka data hai. Ek train/validation split pe 91% accuracy, doosre pe 72%. Kaunsa validation method recommend karoge, aur kyun?",
+      "explain": "Little data → cross-validation with many folds.",
+      "explain_hi": "Kam data → zyada folds wali cross-validation.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "**k-fold cross-validation** (for example k = 10). With so little data one split depends on luck, as the 91% and 72% show. In k-fold CV every patient is in the validation set once, and the **average** over all folds is much more reliable.",
+      "model_hi": "**k-fold cross-validation** (jaise k = 10). Itne kam data pe ek split luck pe depend karta hai, 91% aur 72% yahi dikhate hain. k-fold CV mein har patient ek baar validation mein aata hai, aur saare folds ka **average** zyada reliable hai.",
+      "checklist": [
+        {
+          "p": "k-fold cross-validation (or leave-one-out)",
+          "p_hi": "k-fold cross-validation (ya leave-one-out)"
+        },
+        {
+          "p": "Because every example is used and the average is more reliable",
+          "p_hi": "Kyunki har example use hota hai aur average zyada reliable hai"
+        }
+      ]
+    },
+    {
+      "topic": "metrics",
+      "points": 4,
+      "type": "steps",
+      "question": "A phone app names the animal in a photo. Read its classification report.",
+      "question_hi": "Phone app photo mein animal ka naam batata hai. Uski classification report padho.",
+      "table": {
+        "columns": [
+          "",
+          "precision",
+          "recall",
+          "f1-score",
+          "support"
+        ],
+        "rows": [
+          [
+            "cat",
+            "0.83",
+            "0.90",
+            "0.87",
+            50
+          ],
+          [
+            "dog",
+            "0.86",
+            "0.80",
+            "0.83",
+            40
+          ],
+          [
+            "rabbit",
+            "0.56",
+            "0.50",
+            "0.53",
+            10
+          ],
+          [
+            "accuracy",
+            "",
+            "",
+            "0.82",
+            100
+          ]
+        ]
+      },
+      "explain": "One row per class. Precision: is it right when it says so? Recall: did it find them all?",
+      "explain_hi": "Har class ki ek row. Precision: jab bolta hai, sahi hai? Recall: sab mile?",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "steps": [
+        {
+          "ask": "How many **classes** are there?",
+          "ask_hi": "Kitni **classes** hain?",
+          "answer": 3,
+          "calc": "print(3)",
+          "why": "cat, dog and rabbit",
+          "why_hi": "cat, dog aur rabbit"
+        },
+        {
+          "ask": "Which class has the **highest precision**?",
+          "ask_hi": "Kis class ki **precision sabse zyada** hai?",
+          "options": [
+            "cat",
+            "dog",
+            "rabbit"
+          ],
+          "answer": 1,
+          "calc": "P={'cat':.83,'dog':.86,'rabbit':.56}\nprint(max(P,key=P.get))",
+          "why": "0.86 is the largest in the precision column.",
+          "why_hi": "Precision column mein 0.86 sabse bada hai."
+        },
+        {
+          "ask": "How many of the real **rabbits** did the app find?",
+          "ask_hi": "App ne asli **rabbits** mein se kitne dhoonde?",
+          "answer": 5,
+          "calc": "print(.5*10)",
+          "why": "recall × support = 0.50 × 10 = 5",
+          "why_hi": "recall × support = 0.50 × 10 = 5"
+        },
+        {
+          "ask": "On which class does the model do **worst overall** (F1)?",
+          "ask_hi": "Model **overall sabse kharab** (F1) kis class pe hai?",
+          "options": [
+            "cat",
+            "dog",
+            "rabbit"
+          ],
+          "answer": 2,
+          "calc": "F={'cat':.87,'dog':.83,'rabbit':.53}\nprint(min(F,key=F.get))",
+          "why": "A low F1 is bad, and 0.53 is the lowest.",
+          "why_hi": "Low F1 kharab hai, aur 0.53 sabse kam hai."
+        }
+      ]
+    },
+    {
+      "topic": "mlr",
+      "points": 2,
+      "type": "explain",
+      "question": "A shop gives you **6 receipts** (only totals) and there are **10 products** with unknown prices. How many price lists can fit all receipts **exactly**, and why?",
+      "question_hi": "Shop tumhe **6 receipts** (sirf totals) deta hai aur **10 products** hain jinki price pata nahi. Kitni price lists saari receipts pe **exactly** fit ho sakti hain, aur kyun?",
+      "explain": "Fewer observations than features → infinitely many exact fits.",
+      "explain_hi": "Observations features se kam → infinitely many exact fits.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "**Infinitely many**. There are more unknowns (10 columns) than observations (6 rows), so the data matrix is **wide**: it doesn't have enough clues to fix one single answer. (This assumes the receipts don't contradict each other.)",
+      "model_hi": "**Infinitely many**. Unknowns (10 columns) observations (6 rows) se zyada hain, toh data matrix **wide** hai: ek hi jawab fix karne ke liye kaafi clues nahi. (Agar receipts ek doosre ko contradict na karein.)",
+      "checklist": [
+        {
+          "p": "Infinitely many",
+          "p_hi": "Infinitely many"
+        },
+        {
+          "p": "Because there are fewer rows (observations) than columns (features)",
+          "p_hi": "Kyunki rows (observations) columns (features) se kam hain"
+        }
+      ]
+    },
+    {
+      "topic": "mlr",
+      "points": 2,
+      "type": "mcq",
+      "question": "In **ridge regression** you increase λ from 0 to infinity. What does the error on the **training** data do?",
+      "question_hi": "**Ridge regression** mein λ ko 0 se infinity tak badhate ho. **Training** data ka error kya karta hai?",
+      "options": [
+        "It steadily goes up",
+        "It steadily goes down",
+        "It goes down first, then up (U-shape)",
+        "It goes up first, then down",
+        "It stays constant"
+      ],
+      "answer": 0,
+      "explain": "At λ = 0 the training error is as low as it can be. Every extra penalty makes the fit on the training data worse. (The **test** error is the one with the U-shape.)",
+      "explain_hi": "λ = 0 pe training error sabse kam hota hai. Har extra penalty training fit ko kharab karti hai. (U-shape **test** error ka hota hai.)",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ]
+    },
+    {
+      "topic": "mlr",
+      "points": 4,
+      "type": "explain",
+      "question": "You predict a disease from **50 gene values**, but you have only **8 patients**, so X is **8 × 50**. Which formula works: **1)** w = (XᵀX)⁻¹Xᵀy or **2)** w = Xᵀ(XXᵀ)⁻¹y? Explain, and say why the other one fails.",
+      "question_hi": "**50 gene values** se disease predict karte ho, par sirf **8 patients** hain, toh X **8 × 50** hai. Kaunsa formula chalega: **1)** w = (XᵀX)⁻¹Xᵀy ya **2)** w = Xᵀ(XXᵀ)⁻¹y? Samjhao, aur batao doosra kyun fail hota hai.",
+      "explain": "Write down the two sizes first: 50 × 50 and 8 × 8. Invert the small one.",
+      "explain_hi": "Pehle dono sizes likho: 50 × 50 aur 8 × 8. Chhota wala invert karo.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "**Formula 2.** X is **wide**, and XXᵀ is only **8 × 8**, which can be inverted if the 8 patients are really different. Formula 1 needs the inverse of XᵀX, which is **50 × 50**. The rank of X is **at most 8**, so XᵀX can't have full rank 50 and has **no inverse**.",
+      "model_hi": "**Formula 2.** X **wide** hai, aur XXᵀ sirf **8 × 8** hai, jo invert ho sakta hai agar 8 patients sach mein alag hain. Formula 1 ko XᵀX ka inverse chahiye, jo **50 × 50** hai. X ka rank **max 8** hai, toh XᵀX ka full rank 50 nahi ho sakta aur **inverse nahi** hota.",
+      "checklist": [
+        {
+          "p": "Formula 2 is correct",
+          "p_hi": "Formula 2 sahi hai"
+        },
+        {
+          "p": "XXᵀ is 8 × 8 and can be inverted",
+          "p_hi": "XXᵀ 8 × 8 hai aur invert ho sakta hai"
+        },
+        {
+          "p": "The rank of X is at most 8",
+          "p_hi": "X ka rank max 8 hai"
+        },
+        {
+          "p": "XᵀX is 50 × 50, not full rank, so it has no inverse",
+          "p_hi": "XᵀX 50 × 50 hai, full rank nahi, toh inverse nahi"
+        }
+      ]
+    },
+    {
+      "topic": "svm",
+      "points": 2,
+      "type": "explain",
+      "question": "Three different straight lines all separate two classes without mistakes. Which one does an SVM choose, and **why** is that a good idea?",
+      "question_hi": "Teen alag seedhi lines do classes ko bina galti alag karti hain. SVM kaunsi chunta hai, aur yeh **kyun** achha idea hai?",
+      "explain": "SVM = maximum margin.",
+      "explain_hi": "SVM = maximum margin.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "The line with the **widest margin**: the largest empty distance to the closest points of both classes. That is good because new points that are slightly different still land on the **correct side**, so the model works better on new data.",
+      "model_hi": "**Sabse chaude margin** wali line: dono classes ke sabse paas ke points se sabse zyada khaali distance. Yeh achha hai kyunki thode alag naye points bhi **sahi side** pe aate hain, toh model new data pe better chalta hai.",
+      "checklist": [
+        {
+          "p": "The line with the widest margin",
+          "p_hi": "Sabse chaude margin wali line"
+        },
+        {
+          "p": "It leaves room for new points (generalises better)",
+          "p_hi": "Naye points ke liye jagah (better generalise)"
+        }
+      ]
+    },
+    {
+      "topic": "svm",
+      "points": 2,
+      "type": "steps",
+      "question": "The same data, two linear SVMs with a different **C**.",
+      "question_hi": "Same data, do linear SVMs alag **C** ke saath.",
+      "charts": [
+        {
+          "type": "scatter",
+          "title": "Model A",
+          "xRange": [
+            0,
+            9
+          ],
+          "yRange": [
+            0,
+            7
+          ],
+          "xLabel": "x₁",
+          "yLabel": "x₂",
+          "series": [
+            {
+              "name": "class −1",
+              "points": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  3.5
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            },
+            {
+              "name": "class +1",
+              "points": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  7,
+                  4
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  8,
+                  5
+                ],
+                [
+                  4,
+                  2.8
+                ]
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "w0": 6.78,
+              "w1": -1.25
+            },
+            {
+              "w0": 7.8,
+              "w1": -1.25,
+              "color": "#94a3b8",
+              "dash": true
+            },
+            {
+              "w0": 5.75,
+              "w1": -1.25,
+              "color": "#94a3b8",
+              "dash": true
+            }
+          ]
+        },
+        {
+          "type": "scatter",
+          "title": "Model B",
+          "xRange": [
+            0,
+            9
+          ],
+          "yRange": [
+            0,
+            7
+          ],
+          "xLabel": "x₁",
+          "yLabel": "x₂",
+          "series": [
+            {
+              "name": "class −1",
+              "points": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  3.5
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            },
+            {
+              "name": "class +1",
+              "points": [
+                [
+                  6,
+                  5
+                ],
+                [
+                  7,
+                  4
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  8,
+                  5
+                ],
+                [
+                  4,
+                  2.8
+                ]
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "w0": 12.55,
+              "w1": -2.2
+            },
+            {
+              "w0": 19.41,
+              "w1": -2.2,
+              "color": "#94a3b8",
+              "dash": true
+            },
+            {
+              "w0": 5.7,
+              "w1": -2.2,
+              "color": "#94a3b8",
+              "dash": true
+            }
+          ]
+        }
+      ],
+      "explain": "High C = strict = narrow street = overfitting risk.",
+      "explain_hi": "Bada C = strict = chhoti street = overfitting risk.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "steps": [
+        {
+          "ask": "Which model has the **high** value of C?",
+          "ask_hi": "Kis model ka C **bada** hai?",
+          "options": [
+            "Model A",
+            "Model B"
+          ],
+          "answer": 0,
+          "why": "A has a narrow street and accepts no mistakes: high C.",
+          "why_hi": "A ki street chhoti hai aur koi galti nahi maanta: bada C."
+        },
+        {
+          "ask": "Which model is more likely to **overfit**, and why?",
+          "ask_hi": "Kaunsa model zyada **overfit** karega, aur kyun?",
+          "options": [
+            "A, because it bends its line for one odd point",
+            "B, because its street is wide",
+            "B, because it makes one mistake",
+            "Neither, both are linear"
+          ],
+          "answer": 0,
+          "why": "A follows the single odd orange point near the blue ones.",
+          "why_hi": "A blue ke paas wale ek ajeeb orange point ko follow karta hai."
+        }
+      ]
+    },
+    {
+      "topic": "svm",
+      "points": 4,
+      "type": "steps",
+      "question": "An SVM has **g(x) = wᵀx + w₀** with **w = [3, 1, 2]** and **w₀ = −2**. Which points are support vectors?",
+      "question_hi": "SVM ka **g(x) = wᵀx + w₀** hai, **w = [3, 1, 2]** aur **w₀ = −2**. Kaunse points support vectors hain?",
+      "table": {
+        "columns": [
+          "point",
+          "x₁",
+          "x₂",
+          "x₃"
+        ],
+        "rows": [
+          [
+            "a",
+            1,
+            0,
+            0
+          ],
+          [
+            "b",
+            1,
+            2,
+            1
+          ],
+          [
+            "c",
+            2,
+            1,
+            -3
+          ],
+          [
+            "d",
+            0,
+            1,
+            4
+          ]
+        ]
+      },
+      "explain": "Fill in, add, and look for exactly +1 or −1.",
+      "explain_hi": "Daalo, jodo, aur exactly +1 ya −1 dhoondho.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "steps": [
+        {
+          "ask": "g(a) = ?",
+          "ask_hi": "g(a) = ?",
+          "answer": 1,
+          "calc": "print(3*1+1*0+2*0-2)",
+          "pts": 0.5,
+          "why": "3 + 0 + 0 − 2 = 1",
+          "why_hi": "3 + 0 + 0 − 2 = 1"
+        },
+        {
+          "ask": "g(b) = ?",
+          "ask_hi": "g(b) = ?",
+          "answer": 5,
+          "calc": "print(3*1+1*2+2*1-2)",
+          "pts": 0.5,
+          "why": "3 + 2 + 2 − 2 = 5",
+          "why_hi": "3 + 2 + 2 − 2 = 5"
+        },
+        {
+          "ask": "g(c) = ?",
+          "ask_hi": "g(c) = ?",
+          "answer": -1,
+          "calc": "print(3*2+1*1+2*-3-2)",
+          "pts": 0.5,
+          "why": "6 + 1 − 6 − 2 = −1",
+          "why_hi": "6 + 1 − 6 − 2 = −1"
+        },
+        {
+          "ask": "g(d) = ?",
+          "ask_hi": "g(d) = ?",
+          "answer": 7,
+          "calc": "print(3*0+1*1+2*4-2)",
+          "pts": 0.5,
+          "why": "0 + 1 + 8 − 2 = 7",
+          "why_hi": "0 + 1 + 8 − 2 = 7"
+        },
+        {
+          "ask": "Which points are the support vectors?",
+          "ask_hi": "Support vectors kaunse points hain?",
+          "options": [
+            "a and c",
+            "only a",
+            "b and d",
+            "a, b and c"
+          ],
+          "answer": 0,
+          "pts": 2,
+          "why": "Support vectors have g(x) = +1 or −1.",
+          "why_hi": "Support vectors ka g(x) = +1 ya −1 hota hai."
+        }
+      ]
+    },
+    {
+      "topic": "trees",
+      "points": 2,
+      "type": "explain",
+      "question": "A decision tree has a separate leaf for almost every customer. Name **one setting or method** that fixes this, and explain **why** it helps.",
+      "question_hi": "Decision tree mein lagbhag har customer ka alag leaf hai. **Ek setting ya method** batao jo ise theek kare, aur samjhao **kyun** help karta hai.",
+      "explain": "One customer per leaf = memorising = overfitting.",
+      "explain_hi": "Har leaf mein ek customer = ratta = overfitting.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "For example, set a **maximum depth**, set a minimum number of samples per leaf, or **prune** the tree. The tree becomes smaller, so it **can't memorise** single customers (noise) and has to learn the general pattern.",
+      "model_hi": "Jaise **maximum depth** set karo, har leaf mein minimum samples rakho, ya tree ko **prune** karo. Tree chhota ho jaata hai, toh ek-ek customer (noise) ko **rat nahi sakta** aur general pattern seekhna padta hai.",
+      "checklist": [
+        {
+          "p": "A correct method (max depth, min samples per leaf, pruning)",
+          "p_hi": "Sahi method (max depth, min samples per leaf, pruning)"
+        },
+        {
+          "p": "A smaller tree can't memorise the noise",
+          "p_hi": "Chhota tree noise rat nahi sakta"
+        }
+      ]
+    },
+    {
+      "topic": "trees",
+      "points": 2,
+      "type": "explain",
+      "question": "In a **bagging** model all trees start with the same question, because one feature is very strong. What does a **random forest** do differently, and what is the effect?",
+      "question_hi": "**Bagging** model mein saare trees same question se shuru hote hain, kyunki ek feature bahut strong hai. **Random forest** kya alag karta hai, aur uska effect kya hai?",
+      "explain": "Random forest = bagging + random features per split.",
+      "explain_hi": "Random forest = bagging + har split pe random features.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "A random forest lets each split choose only from a **random subset of the features**. The strong feature is then sometimes not available, so the trees become **less alike** (less correlated), and their average makes fewer mistakes.",
+      "model_hi": "Random forest har split ko sirf **features ke random subset** mein se chunne deta hai. Strong feature kabhi available nahi hota, toh trees **kam same** (less correlated) hote hain, aur unka average kam galtiyan karta hai.",
+      "checklist": [
+        {
+          "p": "Random subset of features at each split",
+          "p_hi": "Har split pe features ka random subset"
+        },
+        {
+          "p": "The trees become less alike / less correlated",
+          "p_hi": "Trees kam same / less correlated hote hain"
+        }
+      ]
+    },
+    {
+      "topic": "trees",
+      "points": 4,
+      "type": "steps",
+      "question": "Will a customer buy an **iced coffee**? Send these 12 customers down the tree.",
+      "question_hi": "Kya customer **iced coffee** lega? In 12 customers ko tree mein neeche bhejo.",
+      "table": {
+        "columns": [
+          "id",
+          "weather",
+          "day",
+          "iced coffee?"
+        ],
+        "rows": [
+          [
+            1,
+            "hot",
+            "weekend",
+            "yes"
+          ],
+          [
+            2,
+            "hot",
+            "weekend",
+            "yes"
+          ],
+          [
+            3,
+            "hot",
+            "weekend",
+            "yes"
+          ],
+          [
+            4,
+            "hot",
+            "weekend",
+            "no"
+          ],
+          [
+            5,
+            "hot",
+            "weekday",
+            "yes"
+          ],
+          [
+            6,
+            "hot",
+            "weekday",
+            "no"
+          ],
+          [
+            7,
+            "hot",
+            "weekday",
+            "no"
+          ],
+          [
+            8,
+            "cold",
+            "weekend",
+            "no"
+          ],
+          [
+            9,
+            "cold",
+            "weekend",
+            "yes"
+          ],
+          [
+            10,
+            "cold",
+            "weekday",
+            "no"
+          ],
+          [
+            11,
+            "cold",
+            "weekday",
+            "no"
+          ],
+          [
+            12,
+            "cold",
+            "weekday",
+            "no"
+          ]
+        ]
+      },
+      "chart": {
+        "type": "tree",
+        "root": {
+          "q": "hot?",
+          "yes": {
+            "q": "weekend?",
+            "yes": {
+              "leaf": "leaf A"
+            },
+            "no": {
+              "leaf": "leaf B"
+            }
+          },
+          "no": {
+            "leaf": "leaf C"
+          }
+        }
+      },
+      "explain": "Check yourself: the leaves must add up to the root (3 + 1 + 1 = 5 yes).",
+      "explain_hi": "Khud check karo: leaves ka total root ke barabar (3 + 1 + 1 = 5 yes).",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "steps": [
+        {
+          "ask": "Root: how many **yes**?",
+          "ask_hi": "Root: kitne **yes**?",
+          "answer": 5,
+          "calc": "O=[('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','no'),('hot','weekday','yes'),('hot','weekday','no'),('hot','weekday','no'),('cold','weekend','no'),('cold','weekend','yes'),('cold','weekday','no'),('cold','weekday','no'),('cold','weekday','no')]\nprint(sum(o[2]=='yes' for o in O))",
+          "pts": 0.5,
+          "why": "5 yes and 7 no",
+          "why_hi": "5 yes aur 7 no"
+        },
+        {
+          "ask": "Node \"weekend?\" (all hot days): how many **yes**?",
+          "ask_hi": "Node \"weekend?\" (saare hot days): kitne **yes**?",
+          "answer": 4,
+          "calc": "O=[('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','no'),('hot','weekday','yes'),('hot','weekday','no'),('hot','weekday','no'),('cold','weekend','no'),('cold','weekend','yes'),('cold','weekday','no'),('cold','weekday','no'),('cold','weekday','no')]\nprint(sum(o[2]=='yes' for o in O if o[0]=='hot'))",
+          "pts": 0.5,
+          "why": "4 yes and 3 no",
+          "why_hi": "4 yes aur 3 no"
+        },
+        {
+          "ask": "Leaf A: how many **yes**?",
+          "ask_hi": "Leaf A: kitne **yes**?",
+          "answer": 3,
+          "calc": "O=[('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','no'),('hot','weekday','yes'),('hot','weekday','no'),('hot','weekday','no'),('cold','weekend','no'),('cold','weekend','yes'),('cold','weekday','no'),('cold','weekday','no'),('cold','weekday','no')]\nprint(sum(o[2]=='yes' for o in O if o[0]=='hot' and o[1]=='weekend'))",
+          "pts": 0.5,
+          "why": "3 yes and 1 no",
+          "why_hi": "3 yes aur 1 no"
+        },
+        {
+          "ask": "Leaf C: how many **no**?",
+          "ask_hi": "Leaf C: kitne **no**?",
+          "answer": 4,
+          "calc": "O=[('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','yes'),('hot','weekend','no'),('hot','weekday','yes'),('hot','weekday','no'),('hot','weekday','no'),('cold','weekend','no'),('cold','weekend','yes'),('cold','weekday','no'),('cold','weekday','no'),('cold','weekday','no')]\nprint(sum(o[2]=='no' for o in O if o[0]=='cold'))",
+          "pts": 0.5,
+          "why": "1 yes and 4 no",
+          "why_hi": "1 yes aur 4 no"
+        },
+        {
+          "ask": "Prediction of **leaf A**?",
+          "ask_hi": "**Leaf A** ki prediction?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 0,
+          "pts": 0.5,
+          "why": "3 against 1",
+          "why_hi": "3 vs 1"
+        },
+        {
+          "ask": "Prediction of **leaf B**?",
+          "ask_hi": "**Leaf B** ki prediction?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "pts": 0.75,
+          "why": "1 yes, 2 no",
+          "why_hi": "1 yes, 2 no"
+        },
+        {
+          "ask": "Prediction of **leaf C**?",
+          "ask_hi": "**Leaf C** ki prediction?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answer": 1,
+          "pts": 0.75,
+          "why": "1 yes, 4 no",
+          "why_hi": "1 yes, 4 no"
+        }
+      ]
+    },
+    {
+      "topic": "dimred",
+      "points": 2,
+      "type": "explain",
+      "question": "Mia keeps only the columns **age** and **income** and deletes the other 20. Tom replaces all 22 columns by **2 PCA components**. Who does feature **selection** and who does feature **extraction**? Explain the difference.",
+      "question_hi": "Mia sirf **age** aur **income** columns rakhti hai aur baaki 20 delete. Tom saare 22 columns ko **2 PCA components** se badal deta hai. **Selection** kaun aur **extraction** kaun karta hai? Farak samjhao.",
+      "explain": "Selection keeps, extraction mixes.",
+      "explain_hi": "Selection rakhta hai, extraction mix karta hai.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "Mia does **selection**: she keeps some of the **original** features unchanged. Tom does **extraction**: he makes **new** features that are combinations of all the old ones.",
+      "model_hi": "Mia **selection** karti hai: kuch **original** features waise hi rakhti hai. Tom **extraction** karta hai: **naye** features banata hai jo saare purane features ka combination hain.",
+      "checklist": [
+        {
+          "p": "Mia = selection: original features stay as they are",
+          "p_hi": "Mia = selection: original features waise hi"
+        },
+        {
+          "p": "Tom = extraction: new features made from the old ones",
+          "p_hi": "Tom = extraction: purane se bane naye features"
+        }
+      ]
+    },
+    {
+      "topic": "dimred",
+      "points": 2,
+      "type": "steps",
+      "question": "You run `PCA(n_components=4)` and get `explained_variance_ratio_` = **[0.50, 0.30, 0.12, 0.04]**.",
+      "question_hi": "`PCA(n_components=4)` chalate ho aur `explained_variance_ratio_` = **[0.50, 0.30, 0.12, 0.04]** milta hai.",
+      "explain": "Each number is the share of the total variance that component keeps.",
+      "explain_hi": "Har number total variance ka woh hissa hai jo component rakhta hai.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "steps": [
+        {
+          "ask": "What is the **fewest** components that keep at least **90%** of the variance?",
+          "ask_hi": "Kam se kam kitne components **90%** variance rakhte hain?",
+          "answer": 3,
+          "calc": "print(3 if .5+.3<.9<=.5+.3+.12 else 0)",
+          "why": "0.50 + 0.30 = 0.80 is too little, + 0.12 = 0.92 is enough.",
+          "why_hi": "0.50 + 0.30 = 0.80 kam hai, + 0.12 = 0.92 kaafi hai."
+        },
+        {
+          "ask": "How much of the variance is **lost** when you keep all 4 components?",
+          "ask_hi": "Saare 4 components rakho toh kitna variance **khoya**?",
+          "answer": 0.04,
+          "calc": "print(1-.96)",
+          "tolerance": 0.004,
+          "why": "The four add up to 0.96, so 0.04 (4%) is lost.",
+          "why_hi": "Chaaron ka sum 0.96 hai, toh 0.04 (4%) khoya."
+        }
+      ]
+    },
+    {
+      "topic": "dimred",
+      "points": 4,
+      "type": "explain",
+      "question": "Which arrow is the projection direction that **LDA** would choose, 1 or 2? Justify your answer. Which method would choose the other arrow?",
+      "question_hi": "**LDA** kaunsa arrow (projection direction) chunega, 1 ya 2? Justify karo. Doosra arrow kaunsa method chunega?",
+      "chart": {
+        "type": "scatter",
+        "noTicks": true,
+        "title": "Two classes and two possible directions",
+        "xLabel": "feature 1",
+        "yLabel": "feature 2",
+        "xRange": [
+          0,
+          9
+        ],
+        "yRange": [
+          0,
+          8
+        ],
+        "series": [
+          {
+            "name": "class A",
+            "points": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3.9
+              ],
+              [
+                3,
+                5.2
+              ],
+              [
+                4,
+                5.9
+              ],
+              [
+                5,
+                7.1
+              ]
+            ]
+          },
+          {
+            "name": "class B",
+            "points": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                2.1
+              ],
+              [
+                5,
+                2.8
+              ],
+              [
+                6,
+                4.1
+              ],
+              [
+                7,
+                4.9
+              ]
+            ]
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              1.4,
+              1.3
+            ],
+            "to": [
+              7,
+              7.1
+            ],
+            "color": "#64748b"
+          },
+          {
+            "from": [
+              2.2,
+              6.2
+            ],
+            "to": [
+              6.3,
+              2.1
+            ],
+            "color": "#111827"
+          }
+        ],
+        "labels": [
+          {
+            "at": [
+              7.6,
+              7.2
+            ],
+            "text": "arrow 1"
+          },
+          {
+            "at": [
+              6.9,
+              1.6
+            ],
+            "text": "arrow 2"
+          }
+        ]
+      },
+      "explain": "LDA goes from one group to the other. PCA goes along the longest side.",
+      "explain_hi": "LDA ek group se doosre ki taraf jaata hai. PCA sabse lambi side pe.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "model": "**Arrow 2.** LDA uses the class labels and wants the class **means far apart** and each class **tight** after projection. On arrow 2, A and B land in two separate, tight groups. On arrow 1 they overlap completely. Arrow 1 is the direction with the most spread, so that is what **PCA** would choose.",
+      "model_hi": "**Arrow 2.** LDA class labels use karta hai aur projection ke baad class **means door** aur har class **tight** chahta hai. Arrow 2 pe A aur B do alag, tight groups mein aate hain. Arrow 1 pe poora overlap hai. Arrow 1 sabse zyada spread wali direction hai, toh use **PCA** chunega.",
+      "checklist": [
+        {
+          "p": "Arrow 2",
+          "p_hi": "Arrow 2"
+        },
+        {
+          "p": "The class means are far apart on it",
+          "p_hi": "Us pe class means door hain"
+        },
+        {
+          "p": "Each class is tight on it (little spread inside)",
+          "p_hi": "Us pe har class tight hai (andar kam spread)"
+        },
+        {
+          "p": "PCA would choose arrow 1 (most variance)",
+          "p_hi": "PCA arrow 1 chunega (sabse zyada variance)"
+        }
+      ]
+    },
+    {
+      "topic": "cluster",
+      "points": 2,
+      "type": "mcq",
+      "question": "Which statement about **k-means** is **wrong**?",
+      "question_hi": "**k-means** ke baare mein kaunsa statement **galat** hai?",
+      "options": [
+        "k-means chooses the best number of clusters k by itself",
+        "A different starting position can give different clusters",
+        "Each centroid moves to the mean of its points",
+        "k-means stops when the clusters no longer change"
+      ],
+      "answer": 0,
+      "explain": "You choose k yourself, for example with the elbow method. The other three are true.",
+      "explain_hi": "k tum khud chunte ho, jaise elbow method se. Baaki teen sahi hain.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ]
+    },
+    {
+      "topic": "cluster",
+      "points": 2,
+      "type": "steps",
+      "question": "The clusters **{1, 2}** and **{3, 4}** are about to merge. The distances between their points are in the table.",
+      "question_hi": "Clusters **{1, 2}** aur **{3, 4}** merge hone wale hain. Unke points ki distances table mein hain.",
+      "table": {
+        "columns": [
+          "",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "1",
+            5,
+            9
+          ],
+          [
+            "2",
+            4,
+            7
+          ]
+        ]
+      },
+      "explain": "Single = closest pair, complete = farthest pair.",
+      "explain_hi": "Single = sabse paas pair, complete = sabse door pair.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "steps": [
+        {
+          "ask": "At which height do they merge with **single** linkage?",
+          "ask_hi": "**Single** linkage mein kis height pe merge honge?",
+          "answer": 4,
+          "calc": "print(min(5,9,4,7))",
+          "pts": 0.75,
+          "why": "The closest pair is 2–3.",
+          "why_hi": "Sabse paas pair 2–3 hai."
+        },
+        {
+          "ask": "And with **complete** linkage?",
+          "ask_hi": "Aur **complete** linkage mein?",
+          "answer": 9,
+          "calc": "print(max(5,9,4,7))",
+          "pts": 0.75,
+          "why": "The farthest pair is 1–4.",
+          "why_hi": "Sabse door pair 1–4 hai."
+        },
+        {
+          "ask": "Can complete linkage ever merge two given clusters **lower** than single linkage?",
+          "ask_hi": "Kya complete linkage do diye hue clusters ko single se **neeche** merge kar sakta hai?",
+          "options": [
+            "No, never",
+            "Yes, often",
+            "Only with k = 2"
+          ],
+          "answer": 0,
+          "pts": 0.5,
+          "why": "The farthest distance is never smaller than the closest one.",
+          "why_hi": "Sabse door ki distance sabse paas se kabhi kam nahi hoti."
+        }
+      ]
+    },
+    {
+      "topic": "cluster",
+      "points": 4,
+      "type": "steps",
+      "question": "Do **one step of k-means** (k = 2) with **Manhattan** distance. We start with **C1 = {A, B, C}** and **C2 = {D, E, F}**. Compute the centroids, then assign every case again.",
+      "question_hi": "**Manhattan** distance ke saath **k-means ka ek step** (k = 2) karo. Shuru: **C1 = {A, B, C}** aur **C2 = {D, E, F}**. Centroids nikaalo, phir har case dobara assign karo.",
+      "table": {
+        "columns": [
+          "case",
+          "x₁",
+          "x₂"
+        ],
+        "rows": [
+          [
+            "A",
+            1,
+            2
+          ],
+          [
+            "B",
+            3,
+            1
+          ],
+          [
+            "C",
+            8,
+            6
+          ],
+          [
+            "D",
+            2,
+            5
+          ],
+          [
+            "E",
+            9,
+            9
+          ],
+          [
+            "F",
+            7,
+            7
+          ]
+        ]
+      },
+      "explain": "Centroids → distances → nearest. A neat table saves you mistakes.",
+      "explain_hi": "Centroids → distances → sabse paas. Saaf table se galtiyan bachti hain.",
+      "hints": [
+        "Think back to the lesson."
+      ],
+      "hints_hi": [
+        "Lesson yaad karo."
+      ],
+      "steps": [
+        {
+          "ask": "Centroid of C1: **x₁**?",
+          "ask_hi": "C1 ka centroid: **x₁**?",
+          "answer": 4,
+          "calc": "print((1+3+8)/3)",
+          "pts": 0.25,
+          "why": "(1 + 3 + 8) / 3 = 4",
+          "why_hi": "(1 + 3 + 8) / 3 = 4"
+        },
+        {
+          "ask": "Centroid of C1: **x₂**?",
+          "ask_hi": "C1 ka centroid: **x₂**?",
+          "answer": 3,
+          "calc": "print((2+1+6)/3)",
+          "pts": 0.25,
+          "why": "(2 + 1 + 6) / 3 = 3",
+          "why_hi": "(2 + 1 + 6) / 3 = 3"
+        },
+        {
+          "ask": "Centroid of C2: **x₁**?",
+          "ask_hi": "C2 ka centroid: **x₁**?",
+          "answer": 6,
+          "calc": "print((2+9+7)/3)",
+          "pts": 0.25,
+          "why": "(2 + 9 + 7) / 3 = 6",
+          "why_hi": "(2 + 9 + 7) / 3 = 6"
+        },
+        {
+          "ask": "Centroid of C2: **x₂**?",
+          "ask_hi": "C2 ka centroid: **x₂**?",
+          "answer": 7,
+          "calc": "print((5+9+7)/3)",
+          "pts": 0.25,
+          "why": "(5 + 9 + 7) / 3 = 7",
+          "why_hi": "(5 + 9 + 7) / 3 = 7"
+        },
+        {
+          "ask": "Manhattan distance from **C** to the centroid of **C1**?",
+          "ask_hi": "**C** se **C1** ke centroid ki Manhattan distance?",
+          "answer": 7,
+          "calc": "print(abs(8-4)+abs(6-3))",
+          "pts": 0.5,
+          "why": "4 + 3 = 7",
+          "why_hi": "4 + 3 = 7"
+        },
+        {
+          "ask": "Manhattan distance from **C** to the centroid of **C2**?",
+          "ask_hi": "**C** se **C2** ke centroid ki Manhattan distance?",
+          "answer": 3,
+          "calc": "print(abs(8-6)+abs(6-7))",
+          "pts": 0.5,
+          "why": "2 + 1 = 3, so C moves to C2",
+          "why_hi": "2 + 1 = 3, toh C C2 mein jaata hai"
+        },
+        {
+          "ask": "What are the **new clusters**?",
+          "ask_hi": "**Naye clusters** kya hain?",
+          "options": [
+            "{A, B, D} and {C, E, F}",
+            "{A, B, C} and {D, E, F}",
+            "{A, B} and {C, D, E, F}",
+            "{A, D} and {B, C, E, F}"
+          ],
+          "answer": 0,
+          "calc": "P=dict(A=(1,2),B=(3,1),C=(8,6),D=(2,5),E=(9,9),F=(7,7))\nm=lambda p,q:abs(p[0]-q[0])+abs(p[1]-q[1])\na=[k for k in P if m(P[k],(4,3))<m(P[k],(6,7))]\nb=[k for k in P if k not in a]\nprint('{'+', '.join(a)+'} and {'+', '.join(b)+'}')",
+          "pts": 2,
+          "why": "D is 4 from C1 and 6 from C2, so D moves to C1. C moves to C2.",
+          "why_hi": "D, C1 se 4 aur C2 se 6 door hai, toh C1 mein jaata hai. C C2 mein."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 // Small charts drawn from lesson JSON: scatter, bar, confusion matrix, decision tree, dendrogram.
 // They are simple on purpose: just enough to "read the chart" in a lesson.
 
+import { useId } from 'react'
+
 const COLORS = ['#0ea5e9', '#f97316', '#22c55e', '#a855f7', '#e11d48']
 const W = 320
 const H = 220
@@ -21,10 +23,12 @@ const niceTicks = (min, max) => {
 }
 
 function Scatter({ c }) {
+  const clip = 'c' + useId().replace(/[^a-zA-Z0-9]/g, '')
   const series = c.series || []
   const all = [
     ...series.flatMap((s) => s.points),
     ...(c.curve || []),
+    ...(c.curves || []).flatMap((k) => k.points),
     ...(c.query ? [c.query] : []),
   ]
   const xs = all.map((p) => p[0])
@@ -36,13 +40,13 @@ function Scatter({ c }) {
   const lineY = (l, x) => l.w0 + l.w1 * x
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-md" role="img" aria-label={c.title || 'chart'}>
-      {niceTicks(x0, x1).map((t) => (
+      {!c.noTicks && niceTicks(x0, x1).map((t) => (
         <g key={'x' + t}>
           <line x1={X(t)} x2={X(t)} y1={PAD.t} y2={H - PAD.b} stroke="#f1f5f9" />
           <text x={X(t)} y={H - PAD.b + 13} fontSize="9" textAnchor="middle" fill="#94a3b8">{t}</text>
         </g>
       ))}
-      {niceTicks(y0, y1).map((t) => (
+      {!c.noTicks && niceTicks(y0, y1).map((t) => (
         <g key={'y' + t}>
           <line x1={PAD.l} x2={W - PAD.r} y1={Y(t)} y2={Y(t)} stroke="#f1f5f9" />
           <text x={PAD.l - 5} y={Y(t) + 3} fontSize="9" textAnchor="end" fill="#94a3b8">{t}</text>
@@ -63,8 +67,17 @@ function Scatter({ c }) {
       {(c.hlines || []).map((v, i) => (
         <line key={'h' + i} x1={PAD.l} x2={W - PAD.r} y1={Y(v)} y2={Y(v)} stroke="#64748b" strokeDasharray="5 3" strokeWidth="1.5" />
       ))}
+      <clipPath id={clip}>
+        <rect x={PAD.l} y={PAD.t} width={W - PAD.l - PAD.r} height={H - PAD.t - PAD.b} />
+      </clipPath>
       {(c.lines || []).map((l, i) => (
-        <line key={'l' + i} x1={X(x0)} y1={Y(lineY(l, x0))} x2={X(x1)} y2={Y(lineY(l, x1))} stroke={l.color || '#e11d48'} strokeWidth="2" />
+        <line key={'l' + i} clipPath={`url(#${clip})`} x1={X(x0)} y1={Y(lineY(l, x0))} x2={X(x1)} y2={Y(lineY(l, x1))} stroke={l.color || '#e11d48'} strokeWidth="2" strokeDasharray={l.dash ? '5 4' : undefined} />
+      ))}
+      {(c.curves || []).map((k, i) => (
+        <g key={'k' + i}>
+          <polyline points={k.points.map((p) => `${X(p[0])},${Y(p[1])}`).join(' ')} fill="none" stroke={k.color || COLORS[i]} strokeWidth="2.5" strokeLinejoin="round" />
+          {k.dots && k.points.map((p, j) => <circle key={j} cx={X(p[0])} cy={Y(p[1])} r="3.5" fill={k.color || COLORS[i]} />)}
+        </g>
       ))}
       {c.curve && <polyline points={c.curve.map((p) => `${X(p[0])},${Y(p[1])}`).join(' ')} fill="none" stroke={c.curveColor || '#e11d48'} strokeWidth="2" />}
       {c.query && c.radius != null && (
@@ -81,6 +94,22 @@ function Scatter({ c }) {
           ),
         ),
       )}
+      {(c.arrows || []).map((a, i) => {
+        const [x1, y1, x2, y2] = [X(a.from[0]), Y(a.from[1]), X(a.to[0]), Y(a.to[1])]
+        const th = Math.atan2(y2 - y1, x2 - x1)
+        const tip = (d) => `${x2 - 9 * Math.cos(th + d)},${y2 - 9 * Math.sin(th + d)}`
+        return (
+          <g key={'a' + i}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={a.color || '#111827'} strokeWidth="2.5" />
+            <polygon points={`${x2},${y2} ${tip(0.45)} ${tip(-0.45)}`} fill={a.color || '#111827'} />
+          </g>
+        )
+      })}
+      {(c.labels || []).map((l, i) => (
+        <text key={'t' + i} x={X(l.at[0])} y={Y(l.at[1])} fontSize="10" fontWeight="800" textAnchor="middle" fill={l.color || '#334155'} stroke="#fff" strokeWidth="3" paintOrder="stroke">
+          {l.text}
+        </text>
+      ))}
       {c.query && (
         <text x={X(c.query[0])} y={Y(c.query[1]) + 5} fontSize="15" textAnchor="middle" fontWeight="900" fill="#111827">
           ?
@@ -231,6 +260,32 @@ function Dendrogram({ c }) {
   )
 }
 
+// X · w = y drawn as blocks. items: [{ name, rows, cols, note }]
+function Shapes({ c }) {
+  const u = 9
+  const box = (r, k, label, cls) => (
+    <div className={`flex items-center justify-center rounded border-2 text-sm font-black ${cls}`} style={{ width: k * u + 14, height: r * u + 14 }}>
+      {label}
+    </div>
+  )
+  return (
+    <div className="flex flex-wrap items-end justify-center gap-x-8 gap-y-4 py-1">
+      {c.items.map((s) => (
+        <div key={s.name} className="text-center">
+          <div className="flex items-center justify-center gap-1.5">
+            {box(s.rows, s.cols, 'X', 'border-sky-400 bg-sky-50 text-sky-700')}
+            {box(s.cols, 1, 'w', 'border-lime-400 bg-lime-50 text-lime-700')}
+            <span className="font-black text-slate-400">=</span>
+            {box(s.rows, 1, 'y', 'border-rose-300 bg-rose-50 text-rose-600')}
+          </div>
+          <div className="mt-1 text-sm font-extrabold text-slate-700">{s.name}</div>
+          <div className="max-w-[9rem] text-[11px] font-bold text-slate-500">{s.note}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function Chart({ chart }) {
   if (!chart) return null
   return (
@@ -241,9 +296,11 @@ export default function Chart({ chart }) {
         {chart.type === 'bar' && <div className="w-full max-w-md"><Bars c={chart} /></div>}
         {chart.type === 'confusion' && <Confusion c={chart} />}
         {chart.type === 'tree' && <TreeNode n={chart.root} />}
+        {chart.type === 'shapes' && <Shapes c={chart} />}
         {chart.type === 'dendrogram' && <Dendrogram c={chart} />}
       </div>
       {chart.type === 'scatter' && chart.series?.length > 1 && <Legend items={chart.series} />}
+      {chart.type === 'scatter' && chart.curves?.some((k) => k.name) && <Legend items={chart.curves} />}
     </figure>
   )
 }

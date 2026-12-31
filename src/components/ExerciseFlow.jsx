@@ -2,8 +2,9 @@
 // Wrong answers come back once, later in the same round (before the Apply task).
 import { useEffect, useState } from 'react'
 import { Btn, Rich, TableView } from './ui.jsx'
-import { DbTable, ExerciseView, TYPE_LABEL, answerText, canCheck, check, initialValue } from './exercises.jsx'
+import { DbTable, ExerciseView, TYPE_LABEL, advanceStep, answerText, canCheck, check, initialValue } from './exercises.jsx'
 import Chart from './Chart.jsx'
+import { Charts } from './Exam.jsx'
 import { playSound } from '../lib/fx.js'
 import { t, tx } from '../lib/i18n.js'
 import { useApp } from '../context.jsx'
@@ -37,7 +38,20 @@ export default function ExerciseFlow({ items, onResult, onFinish, onProgress, no
   const hintList = tx(ex, 'hints', lang) || []
   const maxHints = hintList.length + 1 // last level = show the answer
 
-  const doCheck = async () => {
+  // Explain-it questions first show the model answer; by-hand questions go one step at a time.
+  const showsModel = ex.type === 'explain' && !value.revealed
+  const primary = () => {
+    if (showsModel) return setValue({ ...value, revealed: true })
+    if (ex.type === 'steps') {
+      const v = advanceStep(ex, value)
+      setValue(v)
+      if (v.at === ex.steps.length) doCheck(v)
+      return
+    }
+    doCheck(value)
+  }
+
+  const doCheck = async (value) => {
     setChecking(true)
     let r
     try {
@@ -71,7 +85,7 @@ export default function ExerciseFlow({ items, onResult, onFinish, onProgress, no
   }
 
   const shownAnswer = hints >= maxHints
-  const ans = (fb && !fb.correct) || shownAnswer ? answerText(ex) : null
+  const ans = (fb && !fb.correct) || shownAnswer ? answerText(ex, lang) : null
   const labels = TYPE_LABEL[lang] || TYPE_LABEL.en
   const isCode = ex.type === 'code' || ex.type === 'sql'
 
@@ -82,7 +96,7 @@ export default function ExerciseFlow({ items, onResult, onFinish, onProgress, no
     <>
       <div className="px-4 pt-2" style={{ paddingBottom: 'calc(20rem + var(--kb, 0px))' }}>
         <div className="mx-auto max-w-2xl space-y-4" key={pos}>
-          {item.stage === 'apply' && (
+          {item.stage === 'apply' && ex.intro && (
             <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4 animate-pop">
               <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-amber-600">{t(lang, 'applyIt')}</div>
               <p className="text-slate-700">
@@ -100,12 +114,18 @@ export default function ExerciseFlow({ items, onResult, onFinish, onProgress, no
           )}
           {item.retry && <div className="text-xs font-extrabold uppercase tracking-wider text-rose-500">{t(lang, 'tryAgain')}</div>}
           <div className="text-xs font-extrabold uppercase tracking-wider text-sky-500">{labels[ex.type]}</div>
+          {item.stage === 'practice' && ex.intro && (
+            <h2 className="text-lg font-bold leading-snug text-slate-800">
+              <Rich text={tx(ex, 'intro', lang)} />
+            </h2>
+          )}
           {ex.question && (
             <h2 className="text-xl font-extrabold leading-snug text-slate-800">
               <Rich text={tx(ex, 'question', lang)} />
             </h2>
           )}
           {ex.chart && <Chart chart={ex.chart} />}
+          {ex.charts && <Charts list={ex.charts} />}
           {ex.showTable && <DbTable name={ex.showTable} />}
           {ex.table && <TableView table={ex.table} small />}
           <ExerciseView ex={ex} value={value} onChange={setValue} locked={!!fb} />
@@ -121,7 +141,7 @@ export default function ExerciseFlow({ items, onResult, onFinish, onProgress, no
               {shownAnswer && (
                 <div>
                   <strong>✅ {t(lang, 'answerLabel')}:</strong>
-                  <AnswerBox ans={answerText(ex)} />
+                  <AnswerBox ans={answerText(ex, lang)} />
                   {!fb && (
                     <p className="mt-2 text-xs">
                       <Rich text={tx(ex, 'explain', lang)} />
@@ -200,7 +220,7 @@ export default function ExerciseFlow({ items, onResult, onFinish, onProgress, no
                 <strong>{t(lang, 'why')}</strong>
                 <Rich text={tx(ex, 'explain', lang)} />
               </p>
-              {ans && (
+              {ans && ex.type !== 'explain' && (
                 <div>
                   <div className="text-xs font-extrabold uppercase tracking-wider">{t(lang, 'correctAnswer')}</div>
                   <AnswerBox ans={ans} />
@@ -221,13 +241,13 @@ export default function ExerciseFlow({ items, onResult, onFinish, onProgress, no
           )}
           {!fb ? (
             <div className="flex gap-3">
-              {hints < maxHints && (
+              {hints < maxHints && !(ex.type === 'explain' && value.revealed) && (
                 <Btn variant="secondary" onClick={() => setHints(hints + 1)} disabled={checking} className="whitespace-nowrap">
                   💡 {hints + 1 === maxHints ? t(lang, 'showAnswer') : `${t(lang, 'hint')} ${hints + 1}`}
                 </Btn>
               )}
-              <Btn className="flex-1" disabled={!canCheck(ex, value) || checking} onClick={doCheck}>
-                {checking ? t(lang, 'checking') : t(lang, 'check')}
+              <Btn className="flex-1" disabled={!canCheck(ex, value) || checking} onClick={primary}>
+                {checking ? t(lang, 'checking') : t(lang, showsModel ? 'showModel' : ex.type === 'explain' ? 'saveMarks' : ex.type === 'steps' ? 'checkStep' : 'check')}
               </Btn>
             </div>
           ) : (

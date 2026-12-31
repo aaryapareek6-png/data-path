@@ -3,8 +3,8 @@
   "track": "ml",
   "title": "Margins, Dimensions, Clusters",
   "title_hi": "Margins, Dimensions, Clusters",
-  "subtitle": "Coursebook Chapters 4–6: SVM, PCA & LDA, distances, clustering",
-  "subtitle_hi": "Coursebook Chapters 4–6: SVM, PCA aur LDA, distances, clustering",
+  "subtitle": "SVM, PCA, LDA, distances and clustering",
+  "subtitle_hi": "SVM, PCA, LDA, distances aur clustering",
   "lessons": [
     {
       "id": "ml-svm",
@@ -15,51 +15,251 @@
         "emoji": "🛣️",
         "title": "Many lines work. Which is best?",
         "title_hi": "Kai lines chalti hain. Best kaunsi?",
-        "text": "Lots of straight lines can separate two groups perfectly. A **support vector machine (SVM)** picks the one with the **widest empty street** around it, so new points have the most room for error.",
-        "text_hi": "Kai seedhi lines do groups ko perfectly alag kar sakti hain. **Support vector machine (SVM)** woh chunta hai jiske aas-paas **sabse chaudi khaali sadak** ho, taaki naye points ko galti ke liye sabse zyada jagah mile."
+        "text": "Two groups of houses, and you must build one straight road between them. Smart choice: the **widest possible street**, so no house stands too close. That is exactly what a **support vector machine (SVM)** does.",
+        "text_hi": "Gharon ke do groups hain, aur beech mein ek seedhi road banani hai. Smart choice: **sabse chaudi street**, taaki koi ghar zyada paas na ho. **Support vector machine (SVM)** exactly yahi karta hai."
       },
       "learn": [
         {
-          "title": "The hyperplane",
-          "title_hi": "Hyperplane",
-          "text": "A linear classifier computes **g(x) = w·x + w₀** (a weighted sum plus a number). Where g(x) = 0 is the **decision boundary**, a line in 2D, called a **hyperplane** in general. If g(x) > 0 predict +1, otherwise −1.",
-          "text_hi": "Linear classifier **g(x) = w·x + w₀** nikaalta hai (weighted sum plus ek number). Jahan g(x) = 0 hai woh **decision boundary** hai, 2D mein ek line, aam taur pe **hyperplane** kehte hain. g(x) > 0 ho toh +1 predict karo, warna −1."
-        },
-        {
-          "title": "Distance to the boundary",
-          "title_hi": "Boundary se distance",
-          "text": "The distance from a point x to the hyperplane is **|g(x)| / ‖w‖**, where ‖w‖ is the length of w: √(w₁² + w₂²). Example: w = (3, 4), w₀ = −10 and x = (4, 2) gives |12 + 8 − 10| / 5 = 2.",
-          "text_hi": "Point x se hyperplane ki distance **|g(x)| / ‖w‖** hai, jahan ‖w‖ w ki lambai hai: √(w₁² + w₂²). Example: w = (3, 4), w₀ = −10 aur x = (4, 2) se |12 + 8 − 10| / 5 = 2."
-        },
-        {
-          "title": "Margin and support vectors",
-          "title_hi": "Margin aur support vectors",
-          "text": "The **margin** is the empty street between the two classes; SVM makes it as wide as possible. The points right on the edge of the street are the **support vectors**: only they decide where the line goes. With the edges at g(x) = ±1, the street is **2 / ‖w‖** wide.",
-          "text_hi": "**Margin** do classes ke beech ki khaali sadak hai; SVM use jitna ho sake chauda banata hai. Sadak ke kinaare pe jo points hain woh **support vectors** hain: sirf wahi decide karte hain line kahan jaaye. Kinaare g(x) = ±1 pe hon toh sadak **2 / ‖w‖** chaudi hai.",
           "chart": {
             "type": "scatter",
-            "title": "Boundary (red) and the street edges (grey) touch the support vectors",
+            "title": "Red = the decision line. Grey = the edges of the street.",
             "xLabel": "x₁",
             "yLabel": "x₂",
-            "xRange": [0, 6],
-            "yRange": [0, 6],
-            "series": [
-              { "name": "class −1", "points": [[1, 1], [2, 1], [1, 2], [0.5, 0.5]] },
-              { "name": "class +1", "points": [[4, 4], [5, 4], [4, 5], [5, 5]] }
+            "xRange": [
+              0,
+              6
             ],
-            "lines": [{ "w0": 5.5, "w1": -1 }, { "w0": 3, "w1": -1, "color": "#94a3b8" }, { "w0": 8, "w1": -1, "color": "#94a3b8" }]
-          }
+            "yRange": [
+              0,
+              6
+            ],
+            "series": [
+              {
+                "name": "class −1",
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0.5,
+                    0.5
+                  ]
+                ]
+              },
+              {
+                "name": "class +1",
+                "points": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "lines": [
+              {
+                "w0": 5.5,
+                "w1": -1
+              },
+              {
+                "w0": 3,
+                "w1": -1,
+                "color": "#94a3b8",
+                "dash": true
+              },
+              {
+                "w0": 8,
+                "w1": -1,
+                "color": "#94a3b8",
+                "dash": true
+              }
+            ]
+          },
+          "title": "Build the widest street",
+          "title_hi": "Sabse chaudi street banao",
+          "text": "Many lines can split the two groups. SVM picks the **red line** in the middle of the **widest empty street** (grey edges); that empty space is called the **margin**. Wide is good: a new point can be a bit different and still land on the right side.",
+          "text_hi": "Kai lines dono groups ko alag kar sakti hain. SVM **sabse chaudi khaali street** (grey edges) ke beech wali **red line** chunta hai; is khaali jagah ko **margin** kehte hain. Chaudi achhi hai: naya point thoda alag ho toh bhi sahi side pe rahega."
         },
         {
-          "title": "SVM in scikit-learn",
-          "title_hi": "scikit-learn mein SVM",
-          "text": "`SVC(kernel='linear')` is a linear SVM. After fitting, `support_vectors_` holds the support vectors.",
-          "text_hi": "`SVC(kernel='linear')` linear SVM hai. Fit ke baad `support_vectors_` mein support vectors hote hain.",
-          "code": "from sklearn.svm import SVC\n\nX = [[1, 1], [2, 1], [1, 2], [4, 4], [5, 4], [4, 5]]\ny = [-1, -1, -1, 1, 1, 1]\nmodel = SVC(kernel='linear').fit(X, y)\nprint(model.predict([[3, 4]])[0], len(model.support_vectors_))",
-          "output": "1 3"
+          "chart": {
+            "type": "scatter",
+            "title": "The big dots are the support vectors",
+            "xLabel": "x₁",
+            "yLabel": "x₂",
+            "xRange": [
+              0,
+              6
+            ],
+            "yRange": [
+              0,
+              6
+            ],
+            "series": [
+              {
+                "name": "class −1",
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0.5,
+                    0.5
+                  ]
+                ],
+                "color": "#0ea5e9"
+              },
+              {
+                "name": "class +1",
+                "points": [
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    5
+                  ]
+                ],
+                "color": "#f97316"
+              },
+              {
+                "name": "support vectors",
+                "points": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                "big": true,
+                "color": "#111827"
+              }
+            ],
+            "lines": [
+              {
+                "w0": 5.5,
+                "w1": -1
+              },
+              {
+                "w0": 3,
+                "w1": -1,
+                "color": "#94a3b8",
+                "dash": true
+              },
+              {
+                "w0": 8,
+                "w1": -1,
+                "color": "#94a3b8",
+                "dash": true
+              }
+            ]
+          },
+          "title": "Support vectors: the points on the edge",
+          "title_hi": "Support vectors: edge wale points",
+          "text": "Only the points that **touch the edge** hold the street in place: here (2, 1), (1, 2) and (4, 4). They are the **support vectors**. Remove any other point and the line stays exactly the same.",
+          "text_hi": "Sirf woh points jo **edge ko touch** karte hain street ko pakadte hain: yahan (2, 1), (1, 2) aur (4, 4). Yeh **support vectors** hain. Koi doosra point hatao toh line bilkul same rahegi."
+        },
+        {
+          "table": {
+            "columns": [
+              "g(x)",
+              "where is the point?"
+            ],
+            "rows": [
+              [
+                "3.2",
+                "+1 side, far from the street"
+              ],
+              [
+                "1",
+                "on the edge: support vector"
+              ],
+              [
+                "0",
+                "on the red line"
+              ],
+              [
+                "−1",
+                "on the edge: support vector"
+              ],
+              [
+                "−2.5",
+                "−1 side, far from the street"
+              ]
+            ]
+          },
+          "title": "Every point gets a score",
+          "title_hi": "Har point ko score milta hai",
+          "text": "The model computes **g(x) = w·x + w₀**: multiply in pairs, add, add w₀. Above 0 is the **+1** side, below 0 is the **−1** side, exactly 0 is on the line. On the edges of the street the score is exactly **+1 or −1**, so that is how you **spot a support vector**.",
+          "text_hi": "Model **g(x) = w·x + w₀** nikaalta hai: pairs mein multiply, jodo, w₀ jodo. 0 se upar **+1** side, 0 se neeche **−1** side, exactly 0 line pe. Street ke edges pe score exactly **+1 ya −1** hota hai, isi se **support vector pehchaante** ho."
+        },
+        {
+          "code": "# the same in scikit-learn\nfrom sklearn.svm import SVC\n\nX = [[1, 1], [2, 1], [1, 2], [4, 4], [5, 4], [4, 5]]\ny = [-1, -1, -1, 1, 1, 1]\nmodel = SVC(kernel='linear').fit(X, y)\nprint(model.predict([[3, 4]])[0], len(model.support_vectors_))",
+          "output": "1 3",
+          "title": "Distances, formula last",
+          "title_hi": "Distances, formula last",
+          "text": "First the length of w: for w = (3, 4), **‖w‖** = √(3² + 4²) = **5**. The distance of a point to the line is **|g(x)| / ‖w‖**, and the street is **2 / ‖w‖** wide. So small weights mean a wide street, which is why an SVM keeps ‖w‖ as **small** as it can.",
+          "text_hi": "Pehle w ki length: w = (3, 4) ke liye **‖w‖** = √(3² + 4²) = **5**. Point ki line se distance **|g(x)| / ‖w‖** hai, aur street **2 / ‖w‖** chaudi hai. Toh chhote weights matlab chaudi street, isliye SVM ‖w‖ ko jitna ho sake **chhota** rakhta hai."
         }
       ],
       "practice": [
+        {
+          "type": "mcq",
+          "question": "What is the **main aim** of an SVM?",
+          "question_hi": "SVM ka **main aim** kya hai?",
+          "options": [
+            "The line with the widest empty street between the classes",
+            "The line that touches the most points",
+            "The line through the average of all points",
+            "The shortest line"
+          ],
+          "answer": 0,
+          "explain": "SVM = maximum margin: the widest street between the classes.",
+          "explain_hi": "SVM = maximum margin: classes ke beech sabse chaudi street.",
+          "simpler": "Widest street wins.",
+          "simpler_hi": "Sabse chaudi street jeetti hai.",
+          "hints": [
+            "Think of the road between the houses.",
+            "Wide is safe."
+          ],
+          "hints_hi": [
+            "Gharon ke beech wali road socho.",
+            "Chaudi = safe."
+          ]
+        },
         {
           "type": "number",
           "question": "w = (2, 1), w₀ = −5. What is **g(x)** for the point x = **(3, 2)**?",
@@ -71,8 +271,14 @@
           "explain_hi": "6 + 2 − 5 = 3. Positive hai, toh prediction +1.",
           "simpler": "Multiply matching numbers, add, then add w₀.",
           "simpler_hi": "Matching numbers guna karo, jodo, phir w₀ jodo.",
-          "hints": ["2 × 3 = 6 and 1 × 2 = 2", "6 + 2 − 5"],
-          "hints_hi": ["2 × 3 = 6 aur 1 × 2 = 2", "6 + 2 − 5"]
+          "hints": [
+            "2 × 3 = 6 and 1 × 2 = 2",
+            "6 + 2 − 5"
+          ],
+          "hints_hi": [
+            "2 × 3 = 6 aur 1 × 2 = 2",
+            "6 + 2 − 5"
+          ]
         },
         {
           "type": "number",
@@ -85,8 +291,14 @@
           "explain_hi": "g = 18 + 12 − 10 = 20 aur ‖w‖ = 5, toh distance 20 / 5 = 4.",
           "simpler": "Find g(x), then divide by the length of w (which is 5).",
           "simpler_hi": "g(x) nikaalo, phir w ki lambai (5) se divide karo.",
-          "hints": ["g(x) = 20.", "‖w‖ = √25 = 5."],
-          "hints_hi": ["g(x) = 20.", "‖w‖ = √25 = 5."]
+          "hints": [
+            "g(x) = 20.",
+            "‖w‖ = √25 = 5."
+          ],
+          "hints_hi": [
+            "g(x) = 20.",
+            "‖w‖ = √25 = 5."
+          ]
         },
         {
           "type": "number",
@@ -98,35 +310,196 @@
           "explain_hi": "2 / 4 = 0.5. Chhota ‖w‖ matlab chaudi sadak.",
           "simpler": "2 divided by 4.",
           "simpler_hi": "2 ko 4 se divide.",
-          "hints": ["Use 2 / ‖w‖.", "2 / 4"],
-          "hints_hi": ["2 / ‖w‖ use karo.", "2 / 4"]
+          "hints": [
+            "Use 2 / ‖w‖.",
+            "2 / 4"
+          ],
+          "hints_hi": [
+            "2 / ‖w‖ use karo.",
+            "2 / 4"
+          ]
         },
         {
           "type": "mcq",
           "question": "Which points decide where the SVM's boundary goes?",
           "question_hi": "SVM ki boundary kahan jaaye, yeh kaunse points decide karte hain?",
-          "options": ["Only the support vectors on the street's edges", "All points equally", "Only the points furthest away", "The test points"],
+          "options": [
+            "Only the support vectors on the street's edges",
+            "All points equally",
+            "Only the points furthest away",
+            "The test points"
+          ],
           "answer": 0,
           "explain": "Move a point far from the street and nothing changes. Only the support vectors hold the street in place.",
           "explain_hi": "Sadak se door ka point hilao toh kuch nahi badalta. Sirf support vectors sadak ko thaame rakhte hain.",
           "simpler": "The edge points \"support\" the line.",
           "simpler_hi": "Kinaare ke points line ko \"support\" karte hain.",
-          "hints": ["Look at the name of the model.", "The edge of the street."],
-          "hints_hi": ["Model ka naam dekho.", "Sadak ka kinaara."]
+          "hints": [
+            "Look at the name of the model.",
+            "The edge of the street."
+          ],
+          "hints_hi": [
+            "Model ka naam dekho.",
+            "Sadak ka kinaara."
+          ]
         },
         {
           "type": "mcq",
           "question": "Why does SVM want the **widest** margin?",
           "question_hi": "SVM **sabse chauda** margin kyun chahta hai?",
-          "options": ["New points that land a bit off are still classified correctly", "It trains faster", "It uses fewer features", "It makes the training score 100%"],
+          "options": [
+            "New points that land a bit off are still classified correctly",
+            "It trains faster",
+            "It uses fewer features",
+            "It makes the training score 100%"
+          ],
           "answer": 0,
           "explain": "A wide street gives room for error, so the model usually works better on new data.",
           "explain_hi": "Chaudi sadak galti ki jagah deti hai, toh model aksar naye data pe behtar chalta hai.",
           "simpler": "More room = safer.",
           "simpler_hi": "Zyada jagah = zyada safe.",
-          "hints": ["Think about new data.", "Room for error."],
-          "hints_hi": ["Naye data ka socho.", "Galti ki jagah."]
+          "hints": [
+            "Think about new data.",
+            "Room for error."
+          ],
+          "hints_hi": [
+            "Naye data ka socho.",
+            "Galti ki jagah."
+          ]
         },
+        {
+          "type": "steps",
+          "question": "Find the **support vectors**. The model is **g(x) = 2·x₁ − 1·x₂ + 1**.",
+          "question_hi": "**Support vectors** dhoondho. Model hai **g(x) = 2·x₁ − 1·x₂ + 1**.",
+          "table": {
+            "columns": [
+              "point",
+              "x₁",
+              "x₂"
+            ],
+            "rows": [
+              [
+                "A",
+                1,
+                2
+              ],
+              [
+                "B",
+                3,
+                1
+              ],
+              [
+                "C",
+                -1,
+                0
+              ]
+            ]
+          },
+          "explain": "Compute g for every point. Exactly +1 or −1 → support vector.",
+          "explain_hi": "Har point ka g nikaalo. Exactly +1 ya −1 → support vector.",
+          "simpler": "Fill in, add, check for 1 or −1.",
+          "simpler_hi": "Daalo, jodo, 1 ya −1 check karo.",
+          "hints": [
+            "Fill the two numbers into g.",
+            "Don't forget the + 1 at the end."
+          ],
+          "hints_hi": [
+            "Dono numbers g mein daalo.",
+            "End ka + 1 mat bhoolo."
+          ],
+          "steps": [
+            {
+              "ask": "g(A) = ?",
+              "ask_hi": "g(A) = ?",
+              "answer": 1,
+              "calc": "print(2*1-2+1)",
+              "hint": "2×1 − 2 + 1",
+              "hint_hi": "2×1 − 2 + 1",
+              "why": "2 − 2 + 1 = 1",
+              "why_hi": "2 − 2 + 1 = 1"
+            },
+            {
+              "ask": "g(B) = ?",
+              "ask_hi": "g(B) = ?",
+              "answer": 6,
+              "calc": "print(2*3-1+1)",
+              "hint": "2×3 − 1 + 1",
+              "hint_hi": "2×3 − 1 + 1",
+              "why": "6 − 1 + 1 = 6",
+              "why_hi": "6 − 1 + 1 = 6"
+            },
+            {
+              "ask": "g(C) = ?",
+              "ask_hi": "g(C) = ?",
+              "answer": -1,
+              "calc": "print(2*-1-0+1)",
+              "hint": "2×(−1) − 0 + 1",
+              "hint_hi": "2×(−1) − 0 + 1",
+              "why": "−2 − 0 + 1 = −1",
+              "why_hi": "−2 − 0 + 1 = −1"
+            },
+            {
+              "ask": "Which points are support vectors?",
+              "ask_hi": "Kaunse points support vectors hain?",
+              "options": [
+                "A and C",
+                "only A",
+                "B",
+                "all three"
+              ],
+              "answer": 0,
+              "hint": "Look for a score of exactly +1 or −1.",
+              "hint_hi": "Exactly +1 ya −1 score dhoondho.",
+              "why": "g(A) = 1 and g(C) = −1: both on an edge",
+              "why_hi": "g(A) = 1 aur g(C) = −1: dono edge pe"
+            }
+          ]
+        }
+      ],
+      "apply": {
+        "type": "explain",
+        "question": "What does an SVM try to do, and what are **support vectors**?",
+        "question_hi": "SVM kya karne ki koshish karta hai, aur **support vectors** kya hain?",
+        "explain": "Widest street, held up by the points on its edges.",
+        "explain_hi": "Sabse chaudi street, edge ke points ise pakadte hain.",
+        "simpler": "Street + the houses that touch it.",
+        "simpler_hi": "Street + usse lage hue ghar.",
+        "hints": [
+          "Think of the street.",
+          "Which points hold the street in place?"
+        ],
+        "hints_hi": [
+          "Street socho.",
+          "Kaunse points street ko pakadte hain?"
+        ],
+        "model": "An SVM looks for the line (hyperplane) that separates the classes with the **widest margin**, the empty street between them. The **support vectors** are the points right on the edge of that street, where g(x) = +1 or −1. Only they decide where the line goes.",
+        "model_hi": "SVM woh line (hyperplane) dhoondhta hai jo classes ko **sabse chaude margin** ke saath alag kare, yaani beech ki khaali street. **Support vectors** us street ke edge wale points hain, jahan g(x) = +1 ya −1. Sirf wahi line ki jagah decide karte hain.",
+        "checklist": [
+          {
+            "p": "Separates the classes with the widest margin",
+            "p_hi": "Classes ko sabse chaude margin se alag karta hai"
+          },
+          {
+            "p": "Support vectors are the points on the edge (g(x) = ±1)",
+            "p_hi": "Support vectors edge ke points hain (g(x) = ±1)"
+          },
+          {
+            "p": "Only they decide the line",
+            "p_hi": "Sirf wahi line decide karte hain"
+          }
+        ]
+      },
+      "recap": [
+        "SVM picks the line in the middle of the **widest empty street** (the margin).",
+        "**g(x) = w·x + w₀**: the sign gives the class. **Support vectors** sit on the edge, where g(x) = +1 or −1.",
+        "Distance to the line = |g(x)| / ‖w‖, street width = 2 / ‖w‖. Small ‖w‖ = wide street."
+      ],
+      "recap_hi": [
+        "SVM **sabse chaudi khaali street** (margin) ke beech wali line chunta hai.",
+        "**g(x) = w·x + w₀**: sign se class milti hai. **Support vectors** edge pe hain, jahan g(x) = +1 ya −1.",
+        "Line se distance = |g(x)| / ‖w‖, street ki chaudai = 2 / ‖w‖. Chhota ‖w‖ = chaudi street."
+      ],
+      "bonus": [
         {
           "type": "code",
           "question": "Train `SVC(kernel='linear')` on the study data (**[hours, sleep]** → 1 pass / −1 fail) and store the prediction for **[5, 7]** in `pred`.",
@@ -136,47 +509,65 @@
           "tests": {
             "output": "1",
             "asserts": [
-              { "code": "pred == 1", "msg": "`pred` should be 1 (pass).", "msg_hi": "`pred` 1 (pass) hona chahiye." },
-              { "code": "model.kernel == 'linear'", "msg": "Use kernel='linear'.", "msg_hi": "kernel='linear' use karo." }
+              {
+                "code": "pred == 1",
+                "msg": "`pred` should be 1 (pass).",
+                "msg_hi": "`pred` 1 (pass) hona chahiye."
+              },
+              {
+                "code": "model.kernel == 'linear'",
+                "msg": "Use kernel='linear'.",
+                "msg_hi": "kernel='linear' use karo."
+              }
             ]
           },
           "explain": "(5, 7) is on the pass side of the street.",
           "explain_hi": "(5, 7) sadak ki pass wali side pe hai.",
           "simpler": "Create, fit, predict.",
           "simpler_hi": "Banao, fit, predict.",
-          "hints": ["model = SVC(kernel='linear').fit(X, y)", "pred = model.predict([[5, 7]])[0]"],
-          "hints_hi": ["model = SVC(kernel='linear').fit(X, y)", "pred = model.predict([[5, 7]])[0]"]
-        }
-      ],
-      "apply": {
-        "type": "code",
-        "intro": "📐 Write `distance(w, w0, x)` that returns the distance from point `x` to the hyperplane: |w·x + w₀| / ‖w‖ (2 features). Then print `distance([3, 4], -10, [6, 3])`.",
-        "intro_hi": "📐 `distance(w, w0, x)` likho jo point `x` se hyperplane ki distance return kare: |w·x + w₀| / ‖w‖ (2 features). Phir `distance([3, 4], -10, [6, 3])` print karo.",
-        "starter": "def distance(w, w0, x):\n    \n",
-        "solution": "def distance(w, w0, x):\n    g = w[0] * x[0] + w[1] * x[1] + w0\n    length = (w[0] ** 2 + w[1] ** 2) ** 0.5\n    return abs(g) / length\n\nprint(distance([3, 4], -10, [6, 3]))",
-        "tests": {
-          "output": "4.0",
-          "asserts": [
-            { "code": "abs(distance([3, 4], -10, [4, 2]) - 2) < 1e-9", "msg": "distance([3, 4], -10, [4, 2]) should be 2.", "msg_hi": "distance([3, 4], -10, [4, 2]) 2 hona chahiye." },
-            { "code": "abs(distance([0, 2], 0, [5, -3]) - 3) < 1e-9", "msg": "Points on the negative side need abs(): distance([0, 2], 0, [5, -3]) should be 3.", "msg_hi": "Negative side ke points ke liye abs() chahiye: distance([0, 2], 0, [5, -3]) 3 hona chahiye." }
+          "hints": [
+            "model = SVC(kernel='linear').fit(X, y)",
+            "pred = model.predict([[5, 7]])[0]"
+          ],
+          "hints_hi": [
+            "model = SVC(kernel='linear').fit(X, y)",
+            "pred = model.predict([[5, 7]])[0]"
           ]
         },
-        "explain": "g = w·x + w₀, ‖w‖ = √(w₁² + w₂²), and the distance is abs(g) / ‖w‖.",
-        "explain_hi": "g = w·x + w₀, ‖w‖ = √(w₁² + w₂²), aur distance abs(g) / ‖w‖.",
-        "simpler": "Card 2's formula written as Python.",
-        "simpler_hi": "Card 2 ka formula Python mein.",
-        "hints": ["g = w[0] * x[0] + w[1] * x[1] + w0", "return abs(g) / (w[0] ** 2 + w[1] ** 2) ** 0.5"],
-        "hints_hi": ["g = w[0] * x[0] + w[1] * x[1] + w0", "return abs(g) / (w[0] ** 2 + w[1] ** 2) ** 0.5"]
-      },
-      "recap": [
-        "Linear classifier: **g(x) = w·x + w₀**; g(x) = 0 is the **hyperplane**, its sign is the class.",
-        "Distance to the hyperplane = |g(x)| / ‖w‖. Margin width = 2 / ‖w‖.",
-        "SVM picks the **widest margin**; only the **support vectors** decide it."
-      ],
-      "recap_hi": [
-        "Linear classifier: **g(x) = w·x + w₀**; g(x) = 0 **hyperplane** hai, uska sign class hai.",
-        "Hyperplane se distance = |g(x)| / ‖w‖. Margin chaudai = 2 / ‖w‖.",
-        "SVM **sabse chauda margin** chunta hai; sirf **support vectors** use decide karte hain."
+        {
+          "type": "code",
+          "intro": "📐 Write `distance(w, w0, x)` that returns the distance from point `x` to the hyperplane: |w·x + w₀| / ‖w‖ (2 features). Then print `distance([3, 4], -10, [6, 3])`.",
+          "intro_hi": "📐 `distance(w, w0, x)` likho jo point `x` se hyperplane ki distance return kare: |w·x + w₀| / ‖w‖ (2 features). Phir `distance([3, 4], -10, [6, 3])` print karo.",
+          "starter": "def distance(w, w0, x):\n    \n",
+          "solution": "def distance(w, w0, x):\n    g = w[0] * x[0] + w[1] * x[1] + w0\n    length = (w[0] ** 2 + w[1] ** 2) ** 0.5\n    return abs(g) / length\n\nprint(distance([3, 4], -10, [6, 3]))",
+          "tests": {
+            "output": "4.0",
+            "asserts": [
+              {
+                "code": "abs(distance([3, 4], -10, [4, 2]) - 2) < 1e-9",
+                "msg": "distance([3, 4], -10, [4, 2]) should be 2.",
+                "msg_hi": "distance([3, 4], -10, [4, 2]) 2 hona chahiye."
+              },
+              {
+                "code": "abs(distance([0, 2], 0, [5, -3]) - 3) < 1e-9",
+                "msg": "Points on the negative side need abs(): distance([0, 2], 0, [5, -3]) should be 3.",
+                "msg_hi": "Negative side ke points ke liye abs() chahiye: distance([0, 2], 0, [5, -3]) 3 hona chahiye."
+              }
+            ]
+          },
+          "explain": "g = w·x + w₀, ‖w‖ = √(w₁² + w₂²), and the distance is abs(g) / ‖w‖.",
+          "explain_hi": "g = w·x + w₀, ‖w‖ = √(w₁² + w₂²), aur distance abs(g) / ‖w‖.",
+          "simpler": "Card 4's formula written as Python.",
+          "simpler_hi": "Card 4 ka formula Python mein.",
+          "hints": [
+            "g = w[0] * x[0] + w[1] * x[1] + w0",
+            "return abs(g) / (w[0] ** 2 + w[1] ** 2) ** 0.5"
+          ],
+          "hints_hi": [
+            "g = w[0] * x[0] + w[1] * x[1] + w0",
+            "return abs(g) / (w[0] ** 2 + w[1] ** 2) ** 0.5"
+          ]
+        }
       ]
     },
     {
@@ -188,23 +579,219 @@
         "emoji": "🧹",
         "title": "Real data is messy",
         "title_hi": "Asli data messy hota hai",
-        "text": "One weird point on the wrong side, and no clean street exists any more. A **soft margin** lets a few points break the rules, and **C** decides how strict to be.",
-        "text_hi": "Galat side pe ek ajeeb point, aur ab koi saaf sadak nahi bachti. **Soft margin** kuch points ko rule todne deta hai, aur **C** decide karta hai kitna sakht hona hai."
+        "text": "One orange house stands almost inside the blue village. Must the whole street become tiny because of **one** odd house? A **soft margin** says: no, let that one break the rules. **C** decides how strict you are.",
+        "text_hi": "Ek orange ghar lagbhag blue village ke andar hai. Kya **ek** ajeeb ghar ki wajah se poori street chhoti ho jaaye? **Soft margin** kehta hai: nahi, us ek ko rule todne do. **C** decide karta hai kitna strict hona hai."
       },
       "learn": [
         {
-          "title": "Soft margin and C",
-          "title_hi": "Soft margin aur C",
-          "text": "A **soft margin** allows some points inside the street or on the wrong side, each paying a penalty (its **slack**). **Large C** = mistakes are expensive: a narrow street that follows the data closely (overfit risk). **Small C** = a wide street that tolerates mistakes (underfit risk).",
-          "text_hi": "**Soft margin** kuch points ko sadak ke andar ya galat side pe aane deta hai, har ek penalty (**slack**) deta hai. **Bada C** = galtiyan mehngi: patli sadak jo data ko kareeb se follow kare (overfit risk). **Chhota C** = chaudi sadak jo galtiyan bardaasht kare (underfit risk)."
+          "charts": [
+            {
+              "type": "scatter",
+              "xRange": [
+                0,
+                7
+              ],
+              "yRange": [
+                0,
+                7
+              ],
+              "xLabel": "x₁",
+              "yLabel": "x₂",
+              "series": [
+                {
+                  "name": "class −1",
+                  "points": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1.5,
+                      3
+                    ]
+                  ]
+                },
+                {
+                  "name": "class +1",
+                  "points": [
+                    [
+                      5,
+                      5
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      6,
+                      6
+                    ],
+                    [
+                      3,
+                      2.6
+                    ]
+                  ]
+                }
+              ],
+              "lines": [
+                {
+                  "w0": 7.3,
+                  "w1": -2
+                },
+                {
+                  "w0": 8.6,
+                  "w1": -2,
+                  "color": "#94a3b8",
+                  "dash": true
+                },
+                {
+                  "w0": 6,
+                  "w1": -2,
+                  "color": "#94a3b8",
+                  "dash": true
+                }
+              ],
+              "title": "Large C (1000): narrow, obeys one odd point"
+            },
+            {
+              "type": "scatter",
+              "xRange": [
+                0,
+                7
+              ],
+              "yRange": [
+                0,
+                7
+              ],
+              "xLabel": "x₁",
+              "yLabel": "x₂",
+              "series": [
+                {
+                  "name": "class −1",
+                  "points": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1.5,
+                      3
+                    ]
+                  ]
+                },
+                {
+                  "name": "class +1",
+                  "points": [
+                    [
+                      5,
+                      5
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      6,
+                      6
+                    ],
+                    [
+                      3,
+                      2.6
+                    ]
+                  ]
+                }
+              ],
+              "lines": [
+                {
+                  "w0": 8.79,
+                  "w1": -1.57
+                },
+                {
+                  "w0": 13.44,
+                  "w1": -1.57,
+                  "color": "#94a3b8",
+                  "dash": true
+                },
+                {
+                  "w0": 4.15,
+                  "w1": -1.57,
+                  "color": "#94a3b8",
+                  "dash": true
+                }
+              ],
+              "title": "Small C (0.05): wide, ignores the odd point"
+            }
+          ],
+          "title": "C is the strictness dial",
+          "title_hi": "C strictness ka dial hai",
+          "text": "**Large C** is a strict teacher: every mistake is expensive, so the street gets **narrow** and bends to please one odd point (**overfitting** risk). **Small C** is a relaxed teacher: a **wide** street, a few mistakes are fine (too relaxed = **underfitting**).",
+          "text_hi": "**Bada C** strict teacher hai: har galti mehngi, toh street **chhoti** ho jaati hai aur ek ajeeb point ke liye mudti hai (**overfitting** risk). **Chhota C** relaxed teacher hai: **chaudi** street, thodi galtiyan theek hain (zyada relaxed = **underfitting**)."
         },
         {
-          "title": "Hinge loss",
-          "title_hi": "Hinge loss",
-          "text": "With labels y = ±1, the **hinge loss** of one point is **max(0, 1 − y·g(x))**. It is 0 for a correct point outside the street and grows the more a point breaks the street. The SVM minimises ‖w‖²/2 + C · (sum of hinge losses).",
-          "text_hi": "Labels y = ±1 ke saath, ek point ka **hinge loss** **max(0, 1 − y·g(x))** hai. Sadak ke bahar sahi point ke liye 0 hai, aur point jitna sadak tode utna badhta hai. SVM ‖w‖²/2 + C · (hinge losses ka sum) ko minimise karta hai.",
+          "table": {
+            "columns": [
+              "slack ξ",
+              "meaning"
+            ],
+            "rows": [
+              [
+                "0",
+                "outside the street, all good"
+              ],
+              [
+                "0.4",
+                "inside the street, still correct"
+              ],
+              [
+                "1.7",
+                "wrong side: misclassified"
+              ]
+            ]
+          },
+          "title": "Slack: how badly is the rule broken?",
+          "title_hi": "Slack: rule kitna toota?",
+          "text": "Each point gets a **slack** number **ξ** (\"xi\"). **ξ = 0**: fine, outside the street. **Between 0 and 1**: inside the street but still on the right side; **above 1**: on the wrong side of the line.",
+          "text_hi": "Har point ko ek **slack** number **ξ** (\"xi\") milta hai. **ξ = 0**: theek, street ke bahar. **0 aur 1 ke beech**: street ke andar par sahi side; **1 se upar**: line ki galat side."
+        },
+        {
           "code": "def hinge(y, g):\n    return max(0, 1 - y * g)\n\nprint(hinge(1, 2.5), hinge(1, 0.4), hinge(-1, 0.5))",
-          "output": "0 0.6 1.5"
+          "output": "0 0.6 1.5",
+          "title": "The formula: hinge loss",
+          "title_hi": "Formula: hinge loss",
+          "text": "You compute that slack with the **hinge loss: max(0, 1 − y·g(x))**, where y is the real class (+1 or −1). If the result is negative, take 0. The SVM then keeps **‖w‖²/2 + C · (sum of the slacks)** as small as possible: a wide street and few broken rules.",
+          "text_hi": "Yeh slack **hinge loss** se nikalta hai: **max(0, 1 − y·g(x))**, jahan y asli class hai (+1 ya −1). Result negative ho toh 0 lo. SVM phir **‖w‖²/2 + C · (slacks ka sum)** ko sabse chhota rakhta hai: chaudi street aur kam toote rules."
         },
         {
           "title": "Watch out: scale first",
@@ -227,8 +814,14 @@
           "explain_hi": "1 − 0.3 = 0.7. Point sahi side pe hai, par sadak ke andar, toh thoda penalty deta hai.",
           "simpler": "1 minus y times g, but never below 0.",
           "simpler_hi": "1 minus y guna g, par 0 se kam kabhi nahi.",
-          "hints": ["y · g = 0.3", "1 − 0.3"],
-          "hints_hi": ["y · g = 0.3", "1 − 0.3"]
+          "hints": [
+            "y · g = 0.3",
+            "1 − 0.3"
+          ],
+          "hints_hi": [
+            "y · g = 0.3",
+            "1 − 0.3"
+          ]
         },
         {
           "type": "number",
@@ -241,8 +834,14 @@
           "explain_hi": "y · g = −0.5, toh 1 − (−0.5) = 1.5. Galat side ke points hamesha 1 se zyada dete hain.",
           "simpler": "Minus times plus is minus, and 1 − (−0.5) = 1.5.",
           "simpler_hi": "Minus guna plus = minus, aur 1 − (−0.5) = 1.5.",
-          "hints": ["−1 × 0.5 = −0.5", "1 + 0.5"],
-          "hints_hi": ["−1 × 0.5 = −0.5", "1 + 0.5"]
+          "hints": [
+            "−1 × 0.5 = −0.5",
+            "1 + 0.5"
+          ],
+          "hints_hi": [
+            "−1 × 0.5 = −0.5",
+            "1 + 0.5"
+          ]
         },
         {
           "type": "number",
@@ -255,72 +854,386 @@
           "explain_hi": "70 mean se 2 standard deviations upar hai.",
           "simpler": "How many 'steps of 5' above 60?",
           "simpler_hi": "60 se '5 ke kitne kadam' upar?",
-          "hints": ["Subtract the mean first.", "10 / 5"],
-          "hints_hi": ["Pehle mean ghatao.", "10 / 5"]
+          "hints": [
+            "Subtract the mean first.",
+            "10 / 5"
+          ],
+          "hints_hi": [
+            "Pehle mean ghatao.",
+            "10 / 5"
+          ]
         },
         {
           "type": "match",
           "question": "Match each C with its behaviour.",
           "question_hi": "Har C ko uske behaviour se milao.",
           "pairs": [
-            ["very large C", "narrow street, few mistakes allowed"],
-            ["very small C", "wide street, many mistakes allowed"],
-            ["hinge loss = 0", "correct and outside the street"],
-            ["hinge loss > 1", "on the wrong side"]
+            [
+              "very large C",
+              "narrow street, few mistakes allowed"
+            ],
+            [
+              "very small C",
+              "wide street, many mistakes allowed"
+            ],
+            [
+              "hinge loss = 0",
+              "correct and outside the street"
+            ],
+            [
+              "hinge loss > 1",
+              "on the wrong side"
+            ]
           ],
           "explain": "C is the price of a mistake. Hinge loss is 0 for safe points and above 1 for wrong-side points.",
           "explain_hi": "C galti ki keemat hai. Hinge loss safe points ke liye 0 aur galat side wale points ke liye 1 se upar.",
           "simpler": "Big C = strict teacher. Small C = relaxed teacher.",
           "simpler_hi": "Bada C = sakht teacher. Chhota C = relaxed teacher.",
-          "hints": ["C = cost of a mistake.", "Wrong side means y·g < 0."],
-          "hints_hi": ["C = galti ki keemat.", "Galat side matlab y·g < 0."]
+          "hints": [
+            "C = cost of a mistake.",
+            "Wrong side means y·g < 0."
+          ],
+          "hints_hi": [
+            "C = galti ki keemat.",
+            "Galat side matlab y·g < 0."
+          ]
         },
         {
           "type": "mcq",
           "question": "An SVM with **C = 1000** gets 100% on training but much less on validation. What should you try?",
           "question_hi": "**C = 1000** wala SVM training pe 100% paata hai par validation pe bahut kam. Kya try karoge?",
-          "options": ["A smaller C, for a wider, more tolerant street", "An even larger C", "Remove the scaler", "Test on the training data"],
+          "options": [
+            "A smaller C, for a wider, more tolerant street",
+            "An even larger C",
+            "Remove the scaler",
+            "Test on the training data"
+          ],
           "answer": 0,
           "explain": "A huge C overfits by bending around every point. A smaller C allows a few mistakes and usually generalises better.",
           "explain_hi": "Bahut bada C har point ke aas-paas mudke overfit karta hai. Chhota C kuch galtiyan allow karta hai aur aksar behtar generalise karta hai.",
           "simpler": "Too strict → relax it.",
           "simpler_hi": "Bahut sakht → dheela karo.",
-          "hints": ["This is overfitting.", "Which C is less strict?"],
-          "hints_hi": ["Yeh overfitting hai.", "Kaunsa C kam sakht hai?"]
+          "hints": [
+            "This is overfitting.",
+            "Which C is less strict?"
+          ],
+          "hints_hi": [
+            "Yeh overfitting hai.",
+            "Kaunsa C kam sakht hai?"
+          ]
         },
         {
           "type": "mcq",
           "question": "Why put StandardScaler **inside the pipeline** instead of scaling all data first?",
           "question_hi": "StandardScaler ko sab data pehle scale karne ki jagah **pipeline ke andar** kyun daalte hain?",
-          "options": ["So the mean and std come from training data only (no leakage)", "Because it's faster", "Because SVC can't read numbers", "It doesn't matter"],
+          "options": [
+            "So the mean and std come from training data only (no leakage)",
+            "Because it's faster",
+            "Because SVC can't read numbers",
+            "It doesn't matter"
+          ],
           "answer": 0,
           "explain": "Scaling with the full data lets test-set information leak into training. The pipeline fits the scaler on the training part only.",
           "explain_hi": "Poore data se scale karne se test set ki information training mein leak hoti hai. Pipeline scaler ko sirf training hisse pe fit karti hai.",
           "simpler": "The test set must stay unseen, even by the scaler.",
           "simpler_hi": "Test set ko koi na dekhe, scaler bhi nahi.",
-          "hints": ["Remember data leakage.", "Where do the mean and std come from?"],
-          "hints_hi": ["Data leakage yaad karo.", "Mean aur std kahan se aate hain?"]
+          "hints": [
+            "Remember data leakage.",
+            "Where do the mean and std come from?"
+          ],
+          "hints_hi": [
+            "Data leakage yaad karo.",
+            "Mean aur std kahan se aate hain?"
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "Two points in a soft-margin SVM. Work out the slack: **max(0, 1 − y·g(x))**.",
+          "question_hi": "Soft-margin SVM ke do points. Slack nikaalo: **max(0, 1 − y·g(x))**.",
+          "table": {
+            "columns": [
+              "point",
+              "real class y",
+              "g(x)"
+            ],
+            "rows": [
+              [
+                "P",
+                "+1",
+                "0.7"
+              ],
+              [
+                "Q",
+                "−1",
+                "0.4"
+              ]
+            ]
+          },
+          "explain": "0 = fine, 0 to 1 = inside, above 1 = wrong side.",
+          "explain_hi": "0 = theek, 0 se 1 = andar, 1 se upar = galat side.",
+          "simpler": "The bigger the slack, the bigger the rule break.",
+          "simpler_hi": "Slack jitna bada, rule utna zyada toota.",
+          "hints": [
+            "Minus times plus is minus, and 1 − (−…) becomes 1 + …",
+            "Compare the slack with 0 and 1."
+          ],
+          "hints_hi": [
+            "Minus × plus = minus, aur 1 − (−…) ban jaata hai 1 + …",
+            "Slack ko 0 aur 1 se compare karo."
+          ],
+          "steps": [
+            {
+              "ask": "Slack of **P**?",
+              "ask_hi": "**P** ka slack?",
+              "answer": 0.3,
+              "calc": "print(max(0,1-.7))",
+              "hint": "1 − (1 × 0.7)",
+              "hint_hi": "1 − (1 × 0.7)",
+              "why": "1 − 0.7 = 0.3",
+              "why_hi": "1 − 0.7 = 0.3"
+            },
+            {
+              "ask": "Where is P?",
+              "ask_hi": "P kahan hai?",
+              "options": [
+                "inside the street, right side",
+                "outside the street",
+                "on the wrong side"
+              ],
+              "answer": 0,
+              "hint": "0.3 lies between 0 and 1.",
+              "hint_hi": "0.3, 0 aur 1 ke beech hai.",
+              "why": "Between 0 and 1 = inside, but correct",
+              "why_hi": "0 aur 1 ke beech = andar, par sahi"
+            },
+            {
+              "ask": "Slack of **Q**?",
+              "ask_hi": "**Q** ka slack?",
+              "answer": 1.4,
+              "calc": "print(max(0,1+.4))",
+              "hint": "1 − (−1 × 0.4) = 1 + 0.4",
+              "hint_hi": "1 − (−1 × 0.4) = 1 + 0.4",
+              "why": "1 + 0.4 = 1.4",
+              "why_hi": "1 + 0.4 = 1.4"
+            },
+            {
+              "ask": "Is Q classified correctly?",
+              "ask_hi": "Kya Q sahi classify hua?",
+              "options": [
+                "Yes",
+                "No"
+              ],
+              "answer": 1,
+              "hint": "Slack above 1 means…",
+              "hint_hi": "1 se upar slack matlab…",
+              "why": "Its real class is −1, but g(x) is positive.",
+              "why_hi": "Asli class −1 hai, par g(x) positive hai."
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "🛒 Customers by **[age, yearly income €]** → bought the premium plan (1) or not (−1). Make `model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))`, fit it, and store the prediction for **[30, 52000]** in `pred`.",
-        "intro_hi": "🛒 Customers **[age, saalana income €]** → premium plan khareeda (1) ya nahi (−1). `model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))` banao, fit karo, aur **[30, 52000]** ki prediction `pred` mein rakho.",
-        "starter": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\nX = [[22, 21000], [25, 24000], [35, 30000], [40, 33000], [28, 55000], [33, 60000], [45, 58000], [50, 65000]]\ny = [-1, -1, -1, -1, 1, 1, 1, 1]\n",
-        "solution": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\nX = [[22, 21000], [25, 24000], [35, 30000], [40, 33000], [28, 55000], [33, 60000], [45, 58000], [50, 65000]]\ny = [-1, -1, -1, -1, 1, 1, 1, 1]\nmodel = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))\nmodel.fit(X, y)\npred = model.predict([[30, 52000]])[0]\nprint(pred)",
-        "tests": {
-          "output": "1",
-          "asserts": [
-            { "code": "pred == 1", "msg": "`pred` should be 1.", "msg_hi": "`pred` 1 hona chahiye." },
-            { "code": "model.steps[0][0] == 'standardscaler'", "msg": "Put StandardScaler first in the pipeline.", "msg_hi": "Pipeline mein StandardScaler pehle rakho." }
-          ]
-        },
-        "explain": "After scaling, age and income count equally. Income separates the groups, and 52 000 lands on the premium side.",
-        "explain_hi": "Scaling ke baad age aur income barabar count hote hain. Income groups alag karti hai, aur 52 000 premium side pe aata hai.",
-        "simpler": "Pipeline = scaler then SVC, used like one model.",
-        "simpler_hi": "Pipeline = scaler phir SVC, ek model ki tarah use.",
-        "hints": ["model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))", "model.fit(X, y) then pred = model.predict([[30, 52000]])[0]"],
-        "hints_hi": ["model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))", "model.fit(X, y) phir pred = model.predict([[30, 52000]])[0]"]
+        "type": "explain",
+        "question": "Picture A and B show the same data. Which one has the **higher C**, and which one is more likely to **overfit**? Explain.",
+        "question_hi": "Picture A aur B mein same data hai. Kis ka **C bada** hai, aur kaun zyada **overfit** karega? Samjhao.",
+        "charts": [
+          {
+            "type": "scatter",
+            "xRange": [
+              0,
+              7
+            ],
+            "yRange": [
+              0,
+              7
+            ],
+            "xLabel": "x₁",
+            "yLabel": "x₂",
+            "series": [
+              {
+                "name": "class −1",
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1.5,
+                    3
+                  ]
+                ]
+              },
+              {
+                "name": "class +1",
+                "points": [
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    3,
+                    2.6
+                  ]
+                ]
+              }
+            ],
+            "lines": [
+              {
+                "w0": 8.79,
+                "w1": -1.57
+              },
+              {
+                "w0": 13.44,
+                "w1": -1.57,
+                "color": "#94a3b8",
+                "dash": true
+              },
+              {
+                "w0": 4.15,
+                "w1": -1.57,
+                "color": "#94a3b8",
+                "dash": true
+              }
+            ],
+            "title": "Picture A"
+          },
+          {
+            "type": "scatter",
+            "xRange": [
+              0,
+              7
+            ],
+            "yRange": [
+              0,
+              7
+            ],
+            "xLabel": "x₁",
+            "yLabel": "x₂",
+            "series": [
+              {
+                "name": "class −1",
+                "points": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1.5,
+                    3
+                  ]
+                ]
+              },
+              {
+                "name": "class +1",
+                "points": [
+                  [
+                    5,
+                    5
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    3,
+                    2.6
+                  ]
+                ]
+              }
+            ],
+            "lines": [
+              {
+                "w0": 7.3,
+                "w1": -2
+              },
+              {
+                "w0": 8.6,
+                "w1": -2,
+                "color": "#94a3b8",
+                "dash": true
+              },
+              {
+                "w0": 6,
+                "w1": -2,
+                "color": "#94a3b8",
+                "dash": true
+              }
+            ],
+            "title": "Picture B"
+          }
+        ],
+        "explain": "High C = narrow = strict = overfit risk.",
+        "explain_hi": "Bada C = chhoti street = strict = overfit risk.",
+        "simpler": "The strict teacher changes the whole rule for one student.",
+        "simpler_hi": "Strict teacher ek student ke liye poora rule badal deta hai.",
+        "hints": [
+          "Which street is narrow?",
+          "Strict = high C."
+        ],
+        "hints_hi": [
+          "Kaunsi street chhoti hai?",
+          "Strict = bada C."
+        ],
+        "model": "**Picture B** has the higher C: its street is **narrow** and the line is squeezed next to one odd orange point, because mistakes are expensive. So **B is more likely to overfit**: it follows one odd point instead of the general pattern. A has a low C and simply accepts that one mistake.",
+        "model_hi": "**Picture B** ka C bada hai: street **chhoti** hai aur line ek ajeeb orange point ke paas dabi hui hai, kyunki galtiyan mehngi hain. Toh **B zyada overfit** karega: general pattern ki jagah ek ajeeb point follow karta hai. A ka C chhota hai aur woh ek galti maan leta hai.",
+        "checklist": [
+          {
+            "p": "B has the high C, A the low C",
+            "p_hi": "B ka C bada, A ka chhota"
+          },
+          {
+            "p": "Because B has a narrow street / no mistakes allowed",
+            "p_hi": "Kyunki B ki street chhoti hai / galti allowed nahi"
+          },
+          {
+            "p": "B overfits: it follows one odd point",
+            "p_hi": "B overfit karta hai: ek ajeeb point follow karta hai"
+          }
+        ]
       },
       "recap": [
         "**Soft margin**: some points may break the street, each paying **slack**.",
@@ -331,6 +1244,42 @@
         "**Soft margin**: kuch points sadak tod sakte hain, har ek **slack** deta hai.",
         "**C** = galti ki keemat. Bada C → patli, overfit risk. Chhota C → chaudi, underfit risk.",
         "**Hinge loss** = max(0, 1 − y·g(x)). Hamesha pipeline ke andar **scale** karo."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "🛒 Customers by **[age, yearly income €]** → bought the premium plan (1) or not (−1). Make `model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))`, fit it, and store the prediction for **[30, 52000]** in `pred`.",
+          "intro_hi": "🛒 Customers **[age, saalana income €]** → premium plan khareeda (1) ya nahi (−1). `model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))` banao, fit karo, aur **[30, 52000]** ki prediction `pred` mein rakho.",
+          "starter": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\nX = [[22, 21000], [25, 24000], [35, 30000], [40, 33000], [28, 55000], [33, 60000], [45, 58000], [50, 65000]]\ny = [-1, -1, -1, -1, 1, 1, 1, 1]\n",
+          "solution": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\nX = [[22, 21000], [25, 24000], [35, 30000], [40, 33000], [28, 55000], [33, 60000], [45, 58000], [50, 65000]]\ny = [-1, -1, -1, -1, 1, 1, 1, 1]\nmodel = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))\nmodel.fit(X, y)\npred = model.predict([[30, 52000]])[0]\nprint(pred)",
+          "tests": {
+            "output": "1",
+            "asserts": [
+              {
+                "code": "pred == 1",
+                "msg": "`pred` should be 1.",
+                "msg_hi": "`pred` 1 hona chahiye."
+              },
+              {
+                "code": "model.steps[0][0] == 'standardscaler'",
+                "msg": "Put StandardScaler first in the pipeline.",
+                "msg_hi": "Pipeline mein StandardScaler pehle rakho."
+              }
+            ]
+          },
+          "explain": "After scaling, age and income count equally. Income separates the groups, and 52 000 lands on the premium side.",
+          "explain_hi": "Scaling ke baad age aur income barabar count hote hain. Income groups alag karti hai, aur 52 000 premium side pe aata hai.",
+          "simpler": "Pipeline = scaler then SVC, used like one model.",
+          "simpler_hi": "Pipeline = scaler phir SVC, ek model ki tarah use.",
+          "hints": [
+            "model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))",
+            "model.fit(X, y) then pred = model.predict([[30, 52000]])[0]"
+          ],
+          "hints_hi": [
+            "model = make_pipeline(StandardScaler(), SVC(kernel='linear', C=1.0))",
+            "model.fit(X, y) phir pred = model.predict([[30, 52000]])[0]"
+          ]
+        }
       ]
     },
     {
@@ -347,34 +1296,167 @@
       },
       "learn": [
         {
-          "title": "The curse of dimensionality",
-          "title_hi": "Curse of dimensionality",
-          "text": "Cut each feature into 10 bins: 1 feature gives 10 boxes, 2 give 100, 3 give 1 000. To fill all boxes with data you need **exponentially** more examples. In high dimensions, points are far apart and distances become less useful (bad news for kNN).",
-          "text_hi": "Har feature ko 10 bins mein kaato: 1 feature se 10 boxes, 2 se 100, 3 se 1 000. Saare boxes bharne ke liye **exponentially** zyada examples chahiye. Zyada dimensions mein points door-door hote hain aur distances kam kaam ki rehti hain (kNN ke liye buri khabar)."
+          "chart": {
+            "type": "bar",
+            "title": "Boxes to fill",
+            "labels": [
+              "1 feature",
+              "2 features",
+              "3 features"
+            ],
+            "values": [
+              10,
+              100,
+              1000
+            ]
+          },
+          "title": "Too many features make data lonely",
+          "title_hi": "Zyada features data ko akela kar dete hain",
+          "text": "Split one feature into 10 bins: 10 boxes to fill. With 2 features it is 100 boxes, with 3 it is **1 000**. Your data can't fill them all, so points end up far apart: the **curse of dimensionality** (bad news for kNN).",
+          "text_hi": "Ek feature ko 10 bins mein baanto: 10 boxes. 2 features pe 100 boxes, 3 pe **1 000**. Tumhara data sab nahi bhar sakta, toh points door door ho jaate hain: **curse of dimensionality** (kNN ke liye buri khabar)."
         },
         {
-          "title": "PCA: directions of most spread",
-          "title_hi": "PCA: sabse zyada phailaav ki directions",
-          "text": "**Principal component analysis (PCA)** finds new axes, called **principal components**, ordered by how much **variance** (spread) they capture. Keeping only the first few gives fewer features with most of the information. PCA uses no labels, so it's **unsupervised**.",
-          "text_hi": "**Principal component analysis (PCA)** naye axes dhoondhta hai, jinhe **principal components** kehte hain, is order mein ki woh kitna **variance** (phailaav) pakadte hain. Sirf pehle kuch rakhne se kam features mein zyada tar information milti hai. PCA labels use nahi karta, toh yeh **unsupervised** hai.",
+          "table": {
+            "columns": [
+              "",
+              "selection",
+              "extraction"
+            ],
+            "rows": [
+              [
+                "what you keep",
+                "some original columns",
+                "new mixed columns"
+              ],
+              [
+                "easy to explain?",
+                "yes",
+                "harder"
+              ],
+              [
+                "example",
+                "Lasso",
+                "PCA"
+              ]
+            ]
+          },
+          "title": "Two ways to get fewer features",
+          "title_hi": "Features kam karne ke do tareeke",
+          "text": "Packing a suitcase that is too full? **Feature selection**: leave some items at home and keep the rest **as they are**. **Feature extraction**: squeeze everything into a few **new, mixed** features; PCA does this.",
+          "text_hi": "Suitcase zyada bhara hai? **Feature selection**: kuch cheezein ghar chhodo, baaki **waisi hi** rakho. **Feature extraction**: sab kuch thode **naye, mixed** features mein squeeze karo; PCA yahi karta hai."
+        },
+        {
           "chart": {
             "type": "scatter",
-            "title": "The red line is the first principal component: the direction of most spread",
+            "title": "The long arrow is PC1: the direction with the most spread",
             "xLabel": "feature 1",
             "yLabel": "feature 2",
-            "xRange": [0, 10],
-            "yRange": [0, 10],
-            "series": [{ "name": "data", "points": [[1, 1.5], [2, 2.2], [3, 3.5], [4, 3.8], [5, 5.4], [6, 5.8], [7, 7.3], [8, 7.9], [9, 9.1]] }],
-            "lines": [{ "w0": 0.2, "w1": 0.98 }]
-          }
+            "xRange": [
+              0,
+              10
+            ],
+            "yRange": [
+              0,
+              10
+            ],
+            "series": [
+              {
+                "name": "data",
+                "points": [
+                  [
+                    1,
+                    1.5
+                  ],
+                  [
+                    2,
+                    2.2
+                  ],
+                  [
+                    3,
+                    3.5
+                  ],
+                  [
+                    4,
+                    3.8
+                  ],
+                  [
+                    5,
+                    5.4
+                  ],
+                  [
+                    6,
+                    5.8
+                  ],
+                  [
+                    7,
+                    7.3
+                  ],
+                  [
+                    8,
+                    7.9
+                  ],
+                  [
+                    9,
+                    9.1
+                  ]
+                ]
+              }
+            ],
+            "lines": [],
+            "arrows": [
+              {
+                "from": [
+                  5,
+                  5.1
+                ],
+                "to": [
+                  9.3,
+                  9.3
+                ],
+                "color": "#e11d48"
+              },
+              {
+                "from": [
+                  5,
+                  5.1
+                ],
+                "to": [
+                  4,
+                  6.1
+                ],
+                "color": "#64748b"
+              }
+            ],
+            "labels": [
+              {
+                "at": [
+                  8.9,
+                  8
+                ],
+                "text": "PC1",
+                "color": "#e11d48"
+              },
+              {
+                "at": [
+                  3.4,
+                  6.6
+                ],
+                "text": "PC2"
+              }
+            ]
+          },
+          "title": "PCA: find the best photo angle",
+          "title_hi": "PCA: best photo angle dhoondho",
+          "text": "A photo of a bus from the **side** shows much more than one from the front. **PCA** looks for the angle that shows the most **spread (variance)**: that direction is **PC1**. PC2 is the next best direction, at a right angle to it; no labels are needed.",
+          "text_hi": "Bus ki **side** se photo front se zyada dikhati hai. **PCA** woh angle dhoondhta hai jo sabse zyada **spread (variance)** dikhaye: woh direction **PC1** hai. PC2 agli best direction hai, uske right angle pe; labels nahi chahiye."
         },
         {
-          "title": "Explained variance",
-          "title_hi": "Explained variance",
-          "text": "`explained_variance_ratio_` tells how much of the total spread each component keeps. If the ratios are 0.6, 0.3 and 0.1, the first two components keep 90%. As always, scale features first and fit PCA on training data only.",
-          "text_hi": "`explained_variance_ratio_` batata hai har component kul phailaav ka kitna hissa rakhta hai. Ratios 0.6, 0.3 aur 0.1 hon toh pehle do components 90% rakhte hain. Hamesha ki tarah, pehle features scale karo aur PCA sirf training data pe fit karo.",
           "code": "from sklearn.decomposition import PCA\n\nX = [[1, 2], [2, 4], [3, 6], [4, 8]]\npca = PCA(n_components=1).fit(X)\nprint(round(pca.explained_variance_ratio_[0], 2))",
-          "output": "1.0"
+          "output": "1.0",
+          "title": "How much information is left?",
+          "title_hi": "Kitni information bachi?",
+          "text": "`explained_variance_ratio_` gives the share of the spread in each component. With **0.6, 0.3, 0.1** the first two together keep 0.6 + 0.3 = **90%**, so you can drop the third and lose only 10%. **Scale** the features first, and fit PCA on training data only.",
+          "text_hi": "`explained_variance_ratio_` har component ke spread ka hissa deta hai. **0.6, 0.3, 0.1** mein pehle do milke 0.6 + 0.3 = **90%** rakhte hain, toh teesra chhod do aur sirf 10% khoya. Pehle features **scale** karo, aur PCA sirf training data pe fit karo."
         }
       ],
       "practice": [
@@ -390,8 +1472,14 @@
           "explain_hi": "10⁴ = 10 000 boxes. Har extra feature count ko 10 se guna karta hai.",
           "simpler": "1 feature → 10, 2 → 100, 3 → 1 000, 4 → ?",
           "simpler_hi": "1 feature → 10, 2 → 100, 3 → 1 000, 4 → ?",
-          "hints": ["It's 10 to the power 4.", "Add a zero for each feature."],
-          "hints_hi": ["10 ki power 4.", "Har feature pe ek zero jodo."]
+          "hints": [
+            "It's 10 to the power 4.",
+            "Add a zero for each feature."
+          ],
+          "hints_hi": [
+            "10 ki power 4.",
+            "Har feature pe ek zero jodo."
+          ]
         },
         {
           "type": "number",
@@ -403,129 +1491,1074 @@
           "explain_hi": "0.55 + 0.25 = 0.80, toh sirf 2 features se 80% phailaav bachta hai.",
           "simpler": "Add the first two numbers.",
           "simpler_hi": "Pehle do numbers jodo.",
-          "hints": ["Only the first two.", "0.55 + 0.25"],
-          "hints_hi": ["Sirf pehle do.", "0.55 + 0.25"]
+          "hints": [
+            "Only the first two.",
+            "0.55 + 0.25"
+          ],
+          "hints_hi": [
+            "Sirf pehle do.",
+            "0.55 + 0.25"
+          ]
         },
         {
           "type": "mcq",
           "question": "Same ratios (0.55, 0.25, 0.15, 0.05). What is the **fewest** components that keep **at least 90%**?",
           "question_hi": "Wahi ratios (0.55, 0.25, 0.15, 0.05). **Kam se kam 90%** rakhne ke liye **sabse kam** kitne components?",
-          "options": ["3", "2", "1", "4"],
+          "options": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
           "answer": 0,
           "explain": "2 components keep 80% (too little); 3 keep 95%.",
           "explain_hi": "2 components 80% rakhte hain (kam); 3 rakhte hain 95%.",
           "simpler": "Keep adding until you reach 0.90.",
           "simpler_hi": "0.90 tak pahunchne tak jodte raho.",
-          "hints": ["0.55 + 0.25 = 0.80", "Add 0.15 next."],
-          "hints_hi": ["0.55 + 0.25 = 0.80", "Agla 0.15 jodo."]
+          "hints": [
+            "0.55 + 0.25 = 0.80",
+            "Add 0.15 next."
+          ],
+          "hints_hi": [
+            "0.55 + 0.25 = 0.80",
+            "Agla 0.15 jodo."
+          ]
         },
         {
           "type": "mcq",
           "question": "Why is PCA called **unsupervised**?",
           "question_hi": "PCA ko **unsupervised** kyun kehte hain?",
-          "options": ["It only looks at the features, never at the labels", "It needs no computer", "It can't be wrong", "It only works on images"],
+          "options": [
+            "It only looks at the features, never at the labels",
+            "It needs no computer",
+            "It can't be wrong",
+            "It only works on images"
+          ],
           "answer": 0,
           "explain": "PCA finds the directions of most spread in X; y is never used.",
           "explain_hi": "PCA X mein sabse zyada phailaav ki directions dhoondhta hai; y kabhi use nahi hota.",
           "simpler": "No answer key needed.",
           "simpler_hi": "Answer key nahi chahiye.",
-          "hints": ["Does .fit() get y?", "Card 2."],
-          "hints_hi": ["Kya .fit() ko y milta hai?", "Card 2."]
+          "hints": [
+            "Does .fit() get y?",
+            "Card 3."
+          ],
+          "hints_hi": [
+            "Kya .fit() ko y milta hai?",
+            "Card 3."
+          ]
         },
         {
           "type": "fill",
           "question": "Print how much spread the first component keeps.",
           "question_hi": "Print karo pehla component kitna phailaav rakhta hai.",
           "code": "from sklearn.decomposition import PCA\nX = [[1, 2], [2, 4], [3, 6], [4, 8]]\npca = PCA(n_components=1).fit(X)\nprint(round(pca.___[0], 2))",
-          "options": ["explained_variance_ratio_", "n_components", "labels_", "coef_"],
-          "answers": ["explained_variance_ratio_"],
+          "options": [
+            "explained_variance_ratio_",
+            "n_components",
+            "labels_",
+            "coef_"
+          ],
+          "answers": [
+            "explained_variance_ratio_"
+          ],
           "output": "1.0",
           "explain": "`explained_variance_ratio_` holds each component's share of the spread. All points lie on one line, so the first component keeps 100%.",
           "explain_hi": "`explained_variance_ratio_` mein har component ka phailaav ka hissa hai. Saare points ek line pe hain, toh pehla component 100% rakhta hai.",
-          "simpler": "The \"explained variance\" attribute from card 3.",
+          "simpler": "The \"explained variance\" attribute from card 4.",
           "simpler_hi": "Card 3 wala \"explained variance\" attribute.",
-          "hints": ["Card 3.", "It ends with ratio_."],
-          "hints_hi": ["Card 3.", "ratio_ pe khatam hota hai."]
+          "hints": [
+            "Card 4.",
+            "It ends with ratio_."
+          ],
+          "hints_hi": [
+            "Card 4.",
+            "ratio_ pe khatam hota hai."
+          ]
         },
         {
           "type": "mcq",
           "question": "kNN works great with 3 features but badly with 500. Most likely reason?",
           "question_hi": "kNN 3 features ke saath badhiya par 500 ke saath bura chalta hai. Sabse sambhav wajah?",
-          "options": ["The curse of dimensionality: distances become less meaningful", "kNN can't count above 100", "The labels changed", "Too few features"],
+          "options": [
+            "The curse of dimensionality: distances become less meaningful",
+            "kNN can't count above 100",
+            "The labels changed",
+            "Too few features"
+          ],
           "answer": 0,
           "explain": "In very high dimensions, all points are roughly equally far apart, so \"nearest\" means little. PCA can help.",
           "explain_hi": "Bahut zyada dimensions mein saare points lagbhag barabar door hote hain, toh \"sabse paas\" ka matlab kam reh jaata hai. PCA madad kar sakta hai.",
           "simpler": "Too many features → neighbours aren't really near.",
           "simpler_hi": "Bahut features → padosi sach mein paas nahi.",
-          "hints": ["Card 1.", "kNN depends on distance."],
-          "hints_hi": ["Card 1.", "kNN distance pe depend karta hai."]
+          "hints": [
+            "Card 1.",
+            "kNN depends on distance."
+          ],
+          "hints_hi": [
+            "Card 1.",
+            "kNN distance pe depend karta hai."
+          ]
+        },
+        {
+          "type": "mcq",
+          "question": "You have 50 features. You **keep the 5 best ones** and delete the rest. What is this called?",
+          "question_hi": "50 features hain. Tum **5 best rakhte ho** aur baaki hata dete ho. Ise kya kehte hain?",
+          "options": [
+            "Feature selection",
+            "Feature extraction",
+            "PCA",
+            "Clustering"
+          ],
+          "answer": 0,
+          "explain": "The 5 columns are unchanged originals: selection. PCA would make new mixed columns.",
+          "explain_hi": "5 columns original hi hain: selection. PCA naye mixed columns banata.",
+          "simpler": "Selecting = choosing from what you have.",
+          "simpler_hi": "Selection = jo hai usme se chunna.",
+          "hints": [
+            "Did the 5 columns change?",
+            "The suitcase: leave items at home."
+          ],
+          "hints_hi": [
+            "Kya 5 columns badle?",
+            "Suitcase: cheezein ghar chhodo."
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "`explained_variance_ratio_` = **[0.45, 0.25, 0.15, 0.10, 0.05]**",
+          "question_hi": "`explained_variance_ratio_` = **[0.45, 0.25, 0.15, 0.10, 0.05]**",
+          "explain": "Add from left to right until you pass the goal.",
+          "explain_hi": "Left se right jodte jao jab tak goal paar na ho.",
+          "simpler": "Fill a glass until it is 90% full.",
+          "simpler_hi": "Glass ko 90% tak bharo.",
+          "hints": [
+            "Add them one by one.",
+            "0.45, 0.70, 0.85, 0.95, 1.00"
+          ],
+          "hints_hi": [
+            "Ek-ek karke jodo.",
+            "0.45, 0.70, 0.85, 0.95, 1.00"
+          ],
+          "steps": [
+            {
+              "ask": "How much do the first **three** keep together?",
+              "ask_hi": "Pehle **teen** milke kitna rakhte hain?",
+              "answer": 0.85,
+              "calc": "print(.45+.25+.15)",
+              "hint": "0.45 + 0.25 + 0.15",
+              "hint_hi": "0.45 + 0.25 + 0.15",
+              "why": "0.85, so 85%",
+              "why_hi": "0.85, yaani 85%"
+            },
+            {
+              "ask": "You want at least **90%**. How many components do you need?",
+              "ask_hi": "Kam se kam **90%** chahiye. Kitne components lagenge?",
+              "answer": 4,
+              "calc": "import itertools\nprint(next(i+1 for i,s in enumerate(itertools.accumulate([.45,.25,.15,.10,.05])) if s>=.9))",
+              "hint": "Three give 85%. Add one more.",
+              "hint_hi": "Teen se 85%. Ek aur jodo.",
+              "why": "0.85 + 0.10 = 0.95",
+              "why_hi": "0.85 + 0.10 = 0.95"
+            },
+            {
+              "ask": "How much information do you lose with those 4?",
+              "ask_hi": "Un 4 ke saath kitni information khoyi?",
+              "answer": 0.05,
+              "calc": "print(.05)",
+              "tolerance": 0.005,
+              "hint": "1 − 0.95",
+              "hint_hi": "1 − 0.95",
+              "why": "1 − 0.95 = 0.05, so 5%",
+              "why_hi": "1 − 0.95 = 0.05, yaani 5%"
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "🛍️ Shop data with 3 features per customer: **[visits, items, spend]**. Fit `PCA(n_components=2)` and store the **total** explained variance ratio of the two components in `kept`.",
-        "intro_hi": "🛍️ Har customer ke 3 features wala shop data: **[visits, items, spend]**. `PCA(n_components=2)` fit karo aur do components ka **kul** explained variance ratio `kept` mein rakho.",
-        "starter": "from sklearn.decomposition import PCA\n\nX = [[2, 4, 20], [3, 5, 26], [5, 9, 44], [6, 12, 55], [8, 15, 72], [9, 19, 80]]\n",
-        "solution": "from sklearn.decomposition import PCA\n\nX = [[2, 4, 20], [3, 5, 26], [5, 9, 44], [6, 12, 55], [8, 15, 72], [9, 19, 80]]\npca = PCA(n_components=2).fit(X)\nkept = sum(pca.explained_variance_ratio_)\nprint(round(kept, 3))",
-        "tests": {
-          "asserts": [
-            { "code": "pca.n_components_ == 2", "msg": "Use PCA(n_components=2).", "msg_hi": "PCA(n_components=2) use karo." },
-            { "code": "abs(kept - sum(pca.explained_variance_ratio_)) < 1e-9 and kept > 0.99", "msg": "`kept` should be sum(pca.explained_variance_ratio_).", "msg_hi": "`kept` sum(pca.explained_variance_ratio_) hona chahiye." }
-          ]
-        },
-        "explain": "The three features move together, so 2 components keep almost 100% of the spread.",
-        "explain_hi": "Teeno features saath chalte hain, toh 2 components lagbhag 100% phailaav rakhte hain.",
-        "simpler": "Fit, then add up the ratios.",
-        "simpler_hi": "Fit karo, phir ratios jodo.",
-        "hints": ["pca = PCA(n_components=2).fit(X)", "kept = sum(pca.explained_variance_ratio_)"],
-        "hints_hi": ["pca = PCA(n_components=2).fit(X)", "kept = sum(pca.explained_variance_ratio_)"]
+        "type": "explain",
+        "question": "What is the difference between **feature selection** and **feature extraction**? Give an example of each.",
+        "question_hi": "**Feature selection** aur **feature extraction** mein kya farak hai? Dono ka example do.",
+        "explain": "Select = choose. Extract = mix into something new.",
+        "explain_hi": "Select = chuno. Extract = mila ke naya banao.",
+        "simpler": "Pick fruit from the basket, or make a smoothie.",
+        "simpler_hi": "Basket se fruit chuno, ya smoothie banao.",
+        "hints": [
+          "The suitcase on card 2.",
+          "Do the columns stay the same?"
+        ],
+        "hints_hi": [
+          "Card 2 ka suitcase.",
+          "Kya columns same rehte hain?"
+        ],
+        "model": "**Selection** keeps some of the **original** features and throws the others away, for example Lasso. **Extraction** makes **new** features by combining the old ones, for example PCA. After selection the columns are easy to understand; after extraction they are mixtures.",
+        "model_hi": "**Selection** kuch **original** features rakhta hai aur baaki hata deta hai, jaise Lasso. **Extraction** purane features ko mila ke **naye** features banata hai, jaise PCA. Selection ke baad columns samajhna easy hai; extraction ke baad woh mixture hain.",
+        "checklist": [
+          {
+            "p": "Selection: keep some original features",
+            "p_hi": "Selection: kuch original features rakho"
+          },
+          {
+            "p": "Extraction: make new features from the old ones",
+            "p_hi": "Extraction: purane se naye features banao"
+          },
+          {
+            "p": "An example of each (e.g. Lasso, PCA)",
+            "p_hi": "Dono ka example (jaise Lasso, PCA)"
+          }
+        ]
       },
       "recap": [
-        "**Curse of dimensionality**: each feature multiplies the space; data gets sparse, distances weaken.",
-        "**PCA** finds new axes ordered by variance; keep the first few. It's unsupervised.",
-        "`explained_variance_ratio_` = share of spread kept by each component."
+        "**Curse of dimensionality**: every extra feature makes the space much bigger and the data more lonely.",
+        "**Selection** keeps original columns; **extraction** makes new mixed ones. **PCA** finds the directions with the most spread, without labels.",
+        "`explained_variance_ratio_`: add up from the left until you keep enough (e.g. 90%)."
       ],
       "recap_hi": [
-        "**Curse of dimensionality**: har feature space ko guna karta hai; data bikharta hai, distances kamzor.",
-        "**PCA** variance ke order mein naye axes dhoondhta hai; pehle kuch rakho. Yeh unsupervised hai.",
-        "`explained_variance_ratio_` = har component ka rakha hua phailaav."
+        "**Curse of dimensionality**: har extra feature space ko bahut bada aur data ko akela kar deta hai.",
+        "**Selection** original columns rakhta hai; **extraction** naye mixed banata hai. **PCA** sabse zyada spread wali directions dhoondhta hai, bina labels.",
+        "`explained_variance_ratio_`: left se jodo jab tak kaafi na ho (jaise 90%)."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "🛍️ Shop data with 3 features per customer: **[visits, items, spend]**. Fit `PCA(n_components=2)` and store the **total** explained variance ratio of the two components in `kept`.",
+          "intro_hi": "🛍️ Har customer ke 3 features wala shop data: **[visits, items, spend]**. `PCA(n_components=2)` fit karo aur do components ka **kul** explained variance ratio `kept` mein rakho.",
+          "starter": "from sklearn.decomposition import PCA\n\nX = [[2, 4, 20], [3, 5, 26], [5, 9, 44], [6, 12, 55], [8, 15, 72], [9, 19, 80]]\n",
+          "solution": "from sklearn.decomposition import PCA\n\nX = [[2, 4, 20], [3, 5, 26], [5, 9, 44], [6, 12, 55], [8, 15, 72], [9, 19, 80]]\npca = PCA(n_components=2).fit(X)\nkept = sum(pca.explained_variance_ratio_)\nprint(round(kept, 3))",
+          "tests": {
+            "asserts": [
+              {
+                "code": "pca.n_components_ == 2",
+                "msg": "Use PCA(n_components=2).",
+                "msg_hi": "PCA(n_components=2) use karo."
+              },
+              {
+                "code": "abs(kept - sum(pca.explained_variance_ratio_)) < 1e-9 and kept > 0.99",
+                "msg": "`kept` should be sum(pca.explained_variance_ratio_).",
+                "msg_hi": "`kept` sum(pca.explained_variance_ratio_) hona chahiye."
+              }
+            ]
+          },
+          "explain": "The three features move together, so 2 components keep almost 100% of the spread.",
+          "explain_hi": "Teeno features saath chalte hain, toh 2 components lagbhag 100% phailaav rakhte hain.",
+          "simpler": "Fit, then add up the ratios.",
+          "simpler_hi": "Fit karo, phir ratios jodo.",
+          "hints": [
+            "pca = PCA(n_components=2).fit(X)",
+            "kept = sum(pca.explained_variance_ratio_)"
+          ],
+          "hints_hi": [
+            "pca = PCA(n_components=2).fit(X)",
+            "kept = sum(pca.explained_variance_ratio_)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-cov",
+      "title": "PCA by hand: covariance",
+      "minutes": 6,
+      "book": "Ch 5.2 · p. 62",
+      "hook": {
+        "emoji": "🎈",
+        "title": "Do they move together?",
+        "title_hi": "Kya dono saath chalte hain?",
+        "text": "Hot day → more ice cream. More phone time → less sleep. Two things can rise together or go opposite ways, and **covariance** puts a number on it. PCA is built on that number.",
+        "text_hi": "Garam din → zyada ice cream. Zyada phone → kam neend. Do cheezein saath badh sakti hain ya ulti ja sakti hain, aur **covariance** ise number deta hai. PCA isi number pe bana hai."
+      },
+      "learn": [
+        {
+          "charts": [
+            {
+              "type": "scatter",
+              "noTicks": true,
+              "title": "Positive covariance",
+              "xRange": [
+                0,
+                10
+              ],
+              "yRange": [
+                0,
+                10
+              ],
+              "xLabel": "x",
+              "yLabel": "y",
+              "series": [
+                {
+                  "name": "data",
+                  "points": [
+                    [
+                      1,
+                      1.5
+                    ],
+                    [
+                      2,
+                      2.8
+                    ],
+                    [
+                      3,
+                      2.7
+                    ],
+                    [
+                      4,
+                      4.4
+                    ],
+                    [
+                      5,
+                      4.6
+                    ],
+                    [
+                      6,
+                      6.5
+                    ],
+                    [
+                      7,
+                      6.6
+                    ],
+                    [
+                      8,
+                      8.3
+                    ],
+                    [
+                      9,
+                      8.6
+                    ]
+                  ],
+                  "color": "#22c55e"
+                }
+              ]
+            },
+            {
+              "type": "scatter",
+              "noTicks": true,
+              "title": "Negative covariance",
+              "xRange": [
+                0,
+                10
+              ],
+              "yRange": [
+                0,
+                10
+              ],
+              "xLabel": "x",
+              "yLabel": "y",
+              "series": [
+                {
+                  "name": "data",
+                  "points": [
+                    [
+                      1,
+                      8.5
+                    ],
+                    [
+                      2,
+                      7.2
+                    ],
+                    [
+                      3,
+                      7.3
+                    ],
+                    [
+                      4,
+                      5.6
+                    ],
+                    [
+                      5,
+                      5.4
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      7,
+                      3.4000000000000004
+                    ],
+                    [
+                      8,
+                      1.6999999999999993
+                    ],
+                    [
+                      9,
+                      1.4000000000000004
+                    ]
+                  ],
+                  "color": "#e11d48"
+                }
+              ]
+            }
+          ],
+          "title": "Plus, minus or zero",
+          "title_hi": "Plus, minus ya zero",
+          "text": "**Positive** covariance: when x goes up, y goes up too. **Negative**: when x goes up, y goes down. **Around 0**: no straight-line connection, the dots are just a cloud.",
+          "text_hi": "**Positive** covariance: x badhe toh y bhi badhta hai. **Negative**: x badhe toh y girta hai. **0 ke paas**: koi seedha connection nahi, dots bas ek cloud hain."
+        },
+        {
+          "table": {
+            "columns": [
+              "x",
+              "y",
+              "x − 4",
+              "y − 3",
+              "multiplied"
+            ],
+            "rows": [
+              [
+                2,
+                1,
+                -2,
+                -2,
+                4
+              ],
+              [
+                4,
+                2,
+                0,
+                -1,
+                0
+              ],
+              [
+                6,
+                6,
+                2,
+                3,
+                6
+              ],
+              [
+                "",
+                "",
+                "",
+                "sum",
+                "10"
+              ],
+              [
+                "",
+                "",
+                "",
+                "÷ 2",
+                "5"
+              ]
+            ]
+          },
+          "title": "Covariance by hand",
+          "title_hi": "Covariance haath se",
+          "text": "Take each value minus its **mean**. Multiply the two differences in each row and add them up. Divide by **n − 1**.",
+          "text_hi": "Har value mein se uska **mean** ghatao. Har row mein dono differences multiply karo aur jodo. **n − 1** se divide karo."
+        },
+        {
+          "table": {
+            "columns": [
+              "S",
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "x",
+                4,
+                5
+              ],
+              [
+                "y",
+                5,
+                7
+              ]
+            ]
+          },
+          "title": "The covariance matrix S",
+          "title_hi": "Covariance matrix S",
+          "text": "Put the numbers in a small square table. On the **diagonal**: how much each feature spreads by itself (its **variance**). Next to the diagonal: the **covariance** between the two, the same number twice.",
+          "text_hi": "Numbers ko chhoti square table mein rakho. **Diagonal** pe: har feature khud kitna failta hai (**variance**). Diagonal ke side mein: dono ka **covariance**, same number do baar."
+        },
+        {
+          "title": "Eigenvectors: the arrows of PCA",
+          "title_hi": "Eigenvectors: PCA ke arrows",
+          "text": "Multiply most arrows by S and they turn. A few special arrows only get **longer or shorter**: the **eigenvectors** v, with **S·v = λ·v**, where the **eigenvalue** λ is the stretch. The eigenvector with the **biggest λ is PC1**, and it keeps **λ₁ / (λ₁ + λ₂)** of the spread.",
+          "text_hi": "Zyadatar arrows ko S se multiply karo toh woh mud jaate hain. Kuch special arrows sirf **lambe ya chhote** hote hain: **eigenvectors** v, **S·v = λ·v**, jahan **eigenvalue** λ stretch hai. **Sabse bade λ** wala eigenvector **PC1** hai, aur woh spread ka **λ₁ / (λ₁ + λ₂)** rakhta hai."
+        }
+      ],
+      "practice": [
+        {
+          "type": "match",
+          "question": "Match each pair with its covariance.",
+          "question_hi": "Har pair ko uski covariance se milao.",
+          "pairs": [
+            [
+              "temperature & ice cream sales",
+              "positive"
+            ],
+            [
+              "phone time & hours of sleep",
+              "negative"
+            ],
+            [
+              "shoe size & exam grade",
+              "around 0"
+            ]
+          ],
+          "explain": "Together = plus. Opposite = minus. Nothing to do with each other = about 0.",
+          "explain_hi": "Saath = plus. Ulta = minus. Koi connection nahi = lagbhag 0.",
+          "simpler": "Ask: if one goes up, what does the other do?",
+          "simpler_hi": "Poocho: ek badhe toh doosra kya karta hai?",
+          "hints": [
+            "Do they rise together?",
+            "Big feet don't give good grades."
+          ],
+          "hints_hi": [
+            "Kya saath badhte hain?",
+            "Bade pair se achhe grades nahi aate."
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "Compute the **covariance** by hand.",
+          "question_hi": "**Covariance** haath se nikaalo.",
+          "table": {
+            "columns": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                6
+              ]
+            ]
+          },
+          "explain": "Minus the mean, multiply, add, divide by n − 1.",
+          "explain_hi": "Mean ghatao, multiply, jodo, n − 1 se divide.",
+          "simpler": "Four small steps, no magic.",
+          "simpler_hi": "Chaar chhote steps, koi magic nahi.",
+          "hints": [
+            "Means first.",
+            "Then one row at a time."
+          ],
+          "hints_hi": [
+            "Pehle means.",
+            "Phir ek-ek row."
+          ],
+          "steps": [
+            {
+              "ask": "What is the mean of **x**?",
+              "ask_hi": "**x** ka mean kya hai?",
+              "answer": 2,
+              "calc": "print((1+2+3)/3)",
+              "hint": "(1 + 2 + 3) / 3",
+              "hint_hi": "(1 + 2 + 3) / 3",
+              "why": "6 / 3 = 2",
+              "why_hi": "6 / 3 = 2"
+            },
+            {
+              "ask": "What is the mean of **y**?",
+              "ask_hi": "**y** ka mean kya hai?",
+              "answer": 4,
+              "calc": "print((2+4+6)/3)",
+              "hint": "(2 + 4 + 6) / 3",
+              "hint_hi": "(2 + 4 + 6) / 3",
+              "why": "12 / 3 = 4",
+              "why_hi": "12 / 3 = 4"
+            },
+            {
+              "ask": "Row 1: (1 − 2) × (2 − 4) = ?",
+              "ask_hi": "Row 1: (1 − 2) × (2 − 4) = ?",
+              "answer": 2,
+              "calc": "print((1-2)*(2-4))",
+              "hint": "Minus times minus is plus.",
+              "hint_hi": "Minus × minus = plus.",
+              "why": "−1 × −2 = 2",
+              "why_hi": "−1 × −2 = 2"
+            },
+            {
+              "ask": "Row 2 gives 0 and row 3 gives 2. What is the total?",
+              "ask_hi": "Row 2 se 0 aur row 3 se 2. Total kya hai?",
+              "answer": 4,
+              "calc": "print(2+0+2)",
+              "hint": "2 + 0 + 2",
+              "hint_hi": "2 + 0 + 2",
+              "why": "2 + 0 + 2 = 4",
+              "why_hi": "2 + 0 + 2 = 4"
+            },
+            {
+              "ask": "Divide by n − 1. What is the covariance?",
+              "ask_hi": "n − 1 se divide karo. Covariance kya hai?",
+              "answer": 2,
+              "calc": "import numpy as np\nprint(np.cov([1,2,3],[2,4,6])[0][1])",
+              "hint": "There are 3 rows, so n − 1 = 2.",
+              "hint_hi": "3 rows hain, toh n − 1 = 2.",
+              "why": "4 / 2 = 2: positive, they rise together",
+              "why_hi": "4 / 2 = 2: positive, saath badhte hain"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "question": "In the covariance matrix **[[4, 5], [5, 7]]**, what is the **7**?",
+          "question_hi": "Covariance matrix **[[4, 5], [5, 7]]** mein **7** kya hai?",
+          "options": [
+            "The variance of the second feature",
+            "The covariance of both features",
+            "The mean of the second feature",
+            "The number of rows"
+          ],
+          "answer": 0,
+          "explain": "The diagonal holds the variances: 4 for the first feature, 7 for the second.",
+          "explain_hi": "Diagonal pe variances hain: pehle feature ka 4, doosre ka 7.",
+          "simpler": "Diagonal = a feature with itself.",
+          "simpler_hi": "Diagonal = feature khud ke saath.",
+          "hints": [
+            "Is it on the diagonal?",
+            "Card 3."
+          ],
+          "hints_hi": [
+            "Kya yeh diagonal pe hai?",
+            "Card 3."
+          ]
+        },
+        {
+          "type": "mcq",
+          "question": "A covariance matrix is **[[3, −2], [−2, 4]]**. What do the dots look like?",
+          "question_hi": "Covariance matrix **[[3, −2], [−2, 4]]** hai. Dots kaise dikhte hain?",
+          "options": [
+            "They go down from left to right",
+            "They go up from left to right",
+            "A round cloud",
+            "A vertical line"
+          ],
+          "answer": 0,
+          "explain": "The covariance is −2: when x goes up, y goes down.",
+          "explain_hi": "Covariance −2 hai: x badhe toh y girta hai.",
+          "simpler": "Minus = downhill.",
+          "simpler_hi": "Minus = neeche ki taraf.",
+          "hints": [
+            "Look at the number next to the diagonal.",
+            "It is negative."
+          ],
+          "hints_hi": [
+            "Diagonal ke side wala number dekho.",
+            "Woh negative hai."
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "Is **v = (1, 1)** an eigenvector of **S = [[2, 1], [1, 2]]**?",
+          "question_hi": "Kya **v = (1, 1)**, **S = [[2, 1], [1, 2]]** ka eigenvector hai?",
+          "explain": "Same direction after multiplying = eigenvector. The stretch = eigenvalue.",
+          "explain_hi": "Multiply ke baad same direction = eigenvector. Stretch = eigenvalue.",
+          "simpler": "It gets longer, but it doesn't turn.",
+          "simpler_hi": "Lamba hota hai, par mudta nahi.",
+          "hints": [
+            "Multiply row by row.",
+            "Then compare with (1, 1)."
+          ],
+          "hints_hi": [
+            "Row by row multiply karo.",
+            "Phir (1, 1) se compare karo."
+          ],
+          "steps": [
+            {
+              "ask": "First number of S·v: 2×1 + 1×1 = ?",
+              "ask_hi": "S·v ka pehla number: 2×1 + 1×1 = ?",
+              "answer": 3,
+              "calc": "print(2+1)",
+              "hint": "Row 1 times v.",
+              "hint_hi": "Row 1 × v.",
+              "why": "2 + 1 = 3",
+              "why_hi": "2 + 1 = 3"
+            },
+            {
+              "ask": "Second number: 1×1 + 2×1 = ?",
+              "ask_hi": "Doosra number: 1×1 + 2×1 = ?",
+              "answer": 3,
+              "calc": "print(1+2)",
+              "hint": "Row 2 times v.",
+              "hint_hi": "Row 2 × v.",
+              "why": "1 + 2 = 3",
+              "why_hi": "1 + 2 = 3"
+            },
+            {
+              "ask": "So S·v = (3, 3) = λ·(1, 1). What is **λ**?",
+              "ask_hi": "Toh S·v = (3, 3) = λ·(1, 1). **λ** kya hai?",
+              "answer": 3,
+              "calc": "import numpy as np\nprint(max(np.linalg.eigvalsh([[2,1],[1,2]])))",
+              "hint": "How many times longer did the arrow get?",
+              "hint_hi": "Arrow kitna guna lamba hua?",
+              "why": "The arrow is 3 times as long, same direction.",
+              "why_hi": "Arrow 3 guna lamba, same direction."
+            },
+            {
+              "ask": "The other eigenvalue is 1. What share of the spread does PC1 keep?",
+              "ask_hi": "Doosra eigenvalue 1 hai. PC1 spread ka kitna hissa rakhta hai?",
+              "answer": 0.75,
+              "calc": "print(3/(3+1))",
+              "hint": "λ₁ / (λ₁ + λ₂) = 3 / 4",
+              "hint_hi": "λ₁ / (λ₁ + λ₂) = 3 / 4",
+              "why": "3 / 4 = 0.75, so 75%",
+              "why_hi": "3 / 4 = 0.75, yaani 75%"
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "question": "The eigenvalues are **λ₁ = 8** and **λ₂ = 2**. What share of the variance does **PC1** keep?",
+          "question_hi": "Eigenvalues **λ₁ = 8** aur **λ₂ = 2** hain. **PC1** variance ka kitna hissa rakhta hai?",
+          "formula": "λ₁ / (λ₁ + λ₂)",
+          "answer": 0.8,
+          "decimals": 2,
+          "calc": "print(8/10)",
+          "explain": "8 / 10 = 0.8, so 80%.",
+          "explain_hi": "8 / 10 = 0.8, yaani 80%.",
+          "simpler": "Its part of the total.",
+          "simpler_hi": "Total mein uska hissa.",
+          "hints": [
+            "Add the eigenvalues first.",
+            "8 / 10"
+          ],
+          "hints_hi": [
+            "Pehle eigenvalues jodo.",
+            "8 / 10"
+          ]
+        }
+      ],
+      "apply": {
+        "type": "explain",
+        "question": "How do **eigenvectors** and **eigenvalues** of the covariance matrix help PCA?",
+        "question_hi": "Covariance matrix ke **eigenvectors** aur **eigenvalues** PCA ki kaise help karte hain?",
+        "explain": "Vector = where. Value = how much.",
+        "explain_hi": "Vector = kahan. Value = kitna.",
+        "simpler": "Arrow and its importance.",
+        "simpler_hi": "Arrow aur uski importance.",
+        "hints": [
+          "One is a direction, the other a number.",
+          "Which one is PC1?"
+        ],
+        "hints_hi": [
+          "Ek direction hai, doosra number.",
+          "PC1 kaunsa hai?"
+        ],
+        "model": "The **eigenvectors** are the **directions** of the principal components. The **eigenvalue** says how much **variance** lies along that direction. The eigenvector with the **largest eigenvalue** is PC1, so you keep the ones with the largest eigenvalues.",
+        "model_hi": "**Eigenvectors** principal components ki **directions** hain. **Eigenvalue** batata hai us direction mein kitna **variance** hai. **Sabse bade eigenvalue** wala eigenvector PC1 hai, toh sabse bade eigenvalues wale rakho.",
+        "checklist": [
+          {
+            "p": "Eigenvectors = the directions (the components)",
+            "p_hi": "Eigenvectors = directions (components)"
+          },
+          {
+            "p": "Eigenvalue = variance along that direction",
+            "p_hi": "Eigenvalue = us direction ka variance"
+          },
+          {
+            "p": "Largest eigenvalue = PC1, keep the largest",
+            "p_hi": "Sabse bada eigenvalue = PC1, bade wale rakho"
+          }
+        ]
+      },
+      "recap": [
+        "**Covariance**: plus = rise together, minus = opposite, 0 = no straight-line connection.",
+        "By hand: subtract the means, multiply per row, add, divide by **n − 1**. Matrix S: variances on the diagonal.",
+        "**S·v = λ·v**: eigenvectors are the PCA directions, the biggest eigenvalue is PC1."
+      ],
+      "recap_hi": [
+        "**Covariance**: plus = saath badhte hain, minus = ulta, 0 = koi seedha connection nahi.",
+        "Haath se: means ghatao, row-wise multiply, jodo, **n − 1** se divide. Matrix S: diagonal pe variances.",
+        "**S·v = λ·v**: eigenvectors PCA directions hain, sabse bada eigenvalue PC1 hai."
       ]
     },
     {
       "id": "ml-eigen-lda",
-      "title": "Eigenfaces & LDA",
+      "title": "LDA & eigenfaces",
       "minutes": 5,
       "book": "Ch 5.4–5.5 · p. 66",
       "hook": {
-        "emoji": "🙂",
-        "title": "A face is just numbers",
-        "title_hi": "Chehra bas numbers hai",
-        "text": "A small photo of 64 × 64 pixels is a list of **4 096 numbers**. PCA can describe a face with just a few dozen. And when we have labels, **LDA** finds the view that separates groups best.",
-        "text_hi": "64 × 64 pixels ki chhoti photo **4 096 numbers** ki list hai. PCA ek chehre ko bas kuch darjan numbers se describe kar sakta hai. Aur jab labels hon, **LDA** woh nazariya dhoondhta hai jo groups ko sabse achha alag kare."
+        "emoji": "🔦",
+        "title": "The best shadow",
+        "title_hi": "Best shadow",
+        "text": "Shine a torch on two groups of toys and look at the shadow on the wall. From one side the shadows are mixed up; from another side you see two clear groups. **LDA** finds the angle where the groups are **easiest to tell apart**.",
+        "text_hi": "Do toy groups pe torch maaro aur deewar pe shadow dekho. Ek side se shadows mix hain; doosri side se do clear groups dikhte hain. **LDA** woh angle dhoondhta hai jahan groups **sabse easily alag** dikhein."
       },
       "learn": [
         {
-          "title": "Eigenfaces",
-          "title_hi": "Eigenfaces",
-          "text": "Flatten each face photo into one long row of pixels and run PCA on many faces. Each principal component, turned back into an image, is an **eigenface**: a pattern of pixels that change together. A face ≈ the **mean face** + a few amounts of each eigenface.",
-          "text_hi": "Har face photo ko pixels ki ek lambi row mein flatten karo aur kai chehron pe PCA chalao. Har principal component ko wapas image banao toh **eigenface** milta hai: pixels ka pattern jo saath badalte hain. Chehra ≈ **mean face** + har eigenface ki thodi-thodi maatra."
+          "chart": {
+            "type": "scatter",
+            "noTicks": true,
+            "title": "Same data, two different arrows",
+            "xLabel": "feature 1",
+            "yLabel": "feature 2",
+            "xRange": [
+              0,
+              10
+            ],
+            "yRange": [
+              0,
+              8
+            ],
+            "series": [
+              {
+                "name": "group A",
+                "points": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2.5,
+                    2.6
+                  ],
+                  [
+                    4,
+                    2.1
+                  ],
+                  [
+                    5.5,
+                    2.7
+                  ],
+                  [
+                    7,
+                    2.2
+                  ],
+                  [
+                    8.5,
+                    2.8
+                  ]
+                ]
+              },
+              {
+                "name": "group B",
+                "points": [
+                  [
+                    1.2,
+                    5
+                  ],
+                  [
+                    2.7,
+                    5.6
+                  ],
+                  [
+                    4.2,
+                    5.1
+                  ],
+                  [
+                    5.7,
+                    5.8
+                  ],
+                  [
+                    7.2,
+                    5.2
+                  ],
+                  [
+                    8.7,
+                    5.7
+                  ]
+                ]
+              }
+            ],
+            "arrows": [
+              {
+                "from": [
+                  1,
+                  4
+                ],
+                "to": [
+                  9.4,
+                  4
+                ],
+                "color": "#64748b"
+              },
+              {
+                "from": [
+                  5,
+                  0.8
+                ],
+                "to": [
+                  5,
+                  7.4
+                ],
+                "color": "#e11d48"
+              }
+            ],
+            "labels": [
+              {
+                "at": [
+                  8.8,
+                  3.5
+                ],
+                "text": "PCA"
+              },
+              {
+                "at": [
+                  5.8,
+                  7.2
+                ],
+                "text": "LDA",
+                "color": "#e11d48"
+              }
+            ]
+          },
+          "title": "PCA and LDA want different things",
+          "title_hi": "PCA aur LDA ko alag cheezein chahiye",
+          "text": "**PCA** ignores the colours and picks the direction with the most **spread**: left to right. Looking along that arrow, orange and blue are totally mixed. **LDA** uses the colours (labels) and picks the arrow that **separates** the groups: up.",
+          "text_hi": "**PCA** colours ignore karta hai aur sabse zyada **spread** wali direction chunta hai: left se right. Us arrow pe orange aur blue poore mixed hain. **LDA** colours (labels) use karta hai aur woh arrow chunta hai jo groups ko **alag** kare: upar."
         },
         {
-          "title": "Compression",
-          "title_hi": "Compression",
-          "text": "Instead of storing 4 096 pixels, you store, say, **50 scores** (how much of each eigenface). Reconstructing from those 50 gives a face that looks almost the same. That's dimensionality reduction in action.",
-          "text_hi": "4 096 pixels store karne ki jagah tum, maan lo, **50 scores** store karte ho (har eigenface kitna). Un 50 se reconstruct karne par lagbhag wahi chehra dikhta hai. Yahi dimensionality reduction hai."
+          "title": "Far apart and tight",
+          "title_hi": "Door aur tight",
+          "text": "LDA wants two things on its arrow. The **centres** of the groups must be **far apart**, and each group itself must be **tight**. As a formula: make **(m₁ − m₂)² / (s₁² + s₂²)** as big as possible: distance between the means on top, spread inside the groups below.",
+          "text_hi": "LDA ko apne arrow pe do cheezein chahiye. Groups ke **centres door** hon, aur har group khud **tight** ho. Formula: **(m₁ − m₂)² / (s₁² + s₂²)** ko sabse bada karo: upar means ki distance, neeche groups ke andar ka spread."
         },
         {
-          "title": "LDA: use the labels",
-          "title_hi": "LDA: labels use karo",
-          "text": "PCA looks for the most **spread**, ignoring labels. **Linear discriminant analysis (LDA)** uses the labels: it finds the direction where the class means are far apart and each class is tight. With k classes, LDA gives at most **k − 1** components.",
-          "text_hi": "PCA labels ignore karke sabse zyada **phailaav** dhoondhta hai. **Linear discriminant analysis (LDA)** labels use karta hai: woh direction dhoondhta hai jahan class means door hon aur har class sikudi hui ho. k classes ke saath LDA zyada se zyada **k − 1** components deta hai.",
+          "title": "Eigenfaces: PCA on photos",
+          "title_hi": "Eigenfaces: photos pe PCA",
+          "text": "A 64 × 64 photo is a row of **4 096 numbers**, one per pixel. Run PCA on many faces and each component looks like a ghostly face: an **eigenface**. Any face ≈ the **mean face** + a bit of each eigenface, so you store about 50 numbers instead of 4 096.",
+          "text_hi": "64 × 64 photo **4 096 numbers** ki row hai, har pixel ka ek. Kai faces pe PCA chalao toh har component ek bhooti face jaisa dikhta hai: **eigenface**. Koi bhi face ≈ **mean face** + har eigenface ka thoda hissa, toh 4 096 ki jagah lagbhag 50 numbers store karo."
+        },
+        {
           "code": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n\nX = [[1, 2], [2, 1], [2, 3], [6, 5], [7, 7], [6, 7]]\ny = [0, 0, 0, 1, 1, 1]\nZ = LinearDiscriminantAnalysis(n_components=1).fit_transform(X, y)\nprint(Z.shape)",
-          "output": "(6, 1)"
+          "output": "(6, 1)",
+          "title": "LDA in scikit-learn",
+          "title_hi": "scikit-learn mein LDA",
+          "text": "`fit_transform` needs **X and y**, because LDA uses the labels. With **k classes** LDA gives at most **k − 1** new features: here 2 classes, so 1 feature. PCA has no such limit from the classes.",
+          "text_hi": "`fit_transform` ko **X aur y** dono chahiye, kyunki LDA labels use karta hai. **k classes** pe LDA max **k − 1** naye features deta hai: yahan 2 classes, toh 1 feature. PCA mein classes ki aisi limit nahi."
         }
       ],
       "practice": [
+        {
+          "type": "mcq",
+          "question": "Which arrow would **LDA** choose for these two groups?",
+          "question_hi": "In do groups ke liye **LDA** kaunsa arrow chunega?",
+          "chart": {
+            "type": "scatter",
+            "noTicks": true,
+            "title": "Two groups, two arrows",
+            "xLabel": "feature 1",
+            "yLabel": "feature 2",
+            "xRange": [
+              0,
+              10
+            ],
+            "yRange": [
+              0,
+              8
+            ],
+            "series": [
+              {
+                "name": "group A",
+                "points": [
+                  [
+                    8,
+                    2.4
+                  ],
+                  [
+                    7,
+                    3.6
+                  ],
+                  [
+                    6,
+                    4.3
+                  ],
+                  [
+                    5,
+                    5.6
+                  ],
+                  [
+                    4,
+                    6.4
+                  ]
+                ]
+              },
+              {
+                "name": "group B",
+                "points": [
+                  [
+                    6,
+                    0.5
+                  ],
+                  [
+                    5,
+                    1.5
+                  ],
+                  [
+                    4,
+                    2.4
+                  ],
+                  [
+                    3,
+                    3.6
+                  ],
+                  [
+                    2,
+                    4.4
+                  ]
+                ]
+              }
+            ],
+            "arrows": [
+              {
+                "from": [
+                  7.9,
+                  0.6
+                ],
+                "to": [
+                  1.9,
+                  6.6
+                ],
+                "color": "#64748b"
+              },
+              {
+                "from": [
+                  3,
+                  1.5
+                ],
+                "to": [
+                  7.3,
+                  5.8
+                ],
+                "color": "#111827"
+              }
+            ],
+            "labels": [
+              {
+                "at": [
+                  1.7,
+                  7
+                ],
+                "text": "arrow 1"
+              },
+              {
+                "at": [
+                  8.2,
+                  6
+                ],
+                "text": "arrow 2"
+              }
+            ]
+          },
+          "options": [
+            "Arrow 2: it goes from one group to the other",
+            "Arrow 1: it follows the most spread",
+            "Both are equally good",
+            "LDA doesn't use directions"
+          ],
+          "answer": 0,
+          "explain": "Along arrow 2 the groups land in two separate places. Along arrow 1 they overlap; that would be PCA's choice.",
+          "explain_hi": "Arrow 2 pe groups do alag jagah aate hain. Arrow 1 pe overlap hote hain; woh PCA ki choice hai.",
+          "simpler": "LDA walks from one group to the other.",
+          "simpler_hi": "LDA ek group se doosre ki taraf chalta hai.",
+          "hints": [
+            "On which arrow are the two groups not mixed?",
+            "LDA wants the centres far apart."
+          ],
+          "hints_hi": [
+            "Kis arrow pe dono groups mix nahi hain?",
+            "LDA centres ko door chahta hai."
+          ]
+        },
         {
           "type": "number",
           "question": "A grey photo is **32 × 32** pixels. How many features does it have when flattened?",
@@ -537,93 +2570,280 @@
           "explain_hi": "Har pixel ek feature: 32 × 32 = 1 024.",
           "simpler": "Rows times columns.",
           "simpler_hi": "Rows guna columns.",
-          "hints": ["Multiply the two sides.", "32 × 32"],
-          "hints_hi": ["Dono sides guna karo.", "32 × 32"]
+          "hints": [
+            "Multiply the two sides.",
+            "32 × 32"
+          ],
+          "hints_hi": [
+            "Dono sides guna karo.",
+            "32 × 32"
+          ]
         },
         {
           "type": "mcq",
           "question": "What is an **eigenface**?",
           "question_hi": "**Eigenface** kya hai?",
-          "options": ["A principal component of face images, shown as a picture", "The photo of one specific person", "The mean of all faces", "A face with its labels removed"],
+          "options": [
+            "A principal component of face images, shown as a picture",
+            "The photo of one specific person",
+            "The mean of all faces",
+            "A face with its labels removed"
+          ],
           "answer": 0,
           "explain": "PCA on faces gives components; viewed as images they are eigenfaces. The mean face is a separate thing.",
           "explain_hi": "Chehron pe PCA components deta hai; images ki tarah dekho toh woh eigenfaces hain. Mean face alag cheez hai.",
           "simpler": "A building block pattern for faces.",
           "simpler_hi": "Chehron ka building block pattern.",
-          "hints": ["It comes from PCA.", "Card 1."],
-          "hints_hi": ["PCA se aata hai.", "Card 1."]
+          "hints": [
+            "It comes from PCA.",
+            "Card 3."
+          ],
+          "hints_hi": [
+            "PCA se aata hai.",
+            "Card 3."
+          ]
         },
         {
           "type": "match",
           "question": "Match PCA and LDA facts.",
           "question_hi": "PCA aur LDA ki baatein milao.",
           "pairs": [
-            ["PCA", "ignores labels, maximises spread"],
-            ["LDA", "uses labels, separates classes"],
-            ["3 classes", "LDA gives at most 2 components"],
-            ["50 scores instead of 4 096 pixels", "compression"]
+            [
+              "PCA",
+              "ignores labels, maximises spread"
+            ],
+            [
+              "LDA",
+              "uses labels, separates classes"
+            ],
+            [
+              "3 classes",
+              "LDA gives at most 2 components"
+            ],
+            [
+              "50 scores instead of 4 096 pixels",
+              "compression"
+            ]
           ],
           "explain": "PCA is unsupervised; LDA is supervised and gives at most k − 1 components.",
           "explain_hi": "PCA unsupervised hai; LDA supervised hai aur zyada se zyada k − 1 components deta hai.",
           "simpler": "LDA = PCA that knows the labels (roughly).",
           "simpler_hi": "LDA = labels jaanne wala PCA (lagbhag).",
-          "hints": ["k − 1 with k = 3.", "Which one uses y?"],
-          "hints_hi": ["k = 3 ho toh k − 1.", "Kaun y use karta hai?"]
+          "hints": [
+            "k − 1 with k = 3.",
+            "Which one uses y?"
+          ],
+          "hints_hi": [
+            "k = 3 ho toh k − 1.",
+            "Kaun y use karta hai?"
+          ]
         },
         {
           "type": "mcq",
           "question": "Two classes differ in a direction with **little spread**, while the biggest spread is the same for both classes. Which method is more likely to find the useful direction?",
           "question_hi": "Do classes kam phailaav wali direction mein alag hain, jabki sabse bada phailaav dono classes ke liye same hai. Kaunsa method useful direction dhoondhne ki zyada sambhavna rakhta hai?",
-          "options": ["LDA, because it uses the labels", "PCA, because it maximises spread", "Both equally", "Neither"],
+          "options": [
+            "LDA, because it uses the labels",
+            "PCA, because it maximises spread",
+            "Both equally",
+            "Neither"
+          ],
           "answer": 0,
           "explain": "PCA would keep the big-spread direction, which doesn't separate the classes. LDA looks for separation directly.",
           "explain_hi": "PCA bade phailaav wali direction rakhega, jo classes alag nahi karti. LDA seedhe separation dhoondhta hai.",
           "simpler": "Spread ≠ separation.",
           "simpler_hi": "Phailaav ≠ alag karna.",
-          "hints": ["PCA only cares about spread.", "Which one knows the classes?"],
-          "hints_hi": ["PCA ko sirf phailaav ki parwah hai.", "Kaun classes jaanta hai?"]
+          "hints": [
+            "PCA only cares about spread.",
+            "Which one knows the classes?"
+          ],
+          "hints_hi": [
+            "PCA ko sirf phailaav ki parwah hai.",
+            "Kaun classes jaanta hai?"
+          ]
         },
         {
           "type": "predict",
           "code": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n\nX = [[1, 1], [2, 1], [5, 5], [6, 5], [9, 1], [10, 2]]\ny = ['a', 'a', 'b', 'b', 'c', 'c']\nZ = LinearDiscriminantAnalysis().fit_transform(X, y)\nprint(Z.shape[1])",
-          "options": ["2", "3", "1", "6"],
+          "options": [
+            "2",
+            "3",
+            "1",
+            "6"
+          ],
           "answer": 0,
           "explain": "3 classes → at most 3 − 1 = 2 LDA components.",
           "explain_hi": "3 classes → zyada se zyada 3 − 1 = 2 LDA components.",
           "simpler": "Count the classes, subtract 1.",
           "simpler_hi": "Classes gino, 1 ghatao.",
-          "hints": ["How many different labels?", "k − 1"],
-          "hints_hi": ["Kitne alag labels?", "k − 1"]
+          "hints": [
+            "How many different labels?",
+            "k − 1"
+          ],
+          "hints_hi": [
+            "Kitne alag labels?",
+            "k − 1"
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "Two arrows, two classes. The **LDA score** is **(m₁ − m₂)² / (s₁² + s₂²)**. Which arrow wins?",
+          "question_hi": "Do arrows, do classes. **LDA score** **(m₁ − m₂)² / (s₁² + s₂²)** hai. Kaunsa arrow jeetega?",
+          "table": {
+            "columns": [
+              "arrow",
+              "m₁",
+              "m₂",
+              "s₁²",
+              "s₂²"
+            ],
+            "rows": [
+              [
+                "P",
+                2,
+                8,
+                2,
+                1
+              ],
+              [
+                "Q",
+                4,
+                6,
+                1,
+                1
+              ]
+            ]
+          },
+          "explain": "Top: means far apart. Bottom: groups tight.",
+          "explain_hi": "Upar: means door. Neeche: groups tight.",
+          "simpler": "Big on top, small below = good separation.",
+          "simpler_hi": "Upar bada, neeche chhota = achhi separation.",
+          "hints": [
+            "Square the difference of the means.",
+            "Divide by the sum of the spreads."
+          ],
+          "hints_hi": [
+            "Means ke difference ko square karo.",
+            "Spreads ke sum se divide karo."
+          ],
+          "steps": [
+            {
+              "ask": "Score of arrow **P**?",
+              "ask_hi": "Arrow **P** ka score?",
+              "answer": 12,
+              "calc": "print((2-8)**2/(2+1))",
+              "hint": "(2 − 8)² = 36, divided by 2 + 1",
+              "hint_hi": "(2 − 8)² = 36, divided by 2 + 1",
+              "why": "36 / 3 = 12",
+              "why_hi": "36 / 3 = 12"
+            },
+            {
+              "ask": "Score of arrow **Q**?",
+              "ask_hi": "Arrow **Q** ka score?",
+              "answer": 2,
+              "calc": "print((4-6)**2/(1+1))",
+              "hint": "(4 − 6)² = 4, divided by 1 + 1",
+              "hint_hi": "(4 − 6)² = 4, divided by 1 + 1",
+              "why": "4 / 2 = 2",
+              "why_hi": "4 / 2 = 2"
+            },
+            {
+              "ask": "Which arrow does LDA prefer?",
+              "ask_hi": "LDA kaunsa arrow pasand karega?",
+              "options": [
+                "P",
+                "Q"
+              ],
+              "answer": 0,
+              "hint": "The bigger score wins.",
+              "hint_hi": "Bada score jeetta hai.",
+              "why": "12 is much more than 2.",
+              "why_hi": "12, 2 se bahut zyada hai."
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "🔀 Reduce the study data **[hours, sleep, coffees]** to **1** feature with LDA (labels pass/fail). Store the transformed data in `Z`, then store the prediction for **[6, 7, 1]** of the same fitted LDA in `pred`.",
-        "intro_hi": "🔀 Study data **[hours, sleep, coffees]** ko LDA se **1** feature mein ghatao (labels pass/fail). Transformed data `Z` mein rakho, phir usi fitted LDA ki **[6, 7, 1]** ki prediction `pred` mein rakho.",
-        "starter": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n\nX = [[1, 5, 3], [2, 6, 2], [2, 4, 4], [6, 7, 1], [7, 8, 2], [8, 6, 1]]\ny = ['fail', 'fail', 'fail', 'pass', 'pass', 'pass']\n",
-        "solution": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n\nX = [[1, 5, 3], [2, 6, 2], [2, 4, 4], [6, 7, 1], [7, 8, 2], [8, 6, 1]]\ny = ['fail', 'fail', 'fail', 'pass', 'pass', 'pass']\nlda = LinearDiscriminantAnalysis(n_components=1)\nZ = lda.fit_transform(X, y)\npred = lda.predict([[6, 7, 1]])[0]\nprint(Z.shape, pred)",
-        "tests": {
-          "asserts": [
-            { "code": "Z.shape == (6, 1)", "msg": "`Z` should have shape (6, 1): use n_components=1.", "msg_hi": "`Z` ka shape (6, 1) hona chahiye: n_components=1 use karo." },
-            { "code": "pred == 'pass'", "msg": "`pred` should be 'pass'.", "msg_hi": "`pred` 'pass' hona chahiye." }
-          ]
-        },
-        "explain": "fit_transform needs X **and** y, because LDA uses the labels. LDA can also classify directly with .predict().",
-        "explain_hi": "fit_transform ko X **aur** y chahiye, kyunki LDA labels use karta hai. LDA .predict() se seedhe classify bhi kar sakta hai.",
-        "simpler": "Like the card, then one predict.",
-        "simpler_hi": "Card jaisa, phir ek predict.",
-        "hints": ["lda = LinearDiscriminantAnalysis(n_components=1) and Z = lda.fit_transform(X, y)", "pred = lda.predict([[6, 7, 1]])[0]"],
-        "hints_hi": ["lda = LinearDiscriminantAnalysis(n_components=1) aur Z = lda.fit_transform(X, y)", "pred = lda.predict([[6, 7, 1]])[0]"]
+        "type": "explain",
+        "question": "PCA and LDA both make new features. What is the **difference** in what they look for?",
+        "question_hi": "PCA aur LDA dono naye features banate hain. Dono kya dhoondhte hain, usme kya **farak** hai?",
+        "explain": "PCA = most spread. LDA = best separation.",
+        "explain_hi": "PCA = sabse zyada spread. LDA = best separation.",
+        "simpler": "PCA is colour-blind, LDA sees the colours.",
+        "simpler_hi": "PCA ko colours nahi dikhte, LDA ko dikhte hain.",
+        "hints": [
+          "Who looks at the labels?",
+          "LDA wants two things, see card 2."
+        ],
+        "hints_hi": [
+          "Labels kaun dekhta hai?",
+          "LDA ko do cheezein chahiye, card 2 dekho."
+        ],
+        "model": "**PCA** is unsupervised: it ignores labels and finds the direction with the **most variance**. **LDA** is supervised: it uses the class labels and finds the direction where the class **means are far apart** and each class is **tight**. So PCA keeps information, LDA separates classes.",
+        "model_hi": "**PCA** unsupervised hai: labels ignore karta hai aur **sabse zyada variance** wali direction dhoondhta hai. **LDA** supervised hai: class labels use karta hai aur woh direction dhoondhta hai jahan class **means door** hon aur har class **tight** ho. PCA information rakhta hai, LDA classes alag karta hai.",
+        "checklist": [
+          {
+            "p": "PCA: no labels, most variance",
+            "p_hi": "PCA: labels nahi, sabse zyada variance"
+          },
+          {
+            "p": "LDA: uses the labels",
+            "p_hi": "LDA: labels use karta hai"
+          },
+          {
+            "p": "LDA: means far apart",
+            "p_hi": "LDA: means door door"
+          },
+          {
+            "p": "LDA: each class tight (small spread inside)",
+            "p_hi": "LDA: har class tight (andar kam spread)"
+          }
+        ]
       },
       "recap": [
-        "A photo is a long row of pixels. PCA on faces gives **eigenfaces**; a face ≈ mean face + a few scores.",
-        "Keeping a few scores instead of all pixels = **compression**.",
-        "**LDA** uses labels to separate classes (max k − 1 components); PCA ignores labels."
+        "**PCA** = most spread, no labels. **LDA** = best separation, uses labels.",
+        "LDA wants class means **far apart** and each class **tight**: (m₁ − m₂)² / (s₁² + s₂²). Max k − 1 components.",
+        "**Eigenfaces**: PCA on photos. A face ≈ mean face + a few scores, which saves a lot of space."
       ],
       "recap_hi": [
-        "Photo pixels ki lambi row hai. Chehron pe PCA **eigenfaces** deta hai; chehra ≈ mean face + kuch scores.",
-        "Saare pixels ki jagah kuch scores rakhna = **compression**.",
-        "**LDA** labels se classes alag karta hai (max k − 1 components); PCA labels ignore karta hai."
+        "**PCA** = sabse zyada spread, labels nahi. **LDA** = best separation, labels use karta hai.",
+        "LDA ko class means **door** aur har class **tight** chahiye: (m₁ − m₂)² / (s₁² + s₂²). Max k − 1 components.",
+        "**Eigenfaces**: photos pe PCA. Face ≈ mean face + thode scores, bahut space bachti hai."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "🔀 Reduce the study data **[hours, sleep, coffees]** to **1** feature with LDA (labels pass/fail). Store the transformed data in `Z`, then store the prediction for **[6, 7, 1]** of the same fitted LDA in `pred`.",
+          "intro_hi": "🔀 Study data **[hours, sleep, coffees]** ko LDA se **1** feature mein ghatao (labels pass/fail). Transformed data `Z` mein rakho, phir usi fitted LDA ki **[6, 7, 1]** ki prediction `pred` mein rakho.",
+          "starter": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n\nX = [[1, 5, 3], [2, 6, 2], [2, 4, 4], [6, 7, 1], [7, 8, 2], [8, 6, 1]]\ny = ['fail', 'fail', 'fail', 'pass', 'pass', 'pass']\n",
+          "solution": "from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n\nX = [[1, 5, 3], [2, 6, 2], [2, 4, 4], [6, 7, 1], [7, 8, 2], [8, 6, 1]]\ny = ['fail', 'fail', 'fail', 'pass', 'pass', 'pass']\nlda = LinearDiscriminantAnalysis(n_components=1)\nZ = lda.fit_transform(X, y)\npred = lda.predict([[6, 7, 1]])[0]\nprint(Z.shape, pred)",
+          "tests": {
+            "asserts": [
+              {
+                "code": "Z.shape == (6, 1)",
+                "msg": "`Z` should have shape (6, 1): use n_components=1.",
+                "msg_hi": "`Z` ka shape (6, 1) hona chahiye: n_components=1 use karo."
+              },
+              {
+                "code": "pred == 'pass'",
+                "msg": "`pred` should be 'pass'.",
+                "msg_hi": "`pred` 'pass' hona chahiye."
+              }
+            ]
+          },
+          "explain": "fit_transform needs X **and** y, because LDA uses the labels. LDA can also classify directly with .predict().",
+          "explain_hi": "fit_transform ko X **aur** y chahiye, kyunki LDA labels use karta hai. LDA .predict() se seedhe classify bhi kar sakta hai.",
+          "simpler": "Like the card, then one predict.",
+          "simpler_hi": "Card jaisa, phir ek predict.",
+          "hints": [
+            "lda = LinearDiscriminantAnalysis(n_components=1) and Z = lda.fit_transform(X, y)",
+            "pred = lda.predict([[6, 7, 1]])[0]"
+          ],
+          "hints_hi": [
+            "lda = LinearDiscriminantAnalysis(n_components=1) aur Z = lda.fit_transform(X, y)",
+            "pred = lda.predict([[6, 7, 1]])[0]"
+          ]
+        }
       ]
     },
     {
@@ -674,8 +2894,14 @@
           "explain_hi": "3 + 4 = 7 blocks.",
           "simpler": "Add the differences, ignoring minus signs.",
           "simpler_hi": "Minus sign ignore karke farak jodo.",
-          "hints": ["|2 − 5| = 3", "|7 − 3| = 4"],
-          "hints_hi": ["|2 − 5| = 3", "|7 − 3| = 4"]
+          "hints": [
+            "|2 − 5| = 3",
+            "|7 − 3| = 4"
+          ],
+          "hints_hi": [
+            "|2 − 5| = 3",
+            "|7 − 3| = 4"
+          ]
         },
         {
           "type": "number",
@@ -688,8 +2914,14 @@
           "explain_hi": "36 + 64 = 100, aur √100 = 10.",
           "simpler": "Square, add, square root.",
           "simpler_hi": "Square, jodo, square root.",
-          "hints": ["6² = 36 and 8² = 64", "√100"],
-          "hints_hi": ["6² = 36 aur 8² = 64", "√100"]
+          "hints": [
+            "6² = 36 and 8² = 64",
+            "√100"
+          ],
+          "hints_hi": [
+            "6² = 36 aur 8² = 64",
+            "√100"
+          ]
         },
         {
           "type": "number",
@@ -703,79 +2935,182 @@
           "explain_hi": "a·b = 1, ‖a‖ = 1, ‖b‖ = √2 ≈ 1.414, toh 1 / 1.414 ≈ 0.71 (45° angle).",
           "simpler": "Top: 1×1 + 0×1. Bottom: 1 × 1.414.",
           "simpler_hi": "Upar: 1×1 + 0×1. Neeche: 1 × 1.414.",
-          "hints": ["a·b = 1×1 + 0×1 = 1", "‖b‖ = √2 ≈ 1.414"],
-          "hints_hi": ["a·b = 1×1 + 0×1 = 1", "‖b‖ = √2 ≈ 1.414"]
+          "hints": [
+            "a·b = 1×1 + 0×1 = 1",
+            "‖b‖ = √2 ≈ 1.414"
+          ],
+          "hints_hi": [
+            "a·b = 1×1 + 0×1 = 1",
+            "‖b‖ = √2 ≈ 1.414"
+          ]
         },
         {
           "type": "match",
           "question": "Match each distance with its description.",
           "question_hi": "Har distance ko uske description se milao.",
           "pairs": [
-            ["Euclidean", "straight line"],
-            ["Manhattan", "walking along a grid of streets"],
-            ["Minkowski p = 2", "same as Euclidean"],
-            ["cosine", "compares direction, not length"]
+            [
+              "Euclidean",
+              "straight line"
+            ],
+            [
+              "Manhattan",
+              "walking along a grid of streets"
+            ],
+            [
+              "Minkowski p = 2",
+              "same as Euclidean"
+            ],
+            [
+              "cosine",
+              "compares direction, not length"
+            ]
           ],
           "explain": "Minkowski with p = 1 is Manhattan and with p = 2 is Euclidean; cosine only looks at the angle.",
           "explain_hi": "Minkowski p = 1 pe Manhattan aur p = 2 pe Euclidean; cosine sirf angle dekhta hai.",
           "simpler": "Bird, walker, formula, arrow-direction.",
           "simpler_hi": "Chidiya, paidal, formula, arrow ki disha.",
-          "hints": ["p = 2 squares the differences.", "Cosine is about angles."],
-          "hints_hi": ["p = 2 farakon ka square karta hai.", "Cosine angles ke baare mein hai."]
+          "hints": [
+            "p = 2 squares the differences.",
+            "Cosine is about angles."
+          ],
+          "hints_hi": [
+            "p = 2 farakon ka square karta hai.",
+            "Cosine angles ke baare mein hai."
+          ]
         },
         {
           "type": "mcq",
           "question": "Ana bought **[2 bread, 1 milk]**; Ben bought **[20 bread, 10 milk]**. What is their **cosine distance**?",
           "question_hi": "Ana ne **[2 bread, 1 milk]** khareeda; Ben ne **[20 bread, 10 milk]**. Unki **cosine distance** kya hai?",
-          "options": ["0, same direction (same shopping mix)", "1, totally different", "Very large", "It can't be computed"],
+          "options": [
+            "0, same direction (same shopping mix)",
+            "1, totally different",
+            "Very large",
+            "It can't be computed"
+          ],
           "answer": 0,
           "explain": "Ben's basket is exactly 10 × Ana's, so the angle is 0, cosine similarity is 1 and the cosine distance is 0. Euclidean distance would call them very different.",
           "explain_hi": "Ben ki basket bilkul Ana ki 10 guna hai, toh angle 0, cosine similarity 1 aur cosine distance 0. Euclidean distance unhe bahut alag kehti.",
           "simpler": "Same recipe, bigger amount.",
           "simpler_hi": "Same recipe, zyada maatra.",
-          "hints": ["Is one basket a multiple of the other?", "Cosine ignores length."],
-          "hints_hi": ["Kya ek basket doosri ki multiple hai?", "Cosine lambai ignore karta hai."]
+          "hints": [
+            "Is one basket a multiple of the other?",
+            "Cosine ignores length."
+          ],
+          "hints_hi": [
+            "Kya ek basket doosri ki multiple hai?",
+            "Cosine lambai ignore karta hai."
+          ]
         },
         {
-          "type": "code",
-          "question": "Write `manhattan(a, b)` that returns the Manhattan distance between two lists of any length. Then `print(manhattan([1, 2, 3], [4, 0, 3]))`.",
-          "question_hi": "`manhattan(a, b)` likho jo kisi bhi lambai ki do lists ke beech Manhattan distance return kare. Phir `print(manhattan([1, 2, 3], [4, 0, 3]))`.",
-          "starter": "def manhattan(a, b):\n    \n",
-          "solution": "def manhattan(a, b):\n    return sum(abs(x - y) for x, y in zip(a, b))\n\nprint(manhattan([1, 2, 3], [4, 0, 3]))",
-          "tests": {
-            "output": "5",
-            "asserts": [
-              { "code": "manhattan([2, 7], [5, 3]) == 7", "msg": "manhattan([2, 7], [5, 3]) should be 7.", "msg_hi": "manhattan([2, 7], [5, 3]) 7 hona chahiye." },
-              { "code": "manhattan([0], [0]) == 0", "msg": "The distance from a point to itself is 0.", "msg_hi": "Point se khud tak ki distance 0 hai." }
-            ]
-          },
-          "explain": "zip pairs up the numbers; add up abs(x − y): 3 + 2 + 0 = 5.",
-          "explain_hi": "zip numbers ko jodiyon mein rakhta hai; abs(x − y) jodo: 3 + 2 + 0 = 5.",
-          "simpler": "Loop over pairs and add the absolute differences.",
-          "simpler_hi": "Jodiyon pe loop karke absolute farak jodo.",
-          "hints": ["for x, y in zip(a, b)", "return sum(abs(x - y) for x, y in zip(a, b))"],
-          "hints_hi": ["for x, y in zip(a, b)", "return sum(abs(x - y) for x, y in zip(a, b))"]
+          "type": "steps",
+          "question": "Now with **three features**: A = **(2, 5, 1)** and B = **(4, 1, 7)**. Find the **Manhattan** distance.",
+          "question_hi": "Ab **teen features**: A = **(2, 5, 1)** aur B = **(4, 1, 7)**. **Manhattan** distance nikaalo.",
+          "explain": "More features? Just more blocks to walk.",
+          "explain_hi": "Zyada features? Bas zyada blocks chalna.",
+          "simpler": "Difference per feature, drop the minus, add.",
+          "simpler_hi": "Har feature ka difference, minus hatao, jodo.",
+          "hints": [
+            "One feature at a time.",
+            "Distances are never negative."
+          ],
+          "hints_hi": [
+            "Ek-ek feature.",
+            "Distance kabhi negative nahi hoti."
+          ],
+          "steps": [
+            {
+              "ask": "How far apart are the first numbers?",
+              "ask_hi": "Pehle numbers kitne door hain?",
+              "answer": 2,
+              "calc": "print(abs(2-4))",
+              "hint": "|2 − 4|",
+              "hint_hi": "|2 − 4|",
+              "why": "|2 − 4| = 2",
+              "why_hi": "|2 − 4| = 2"
+            },
+            {
+              "ask": "And the second numbers?",
+              "ask_hi": "Aur doosre numbers?",
+              "answer": 4,
+              "calc": "print(abs(5-1))",
+              "hint": "|5 − 1|",
+              "hint_hi": "|5 − 1|",
+              "why": "|5 − 1| = 4",
+              "why_hi": "|5 − 1| = 4"
+            },
+            {
+              "ask": "The third gives 6. What is the Manhattan distance?",
+              "ask_hi": "Teesra 6 deta hai. Manhattan distance kya hai?",
+              "answer": 12,
+              "calc": "print(2+4+6)",
+              "hint": "Just add all three.",
+              "hint_hi": "Teeno jodo.",
+              "why": "2 + 4 + 6 = 12",
+              "why_hi": "2 + 4 + 6 = 12"
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "🧺 Write `cosine_distance(a, b)` with numpy: 1 − a·b / (‖a‖·‖b‖). Use it on two shopping baskets and store the result in `d`.",
-        "intro_hi": "🧺 numpy se `cosine_distance(a, b)` likho: 1 − a·b / (‖a‖·‖b‖). Do shopping baskets pe use karo aur result `d` mein rakho.",
-        "starter": "import numpy as np\n\nana = np.array([2, 1, 0])\nben = np.array([0, 1, 3])\n",
-        "solution": "import numpy as np\n\nana = np.array([2, 1, 0])\nben = np.array([0, 1, 3])\n\ndef cosine_distance(a, b):\n    return 1 - a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\nd = cosine_distance(ana, ben)\nprint(round(d, 2))",
-        "tests": {
-          "output": "0.86",
-          "asserts": [
-            { "code": "abs(cosine_distance(np.array([1, 2]), np.array([2, 4]))) < 1e-9", "msg": "Same direction should give distance 0.", "msg_hi": "Same direction pe distance 0 honi chahiye." },
-            { "code": "abs(cosine_distance(np.array([1, 0]), np.array([0, 1])) - 1) < 1e-9", "msg": "A right angle should give distance 1.", "msg_hi": "Right angle pe distance 1 honi chahiye." }
-          ]
-        },
-        "explain": "a·b = 1, ‖ana‖ = √5, ‖ben‖ = √10, so similarity ≈ 0.14 and distance ≈ 0.86: very different baskets.",
-        "explain_hi": "a·b = 1, ‖ana‖ = √5, ‖ben‖ = √10, toh similarity ≈ 0.14 aur distance ≈ 0.86: bahut alag baskets.",
-        "simpler": "Card 3's formula, then 1 minus it.",
-        "simpler_hi": "Card 3 ka formula, phir 1 minus woh.",
-        "hints": ["return 1 - a @ b / (np.linalg.norm(a) * np.linalg.norm(b))", "d = cosine_distance(ana, ben)"],
-        "hints_hi": ["return 1 - a @ b / (np.linalg.norm(a) * np.linalg.norm(b))", "d = cosine_distance(ana, ben)"]
+        "type": "steps",
+        "question": "A phone at **(3, 4)**. Two shops: **S1 = (1, 1)** and **S2 = (6, 5)**. Which one is nearest with **Manhattan**, and which with **Euclidean**?",
+        "question_hi": "Phone **(3, 4)** pe hai. Do shops: **S1 = (1, 1)** aur **S2 = (6, 5)**. **Manhattan** se kaun paas hai, aur **Euclidean** se?",
+        "explain": "Here both agree on S2, but that isn't always the case.",
+        "explain_hi": "Yahan dono S2 bolte hain, par hamesha aisa nahi hota.",
+        "simpler": "Walk the blocks, or fly like a bird.",
+        "simpler_hi": "Blocks pe chalo, ya bird ki tarah udo.",
+        "hints": [
+          "Manhattan: add the differences.",
+          "Euclidean: square, add, root."
+        ],
+        "hints_hi": [
+          "Manhattan: differences jodo.",
+          "Euclidean: square, jodo, root."
+        ],
+        "steps": [
+          {
+            "ask": "Manhattan to **S1**?",
+            "ask_hi": "**S1** tak Manhattan?",
+            "answer": 5,
+            "calc": "print(abs(3-1)+abs(4-1))",
+            "hint": "2 + 3",
+            "hint_hi": "2 + 3",
+            "why": "2 + 3 = 5",
+            "why_hi": "2 + 3 = 5"
+          },
+          {
+            "ask": "Manhattan to **S2**?",
+            "ask_hi": "**S2** tak Manhattan?",
+            "answer": 4,
+            "calc": "print(abs(3-6)+abs(4-5))",
+            "hint": "3 + 1",
+            "hint_hi": "3 + 1",
+            "why": "3 + 1 = 4, so S2 is nearer",
+            "why_hi": "3 + 1 = 4, toh S2 paas hai"
+          },
+          {
+            "ask": "Euclidean to **S1**? (2 decimals)",
+            "ask_hi": "**S1** tak Euclidean? (2 decimals)",
+            "answer": 3.61,
+            "calc": "print((4+9)**.5)",
+            "hint": "√(2² + 3²) = √13",
+            "hint_hi": "√(2² + 3²) = √13",
+            "why": "√13 ≈ 3.61",
+            "why_hi": "√13 ≈ 3.61"
+          },
+          {
+            "ask": "Euclidean to **S2**? (2 decimals)",
+            "ask_hi": "**S2** tak Euclidean? (2 decimals)",
+            "answer": 3.16,
+            "calc": "print((9+1)**.5)",
+            "hint": "√(3² + 1²) = √10",
+            "hint_hi": "√(3² + 1²) = √10",
+            "why": "√10 ≈ 3.16, so S2 again",
+            "why_hi": "√10 ≈ 3.16, phir se S2"
+          }
+        ]
       },
       "recap": [
         "**Euclidean** = straight line; **Manhattan** = sum of |differences|.",
@@ -786,6 +3121,76 @@
         "**Euclidean** = seedhi line; **Manhattan** = |farakon| ka sum.",
         "**Minkowski** p = 1 → Manhattan, p = 2 → Euclidean.",
         "**Cosine** direction compare karta hai: similarity = a·b / (‖a‖‖b‖), distance = 1 − similarity."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "question": "Write `manhattan(a, b)` that returns the Manhattan distance between two lists of any length. Then `print(manhattan([1, 2, 3], [4, 0, 3]))`.",
+          "question_hi": "`manhattan(a, b)` likho jo kisi bhi lambai ki do lists ke beech Manhattan distance return kare. Phir `print(manhattan([1, 2, 3], [4, 0, 3]))`.",
+          "starter": "def manhattan(a, b):\n    \n",
+          "solution": "def manhattan(a, b):\n    return sum(abs(x - y) for x, y in zip(a, b))\n\nprint(manhattan([1, 2, 3], [4, 0, 3]))",
+          "tests": {
+            "output": "5",
+            "asserts": [
+              {
+                "code": "manhattan([2, 7], [5, 3]) == 7",
+                "msg": "manhattan([2, 7], [5, 3]) should be 7.",
+                "msg_hi": "manhattan([2, 7], [5, 3]) 7 hona chahiye."
+              },
+              {
+                "code": "manhattan([0], [0]) == 0",
+                "msg": "The distance from a point to itself is 0.",
+                "msg_hi": "Point se khud tak ki distance 0 hai."
+              }
+            ]
+          },
+          "explain": "zip pairs up the numbers; add up abs(x − y): 3 + 2 + 0 = 5.",
+          "explain_hi": "zip numbers ko jodiyon mein rakhta hai; abs(x − y) jodo: 3 + 2 + 0 = 5.",
+          "simpler": "Loop over pairs and add the absolute differences.",
+          "simpler_hi": "Jodiyon pe loop karke absolute farak jodo.",
+          "hints": [
+            "for x, y in zip(a, b)",
+            "return sum(abs(x - y) for x, y in zip(a, b))"
+          ],
+          "hints_hi": [
+            "for x, y in zip(a, b)",
+            "return sum(abs(x - y) for x, y in zip(a, b))"
+          ]
+        },
+        {
+          "type": "code",
+          "intro": "🧺 Write `cosine_distance(a, b)` with numpy: 1 − a·b / (‖a‖·‖b‖). Use it on two shopping baskets and store the result in `d`.",
+          "intro_hi": "🧺 numpy se `cosine_distance(a, b)` likho: 1 − a·b / (‖a‖·‖b‖). Do shopping baskets pe use karo aur result `d` mein rakho.",
+          "starter": "import numpy as np\n\nana = np.array([2, 1, 0])\nben = np.array([0, 1, 3])\n",
+          "solution": "import numpy as np\n\nana = np.array([2, 1, 0])\nben = np.array([0, 1, 3])\n\ndef cosine_distance(a, b):\n    return 1 - a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\nd = cosine_distance(ana, ben)\nprint(round(d, 2))",
+          "tests": {
+            "output": "0.86",
+            "asserts": [
+              {
+                "code": "abs(cosine_distance(np.array([1, 2]), np.array([2, 4]))) < 1e-9",
+                "msg": "Same direction should give distance 0.",
+                "msg_hi": "Same direction pe distance 0 honi chahiye."
+              },
+              {
+                "code": "abs(cosine_distance(np.array([1, 0]), np.array([0, 1])) - 1) < 1e-9",
+                "msg": "A right angle should give distance 1.",
+                "msg_hi": "Right angle pe distance 1 honi chahiye."
+              }
+            ]
+          },
+          "explain": "a·b = 1, ‖ana‖ = √5, ‖ben‖ = √10, so similarity ≈ 0.14 and distance ≈ 0.86: very different baskets.",
+          "explain_hi": "a·b = 1, ‖ana‖ = √5, ‖ben‖ = √10, toh similarity ≈ 0.14 aur distance ≈ 0.86: bahut alag baskets.",
+          "simpler": "Card 3's formula, then 1 minus it.",
+          "simpler_hi": "Card 3 ka formula, phir 1 minus woh.",
+          "hints": [
+            "return 1 - a @ b / (np.linalg.norm(a) * np.linalg.norm(b))",
+            "d = cosine_distance(ana, ben)"
+          ],
+          "hints_hi": [
+            "return 1 - a @ b / (np.linalg.norm(a) * np.linalg.norm(b))",
+            "d = cosine_distance(ana, ben)"
+          ]
+        }
       ]
     },
     {
@@ -811,12 +3216,73 @@
             "title": "Two clusters; × marks the centroids (the mean of each group)",
             "xLabel": "visits per month",
             "yLabel": "spend per visit (€)",
-            "xRange": [0, 12],
-            "yRange": [0, 60],
+            "xRange": [
+              0,
+              12
+            ],
+            "yRange": [
+              0,
+              60
+            ],
             "series": [
-              { "name": "cluster A", "points": [[1, 45], [2, 50], [3, 40], [2, 55]] },
-              { "name": "cluster B", "points": [[8, 10], [9, 15], [10, 8], [9, 7]] },
-              { "name": "centroids", "points": [[2, 47.5], [9, 10]], "marker": "x", "big": true, "color": "#0f172a" }
+              {
+                "name": "cluster A",
+                "points": [
+                  [
+                    1,
+                    45
+                  ],
+                  [
+                    2,
+                    50
+                  ],
+                  [
+                    3,
+                    40
+                  ],
+                  [
+                    2,
+                    55
+                  ]
+                ]
+              },
+              {
+                "name": "cluster B",
+                "points": [
+                  [
+                    8,
+                    10
+                  ],
+                  [
+                    9,
+                    15
+                  ],
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    9,
+                    7
+                  ]
+                ]
+              },
+              {
+                "name": "centroids",
+                "points": [
+                  [
+                    2,
+                    47.5
+                  ],
+                  [
+                    9,
+                    10
+                  ]
+                ],
+                "marker": "x",
+                "big": true,
+                "color": "#0f172a"
+              }
             ]
           }
         },
@@ -825,7 +3291,24 @@
           "title_hi": "Inertia aur elbow",
           "text": "**Inertia** = the sum of squared distances from each point to its centroid; smaller means tighter clusters. Inertia always drops as k grows, so plot it against k and look for the **elbow**, where the drop slows down. Also scale features and run several random starts (`n_init`), because the result depends on the starting centroids.",
           "text_hi": "**Inertia** = har point se uske centroid tak ki squared dooriyon ka sum; chhota matlab kase hue clusters. k badhne se inertia hamesha girta hai, toh ise k ke against plot karke **elbow** dhoondho, jahan girawat dheemi ho. Features scale karo aur kai random starts (`n_init`) chalao, kyunki result shuruaati centroids pe depend karta hai.",
-          "chart": { "type": "bar", "title": "Inertia for k = 1…5: the elbow is at k = 2", "labels": ["k=1", "k=2", "k=3", "k=4", "k=5"], "values": [420, 90, 70, 58, 50] }
+          "chart": {
+            "type": "bar",
+            "title": "Inertia for k = 1…5: the elbow is at k = 2",
+            "labels": [
+              "k=1",
+              "k=2",
+              "k=3",
+              "k=4",
+              "k=5"
+            ],
+            "values": [
+              420,
+              90,
+              70,
+              58,
+              50
+            ]
+          }
         },
         {
           "title": "k-means in scikit-learn",
@@ -841,13 +3324,24 @@
           "type": "arrange",
           "question": "Put the k-means steps in order (as comments).",
           "question_hi": "k-means steps ko order mein lagao (comments ki tarah).",
-          "lines": ["# choose k and place k starting centroids", "# assign every point to its nearest centroid", "# move each centroid to the mean of its points", "# repeat until the assignments stop changing"],
+          "lines": [
+            "# choose k and place k starting centroids",
+            "# assign every point to its nearest centroid",
+            "# move each centroid to the mean of its points",
+            "# repeat until the assignments stop changing"
+          ],
           "explain": "Start, assign, move, repeat.",
           "explain_hi": "Shuru, assign, khiskao, dohraao.",
           "simpler": "You can't move a centroid before points are assigned to it.",
           "simpler_hi": "Points assign hone se pehle centroid nahi khiska sakte.",
-          "hints": ["Choosing k comes first.", "Assign comes before move."],
-          "hints_hi": ["k chunna pehle aata hai.", "Assign, khiskane se pehle."]
+          "hints": [
+            "Choosing k comes first.",
+            "Assign comes before move."
+          ],
+          "hints_hi": [
+            "k chunna pehle aata hai.",
+            "Assign, khiskane se pehle."
+          ]
         },
         {
           "type": "number",
@@ -859,21 +3353,38 @@
           "explain_hi": "Centroid mean hai: 9 / 3 = 3.",
           "simpler": "Average of the points.",
           "simpler_hi": "Points ka average.",
-          "hints": ["Add them up.", "9 / 3"],
-          "hints_hi": ["Jodo.", "9 / 3"]
+          "hints": [
+            "Add them up.",
+            "9 / 3"
+          ],
+          "hints_hi": [
+            "Jodo.",
+            "9 / 3"
+          ]
         },
         {
           "type": "mcq",
           "question": "Centroids are at **2** and **10**. To which centroid is the point **7** assigned?",
           "question_hi": "Centroids **2** aur **10** pe hain. Point **7** kis centroid ko assign hoga?",
-          "options": ["10", "2", "Both", "Neither"],
+          "options": [
+            "10",
+            "2",
+            "Both",
+            "Neither"
+          ],
           "answer": 0,
           "explain": "|7 − 2| = 5 and |7 − 10| = 3, so 10 is nearer.",
           "explain_hi": "|7 − 2| = 5 aur |7 − 10| = 3, toh 10 zyada paas hai.",
           "simpler": "Which one is closer to 7?",
           "simpler_hi": "7 ke zyada paas kaun hai?",
-          "hints": ["Distance to 2 is 5.", "Distance to 10 is 3."],
-          "hints_hi": ["2 tak distance 5.", "10 tak distance 3."]
+          "hints": [
+            "Distance to 2 is 5.",
+            "Distance to 10 is 3."
+          ],
+          "hints_hi": [
+            "2 tak distance 5.",
+            "10 tak distance 3."
+          ]
         },
         {
           "type": "number",
@@ -886,62 +3397,265 @@
           "explain_hi": "1 + 0 + 4 = 5.",
           "simpler": "Square each distance to 4, then add.",
           "simpler_hi": "4 tak har distance ka square, phir jodo.",
-          "hints": ["Distances: 1, 0, 2.", "Squares: 1, 0, 4."],
-          "hints_hi": ["Dooriyan: 1, 0, 2.", "Squares: 1, 0, 4."]
+          "hints": [
+            "Distances: 1, 0, 2.",
+            "Squares: 1, 0, 4."
+          ],
+          "hints_hi": [
+            "Dooriyan: 1, 0, 2.",
+            "Squares: 1, 0, 4."
+          ]
         },
         {
           "type": "mcq",
           "question": "Inertia for k = 1…5 is **500, 120, 95, 85, 80**. Which k does the elbow method suggest?",
           "question_hi": "k = 1…5 ki inertia **500, 120, 95, 85, 80** hai. Elbow method kaunsa k suggest karta hai?",
-          "chart": { "type": "bar", "labels": ["k=1", "k=2", "k=3", "k=4", "k=5"], "values": [500, 120, 95, 85, 80] },
-          "options": ["2", "5", "1", "4"],
+          "chart": {
+            "type": "bar",
+            "labels": [
+              "k=1",
+              "k=2",
+              "k=3",
+              "k=4",
+              "k=5"
+            ],
+            "values": [
+              500,
+              120,
+              95,
+              85,
+              80
+            ]
+          },
+          "options": [
+            "2",
+            "5",
+            "1",
+            "4"
+          ],
           "answer": 0,
           "explain": "The big drop is 1 → 2; after that it only falls a little. The bend (elbow) is at k = 2.",
           "explain_hi": "Badi girawat 1 → 2 hai; uske baad thodi-thodi. Mod (elbow) k = 2 pe hai.",
           "simpler": "Where does the steep part stop?",
           "simpler_hi": "Tedha hissa kahan rukta hai?",
-          "hints": ["Don't just pick the lowest inertia.", "Look for where the drop slows."],
-          "hints_hi": ["Sirf sabse kam inertia mat chuno.", "Dekho girawat kahan dheemi hoti hai."]
+          "hints": [
+            "Don't just pick the lowest inertia.",
+            "Look for where the drop slows."
+          ],
+          "hints_hi": [
+            "Sirf sabse kam inertia mat chuno.",
+            "Dekho girawat kahan dheemi hoti hai."
+          ]
         },
         {
-          "type": "code",
-          "question": "Cluster the shop customers **[visits per month, spend per visit]** into **2** groups with `KMeans(n_clusters=2, n_init=10, random_state=0)`. Store `km.labels_` in `labels`.",
-          "question_hi": "Shop customers **[visits per month, spend per visit]** ko `KMeans(n_clusters=2, n_init=10, random_state=0)` se **2** groups mein baanto. `km.labels_` ko `labels` mein rakho.",
-          "starter": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8]]\n",
-          "solution": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8]]\nkm = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)\nlabels = km.labels_\nprint(labels)",
-          "tests": {
-            "asserts": [
-              { "code": "labels[0] == labels[1] == labels[2]", "msg": "The first three customers should be in the same cluster.", "msg_hi": "Pehle teen customers ek hi cluster mein hone chahiye." },
-              { "code": "labels[3] == labels[4] == labels[5] and labels[3] != labels[0]", "msg": "The last three should form the other cluster.", "msg_hi": "Aakhri teen doosra cluster banane chahiye." }
-            ]
-          },
-          "explain": "Rare big spenders form one cluster and frequent small spenders the other. Which one is called 0 doesn't matter.",
-          "explain_hi": "Kabhi-kabhi aane wale bade kharche wale ek cluster, aur aksar aane wale chhote kharche wale doosra. Kaunsa 0 kehlaata hai, farak nahi padta.",
-          "simpler": "fit(X) with no y, then read labels_.",
-          "simpler_hi": "Bina y ke fit(X), phir labels_ padho.",
-          "hints": ["km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)", "labels = km.labels_"],
-          "hints_hi": ["km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)", "labels = km.labels_"]
+          "type": "mcq",
+          "question": "You run k-means twice with **different starting centroids**. What can happen?",
+          "question_hi": "k-means do baar chalate ho, **alag starting centroids** ke saath. Kya ho sakta hai?",
+          "options": [
+            "You can get different clusters",
+            "You always get exactly the same clusters",
+            "It finds the best k by itself",
+            "It needs labels the second time"
+          ],
+          "answer": 0,
+          "explain": "k-means can get stuck in a \"good enough\" answer that depends on the start. That is why you use several starts (`n_init`).",
+          "explain_hi": "k-means \"good enough\" jawab pe atak sakta hai jo start pe depend karta hai. Isliye kai starts (`n_init`) use karte hain.",
+          "simpler": "A marble can roll into a different hole if you drop it somewhere else.",
+          "simpler_hi": "Marble kahin aur se girao toh alag gaddhe mein ja sakta hai.",
+          "hints": [
+            "What is n_init for?",
+            "The start matters."
+          ],
+          "hints_hi": [
+            "n_init kis liye hai?",
+            "Start matter karta hai."
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "One feature, points **1, 3, 8, 10**. The centroids start at **1** and **6**. Do one round.",
+          "question_hi": "Ek feature, points **1, 3, 8, 10**. Centroids **1** aur **6** se shuru. Ek round karo.",
+          "explain": "Assign to the nearest, then move to the mean.",
+          "explain_hi": "Sabse paas wale ko do, phir mean pe jao.",
+          "simpler": "Choose a team, then the captain stands in the middle.",
+          "simpler_hi": "Team chuno, phir captain beech mein khada hota hai.",
+          "hints": [
+            "Compare the two distances.",
+            "Then take the mean of each group."
+          ],
+          "hints_hi": [
+            "Dono distances compare karo.",
+            "Phir har group ka mean lo."
+          ],
+          "steps": [
+            {
+              "ask": "Point **3**: to which centroid does it go?",
+              "ask_hi": "Point **3**: kis centroid pe jaayega?",
+              "options": [
+                "1",
+                "6"
+              ],
+              "answer": 0,
+              "hint": "Distances: 2 and 3.",
+              "hint_hi": "Distances: 2 aur 3.",
+              "why": "2 is less than 3",
+              "why_hi": "2, 3 se kam hai"
+            },
+            {
+              "ask": "Point **8**: to which centroid?",
+              "ask_hi": "Point **8**: kis centroid pe?",
+              "options": [
+                "1",
+                "6"
+              ],
+              "answer": 1,
+              "hint": "Distances: 7 and 2.",
+              "hint_hi": "Distances: 7 aur 2.",
+              "why": "2 is less than 7",
+              "why_hi": "2, 7 se kam hai"
+            },
+            {
+              "ask": "The first cluster is {1, 3}. Where does its centroid move?",
+              "ask_hi": "Pehla cluster {1, 3} hai. Uska centroid kahan jaayega?",
+              "answer": 2,
+              "calc": "print((1+3)/2)",
+              "hint": "The mean of 1 and 3",
+              "hint_hi": "1 aur 3 ka mean",
+              "why": "(1 + 3) / 2 = 2",
+              "why_hi": "(1 + 3) / 2 = 2"
+            },
+            {
+              "ask": "And the centroid of {8, 10}?",
+              "ask_hi": "Aur {8, 10} ka centroid?",
+              "answer": 9,
+              "calc": "print((8+10)/2)",
+              "hint": "The mean of 8 and 10",
+              "hint_hi": "8 aur 10 ka mean",
+              "why": "(8 + 10) / 2 = 9",
+              "why_hi": "(8 + 10) / 2 = 9"
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "📉 Make your own elbow data: for k in **1, 2, 3, 4**, fit `KMeans(n_clusters=k, n_init=10, random_state=0)` on X and append `km.inertia_` to the list `inertias`.",
-        "intro_hi": "📉 Apna elbow data banao: k = **1, 2, 3, 4** ke liye X pe `KMeans(n_clusters=k, n_init=10, random_state=0)` fit karo aur `km.inertia_` ko list `inertias` mein append karo.",
-        "starter": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8], [5, 28], [6, 25]]\ninertias = []\n",
-        "solution": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8], [5, 28], [6, 25]]\ninertias = []\nfor k in [1, 2, 3, 4]:\n    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X)\n    inertias.append(km.inertia_)\nprint([round(i) for i in inertias])",
-        "tests": {
-          "asserts": [
-            { "code": "len(inertias) == 4", "msg": "`inertias` should have 4 numbers (k = 1, 2, 3, 4).", "msg_hi": "`inertias` mein 4 numbers hone chahiye (k = 1, 2, 3, 4)." },
-            { "code": "all(inertias[i] > inertias[i + 1] for i in range(3))", "msg": "Inertia should go down as k goes up. Did you use n_clusters=k?", "msg_hi": "k badhne pe inertia girni chahiye. n_clusters=k use kiya?" },
-            { "code": "abs(inertias[0] - KMeans(n_clusters=1, n_init=10, random_state=0).fit(X).inertia_) < 1e-6", "msg": "The first number should be the inertia for k = 1.", "msg_hi": "Pehla number k = 1 ki inertia honi chahiye." }
+        "type": "steps",
+        "question": "Exam style: one **k-means step** with **Manhattan** distance. We start with **C1 = {P, Q, R}** and **C2 = {S, T}**.",
+        "question_hi": "Exam style: **Manhattan** distance ke saath ek **k-means step**. Shuru: **C1 = {P, Q, R}** aur **C2 = {S, T}**.",
+        "table": {
+          "columns": [
+            "case",
+            "x₁",
+            "x₂"
+          ],
+          "rows": [
+            [
+              "P",
+              1,
+              1
+            ],
+            [
+              "Q",
+              2,
+              3
+            ],
+            [
+              "R",
+              6,
+              5
+            ],
+            [
+              "S",
+              7,
+              8
+            ],
+            [
+              "T",
+              3,
+              2
+            ]
           ]
         },
-        "explain": "Inertia keeps dropping as k grows; the elbow (here around k = 3, with three customer types) is where the drop slows.",
-        "explain_hi": "k badhne pe inertia girti rehti hai; elbow (yahan lagbhag k = 3, teen tarah ke customers) wahan hai jahan girawat dheemi hoti hai.",
-        "simpler": "A for-loop over k, fit, append.",
-        "simpler_hi": "k pe for-loop, fit, append.",
-        "hints": ["for k in [1, 2, 3, 4]:", "    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X) then inertias.append(km.inertia_)"],
-        "hints_hi": ["for k in [1, 2, 3, 4]:", "    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X) phir inertias.append(km.inertia_)"]
+        "explain": "Three moves: centroids → distances → new clusters. Write a small table in the exam.",
+        "explain_hi": "Teen moves: centroids → distances → naye clusters. Exam mein chhoti table banao.",
+        "simpler": "Find the middle, measure, choose the nearest.",
+        "simpler_hi": "Beech dhoondho, naapo, sabse paas chuno.",
+        "hints": [
+          "Centroid = the mean of each column.",
+          "Manhattan = add the differences."
+        ],
+        "hints_hi": [
+          "Centroid = har column ka mean.",
+          "Manhattan = differences jodo."
+        ],
+        "steps": [
+          {
+            "ask": "The centroid of C1 is (x₁, x₂). What is its **x₁**?",
+            "ask_hi": "C1 ka centroid (x₁, x₂) hai. Uska **x₁** kya hai?",
+            "answer": 3,
+            "calc": "print((1+2+6)/3)",
+            "hint": "(1 + 2 + 6) / 3",
+            "hint_hi": "(1 + 2 + 6) / 3",
+            "why": "9 / 3 = 3. Its x₂ is also (1 + 3 + 5) / 3 = 3, so C1 → (3, 3).",
+            "why_hi": "9 / 3 = 3. x₂ bhi (1 + 3 + 5) / 3 = 3, toh C1 → (3, 3)."
+          },
+          {
+            "ask": "For C2, what is **x₁**?",
+            "ask_hi": "C2 ka **x₁** kya hai?",
+            "answer": 5,
+            "calc": "print((7+3)/2)",
+            "hint": "(7 + 3) / 2",
+            "hint_hi": "(7 + 3) / 2",
+            "why": "x₂ = (8 + 2) / 2 = 5 too, so C2 → (5, 5).",
+            "why_hi": "x₂ = (8 + 2) / 2 = 5 bhi, toh C2 → (5, 5)."
+          },
+          {
+            "ask": "Distance from **R (6, 5)** to (3, 3)?",
+            "ask_hi": "**R (6, 5)** se (3, 3) ki distance?",
+            "answer": 5,
+            "calc": "print(3+2)",
+            "hint": "|6 − 3| + |5 − 3|",
+            "hint_hi": "|6 − 3| + |5 − 3|",
+            "why": "3 + 2 = 5",
+            "why_hi": "3 + 2 = 5"
+          },
+          {
+            "ask": "Distance from **R (6, 5)** to (5, 5)?",
+            "ask_hi": "**R (6, 5)** se (5, 5) ki distance?",
+            "answer": 1,
+            "calc": "print(1+0)",
+            "hint": "|6 − 5| + |5 − 5|",
+            "hint_hi": "|6 − 5| + |5 − 5|",
+            "why": "1 + 0 = 1, so R moves to C2",
+            "why_hi": "1 + 0 = 1, toh R C2 mein jaata hai"
+          },
+          {
+            "ask": "**T (3, 2)** is 1 from (3, 3) and 5 from (5, 5). Where does it go?",
+            "ask_hi": "**T (3, 2)**, (3, 3) se 1 aur (5, 5) se 5 door hai. Kahan jaayega?",
+            "options": [
+              "C1",
+              "C2"
+            ],
+            "answer": 0,
+            "hint": "The nearest centroid wins.",
+            "hint_hi": "Sabse paas wala centroid jeetta hai.",
+            "why": "1 is less than 5",
+            "why_hi": "1, 5 se kam hai"
+          },
+          {
+            "ask": "P and Q stay in C1, S stays in C2. What are the new clusters?",
+            "ask_hi": "P aur Q C1 mein, S C2 mein rehta hai. Naye clusters kya hain?",
+            "options": [
+              "{P, Q, T} and {R, S}",
+              "{P, Q, R} and {S, T}",
+              "{P, Q} and {R, S, T}"
+            ],
+            "answer": 0,
+            "hint": "R moved to C2 and T moved to C1.",
+            "hint_hi": "R C2 mein gaya aur T C1 mein.",
+            "why": "R and T swapped.",
+            "why_hi": "R aur T swap hue."
+          }
+        ]
       },
       "recap": [
         "**k-means**: place k centroids → assign points to the nearest → move centroids to the mean → repeat.",
@@ -952,6 +3666,79 @@
         "**k-means**: k centroids rakho → points sabse paas wale ko → centroids mean pe → dohraao.",
         "**Inertia** = centroids tak squared dooriyon ka sum; **elbow** pe k chuno.",
         "Unsupervised: bina y ke `.fit(X)`. Features scale karo; cluster numbers bas naam hain."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "question": "Cluster the shop customers **[visits per month, spend per visit]** into **2** groups with `KMeans(n_clusters=2, n_init=10, random_state=0)`. Store `km.labels_` in `labels`.",
+          "question_hi": "Shop customers **[visits per month, spend per visit]** ko `KMeans(n_clusters=2, n_init=10, random_state=0)` se **2** groups mein baanto. `km.labels_` ko `labels` mein rakho.",
+          "starter": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8]]\n",
+          "solution": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8]]\nkm = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)\nlabels = km.labels_\nprint(labels)",
+          "tests": {
+            "asserts": [
+              {
+                "code": "labels[0] == labels[1] == labels[2]",
+                "msg": "The first three customers should be in the same cluster.",
+                "msg_hi": "Pehle teen customers ek hi cluster mein hone chahiye."
+              },
+              {
+                "code": "labels[3] == labels[4] == labels[5] and labels[3] != labels[0]",
+                "msg": "The last three should form the other cluster.",
+                "msg_hi": "Aakhri teen doosra cluster banane chahiye."
+              }
+            ]
+          },
+          "explain": "Rare big spenders form one cluster and frequent small spenders the other. Which one is called 0 doesn't matter.",
+          "explain_hi": "Kabhi-kabhi aane wale bade kharche wale ek cluster, aur aksar aane wale chhote kharche wale doosra. Kaunsa 0 kehlaata hai, farak nahi padta.",
+          "simpler": "fit(X) with no y, then read labels_.",
+          "simpler_hi": "Bina y ke fit(X), phir labels_ padho.",
+          "hints": [
+            "km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)",
+            "labels = km.labels_"
+          ],
+          "hints_hi": [
+            "km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)",
+            "labels = km.labels_"
+          ]
+        },
+        {
+          "type": "code",
+          "intro": "📉 Make your own elbow data: for k in **1, 2, 3, 4**, fit `KMeans(n_clusters=k, n_init=10, random_state=0)` on X and append `km.inertia_` to the list `inertias`.",
+          "intro_hi": "📉 Apna elbow data banao: k = **1, 2, 3, 4** ke liye X pe `KMeans(n_clusters=k, n_init=10, random_state=0)` fit karo aur `km.inertia_` ko list `inertias` mein append karo.",
+          "starter": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8], [5, 28], [6, 25]]\ninertias = []\n",
+          "solution": "from sklearn.cluster import KMeans\n\nX = [[1, 45], [2, 50], [3, 40], [8, 10], [9, 15], [10, 8], [5, 28], [6, 25]]\ninertias = []\nfor k in [1, 2, 3, 4]:\n    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X)\n    inertias.append(km.inertia_)\nprint([round(i) for i in inertias])",
+          "tests": {
+            "asserts": [
+              {
+                "code": "len(inertias) == 4",
+                "msg": "`inertias` should have 4 numbers (k = 1, 2, 3, 4).",
+                "msg_hi": "`inertias` mein 4 numbers hone chahiye (k = 1, 2, 3, 4)."
+              },
+              {
+                "code": "all(inertias[i] > inertias[i + 1] for i in range(3))",
+                "msg": "Inertia should go down as k goes up. Did you use n_clusters=k?",
+                "msg_hi": "k badhne pe inertia girni chahiye. n_clusters=k use kiya?"
+              },
+              {
+                "code": "abs(inertias[0] - KMeans(n_clusters=1, n_init=10, random_state=0).fit(X).inertia_) < 1e-6",
+                "msg": "The first number should be the inertia for k = 1.",
+                "msg_hi": "Pehla number k = 1 ki inertia honi chahiye."
+              }
+            ]
+          },
+          "explain": "Inertia keeps dropping as k grows; the elbow (here around k = 3, with three customer types) is where the drop slows.",
+          "explain_hi": "k badhne pe inertia girti rehti hai; elbow (yahan lagbhag k = 3, teen tarah ke customers) wahan hai jahan girawat dheemi hoti hai.",
+          "simpler": "A for-loop over k, fit, append.",
+          "simpler_hi": "k pe for-loop, fit, append.",
+          "hints": [
+            "for k in [1, 2, 3, 4]:",
+            "    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X) then inertias.append(km.inertia_)"
+          ],
+          "hints_hi": [
+            "for k in [1, 2, 3, 4]:",
+            "    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X) phir inertias.append(km.inertia_)"
+          ]
+        }
       ]
     },
     {
@@ -981,8 +3768,35 @@
           "chart": {
             "type": "dendrogram",
             "title": "Single linkage on A=1, B=2, C=6, D=7, E=15",
-            "labels": ["A", "B", "C", "D", "E"],
-            "merges": [[0, 1, 1], [2, 3, 1], [5, 6, 4], [7, 4, 8]],
+            "labels": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ],
+            "merges": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                3,
+                1
+              ],
+              [
+                5,
+                6,
+                4
+              ],
+              [
+                7,
+                4,
+                8
+              ]
+            ],
             "cut": 6,
             "yLabel": "merge distance"
           }
@@ -1009,8 +3823,14 @@
           "explain_hi": "(6 − 2) / 6 = 4 / 6 ≈ 0.67: point apne cluster mein achha fit hai.",
           "simpler": "b minus a, divided by the bigger one.",
           "simpler_hi": "b minus a, bade wale se divide.",
-          "hints": ["b − a = 4", "The bigger one is 6."],
-          "hints_hi": ["b − a = 4", "Bada wala 6 hai."]
+          "hints": [
+            "b − a = 4",
+            "The bigger one is 6."
+          ],
+          "hints_hi": [
+            "b − a = 4",
+            "Bada wala 6 hai."
+          ]
         },
         {
           "type": "number",
@@ -1022,8 +3842,14 @@
           "explain_hi": "Single linkage sabse paas wali jodi use karta hai: 2 aur 6, distance 4.",
           "simpler": "The two closest points from different groups.",
           "simpler_hi": "Alag groups ke do sabse paas ke points.",
-          "hints": ["Closest pair across the groups.", "6 − 2"],
-          "hints_hi": ["Groups ke beech sabse paas ki jodi.", "6 − 2"]
+          "hints": [
+            "Closest pair across the groups.",
+            "6 − 2"
+          ],
+          "hints_hi": [
+            "Groups ke beech sabse paas ki jodi.",
+            "6 − 2"
+          ]
         },
         {
           "type": "number",
@@ -1035,8 +3861,14 @@
           "explain_hi": "Complete linkage sabse door wali jodi use karta hai: 1 aur 7, distance 6.",
           "simpler": "The two farthest points from different groups.",
           "simpler_hi": "Alag groups ke do sabse door ke points.",
-          "hints": ["Farthest pair across the groups.", "7 − 1"],
-          "hints_hi": ["Groups ke beech sabse door ki jodi.", "7 − 1"]
+          "hints": [
+            "Farthest pair across the groups.",
+            "7 − 1"
+          ],
+          "hints_hi": [
+            "Groups ke beech sabse door ki jodi.",
+            "7 − 1"
+          ]
         },
         {
           "type": "mcq",
@@ -1044,56 +3876,189 @@
           "question_hi": "Card 2 ke dendrogram mein height **2** pe kaato toh kitne clusters milenge?",
           "chart": {
             "type": "dendrogram",
-            "labels": ["A", "B", "C", "D", "E"],
-            "merges": [[0, 1, 1], [2, 3, 1], [5, 6, 4], [7, 4, 8]],
+            "labels": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ],
+            "merges": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                2,
+                3,
+                1
+              ],
+              [
+                5,
+                6,
+                4
+              ],
+              [
+                7,
+                4,
+                8
+              ]
+            ],
             "cut": 2
           },
-          "options": ["3: {A, B}, {C, D}, {E}", "2", "5", "1"],
+          "options": [
+            "3: {A, B}, {C, D}, {E}",
+            "2",
+            "5",
+            "1"
+          ],
           "answer": 0,
           "explain": "At height 2, only the merges at height 1 have happened: {A, B} and {C, D}. E is still alone.",
           "explain_hi": "Height 2 pe sirf height 1 wale jod hue hain: {A, B} aur {C, D}. E abhi akela hai.",
           "simpler": "Count the lines the cut crosses.",
           "simpler_hi": "Cut jitni lines kaat-ta hai, gino.",
-          "hints": ["Which merges are below height 2?", "Count the branches."],
-          "hints_hi": ["Height 2 ke neeche kaunse jod hain?", "Branches gino."]
+          "hints": [
+            "Which merges are below height 2?",
+            "Count the branches."
+          ],
+          "hints_hi": [
+            "Height 2 ke neeche kaunse jod hain?",
+            "Branches gino."
+          ]
         },
         {
           "type": "match",
           "question": "Match each silhouette value with its meaning.",
           "question_hi": "Har silhouette value ko uske matlab se milao.",
           "pairs": [
-            ["s ≈ 0.9", "clearly in the right cluster"],
-            ["s ≈ 0", "on the border between clusters"],
-            ["s < 0", "probably in the wrong cluster"]
+            [
+              "s ≈ 0.9",
+              "clearly in the right cluster"
+            ],
+            [
+              "s ≈ 0",
+              "on the border between clusters"
+            ],
+            [
+              "s < 0",
+              "probably in the wrong cluster"
+            ]
           ],
           "explain": "s compares own-cluster distance a with other-cluster distance b.",
           "explain_hi": "s apne-cluster ki distance a ko doosre-cluster ki distance b se compare karta hai.",
           "simpler": "Higher is better.",
           "simpler_hi": "Zyada behtar hai.",
-          "hints": ["Negative means b < a.", "That means another cluster is closer."],
-          "hints_hi": ["Negative matlab b < a.", "Matlab doosra cluster zyada paas hai."]
+          "hints": [
+            "Negative means b < a.",
+            "That means another cluster is closer."
+          ],
+          "hints_hi": [
+            "Negative matlab b < a.",
+            "Matlab doosra cluster zyada paas hai."
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "Clusters **{A, B}** and **{C, D}**. Use this table of distances.",
+          "question_hi": "Clusters **{A, B}** aur **{C, D}**. Distances ki yeh table use karo.",
+          "table": {
+            "columns": [
+              "",
+              "C",
+              "D"
+            ],
+            "rows": [
+              [
+                "A",
+                3,
+                8
+              ],
+              [
+                "B",
+                4,
+                5
+              ]
+            ]
+          },
+          "explain": "Same clusters, three different answers. It depends on the linkage.",
+          "explain_hi": "Same clusters, teen alag jawab. Linkage pe depend karta hai.",
+          "simpler": "Single = closest, complete = farthest, average = mean.",
+          "simpler_hi": "Single = sabse paas, complete = sabse door, average = mean.",
+          "hints": [
+            "There are 4 pairs between the clusters.",
+            "3, 8, 4 and 5"
+          ],
+          "hints_hi": [
+            "Clusters ke beech 4 pairs hain.",
+            "3, 8, 4 aur 5"
+          ],
+          "steps": [
+            {
+              "ask": "**Single** linkage distance?",
+              "ask_hi": "**Single** linkage distance?",
+              "answer": 3,
+              "calc": "print(min(3,8,4,5))",
+              "hint": "The smallest of the four.",
+              "hint_hi": "Chaaron mein sabse chhota.",
+              "why": "The closest pair: A–C",
+              "why_hi": "Sabse paas wala pair: A–C"
+            },
+            {
+              "ask": "**Complete** linkage distance?",
+              "ask_hi": "**Complete** linkage distance?",
+              "answer": 8,
+              "calc": "print(max(3,8,4,5))",
+              "hint": "The biggest of the four.",
+              "hint_hi": "Chaaron mein sabse bada.",
+              "why": "The farthest pair: A–D",
+              "why_hi": "Sabse door wala pair: A–D"
+            },
+            {
+              "ask": "**Average** linkage distance?",
+              "ask_hi": "**Average** linkage distance?",
+              "answer": 5,
+              "calc": "print((3+8+4+5)/4)",
+              "hint": "Add all four, divide by 4.",
+              "hint_hi": "Chaaron jodo, 4 se divide.",
+              "why": "20 / 4 = 5",
+              "why_hi": "20 / 4 = 5"
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "🔍 Which k is best? For k in **2, 3, 4**, cluster X with `AgglomerativeClustering(n_clusters=k)` and compute `silhouette_score`. Store the scores in a dict `scores` like `{2: …, 3: …, 4: …}`.",
-        "intro_hi": "🔍 Kaunsa k best hai? k = **2, 3, 4** ke liye X ko `AgglomerativeClustering(n_clusters=k)` se cluster karo aur `silhouette_score` nikaalo. Scores dict `scores` mein rakho jaise `{2: …, 3: …, 4: …}`.",
-        "starter": "from sklearn.cluster import AgglomerativeClustering\nfrom sklearn.metrics import silhouette_score\n\nX = [[1, 1], [1.5, 2], [2, 1], [8, 8], [8.5, 9], [9, 8], [1, 9], [2, 8.5], [1.5, 9.5]]\nscores = {}\n",
-        "solution": "from sklearn.cluster import AgglomerativeClustering\nfrom sklearn.metrics import silhouette_score\n\nX = [[1, 1], [1.5, 2], [2, 1], [8, 8], [8.5, 9], [9, 8], [1, 9], [2, 8.5], [1.5, 9.5]]\nscores = {}\nfor k in [2, 3, 4]:\n    labels = AgglomerativeClustering(n_clusters=k).fit_predict(X)\n    scores[k] = silhouette_score(X, labels)\nprint(max(scores, key=scores.get))",
-        "tests": {
-          "output": "3",
-          "asserts": [
-            { "code": "sorted(scores) == [2, 3, 4]", "msg": "`scores` needs the keys 2, 3 and 4.", "msg_hi": "`scores` mein keys 2, 3 aur 4 chahiye." },
-            { "code": "max(scores, key=scores.get) == 3", "msg": "k = 3 should get the best silhouette.", "msg_hi": "k = 3 ko best silhouette milna chahiye." }
-          ],
-          "mustContain": [{ "text": "silhouette_score(", "msg": "Use silhouette_score to score each k.", "msg_hi": "Har k ko score karne ke liye silhouette_score use karo." }]
-        },
-        "explain": "The data has three clear groups, so k = 3 gets the highest silhouette.",
-        "explain_hi": "Data mein teen saaf groups hain, toh k = 3 ko sabse zyada silhouette milta hai.",
-        "simpler": "Loop over k, fit_predict, score, store in the dict.",
-        "simpler_hi": "k pe loop, fit_predict, score, dict mein rakho.",
-        "hints": ["for k in [2, 3, 4]:", "    labels = AgglomerativeClustering(n_clusters=k).fit_predict(X) then scores[k] = silhouette_score(X, labels)"],
-        "hints_hi": ["for k in [2, 3, 4]:", "    labels = AgglomerativeClustering(n_clusters=k).fit_predict(X) phir scores[k] = silhouette_score(X, labels)"]
+        "type": "explain",
+        "question": "The same two clusters merge once with **single** linkage and once with **complete** linkage. In which dendrogram is the merge usually **higher**, and why?",
+        "question_hi": "Same do clusters ek baar **single** aur ek baar **complete** linkage se merge hote hain. Kis dendrogram mein merge aam taur pe **upar** hota hai, aur kyun?",
+        "explain": "Farthest ≥ closest, so complete ≥ single.",
+        "explain_hi": "Sabse door ≥ sabse paas, toh complete ≥ single.",
+        "simpler": "Measuring to the far end always gives a longer distance.",
+        "simpler_hi": "Door wale end tak naapo toh distance lambi hi aati hai.",
+        "hints": [
+          "What does each linkage measure?",
+          "What does the height mean?"
+        ],
+        "hints_hi": [
+          "Har linkage kya naapta hai?",
+          "Height ka matlab kya hai?"
+        ],
+        "model": "With **complete** linkage. The height of a merge is the distance between the clusters. Single linkage uses the **closest** pair and complete linkage the **farthest** pair, and the farthest distance can never be smaller than the closest one. Only if all those distances are equal do they merge at the same height.",
+        "model_hi": "**Complete** linkage mein. Merge ki height clusters ki distance hai. Single **sabse paas** wala pair leta hai, complete **sabse door** wala, aur sabse door ki distance sabse paas se kam nahi ho sakti. Sirf jab saari distances equal hon tab same height hoti hai.",
+        "checklist": [
+          {
+            "p": "Complete linkage merges higher",
+            "p_hi": "Complete linkage upar merge hota hai"
+          },
+          {
+            "p": "Single = closest pair, complete = farthest pair",
+            "p_hi": "Single = sabse paas pair, complete = sabse door pair"
+          },
+          {
+            "p": "Height = the distance at which they merge",
+            "p_hi": "Height = merge hone ki distance"
+          }
+        ]
       },
       "recap": [
         "**Agglomerative**: start with single points, keep merging the closest clusters.",
@@ -1104,6 +4069,49 @@
         "**Agglomerative**: akele points se shuru, sabse paas ke clusters jodte raho.",
         "**Linkage**: single (sabse paas jodi), complete (sabse door jodi), average (saari jodiyan). Clusters ke liye **dendrogram** kaato.",
         "**Silhouette** s = (b − a) / max(a, b): 1 ke paas achha, 0 border, 0 se kam galat."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "🔍 Which k is best? For k in **2, 3, 4**, cluster X with `AgglomerativeClustering(n_clusters=k)` and compute `silhouette_score`. Store the scores in a dict `scores` like `{2: …, 3: …, 4: …}`.",
+          "intro_hi": "🔍 Kaunsa k best hai? k = **2, 3, 4** ke liye X ko `AgglomerativeClustering(n_clusters=k)` se cluster karo aur `silhouette_score` nikaalo. Scores dict `scores` mein rakho jaise `{2: …, 3: …, 4: …}`.",
+          "starter": "from sklearn.cluster import AgglomerativeClustering\nfrom sklearn.metrics import silhouette_score\n\nX = [[1, 1], [1.5, 2], [2, 1], [8, 8], [8.5, 9], [9, 8], [1, 9], [2, 8.5], [1.5, 9.5]]\nscores = {}\n",
+          "solution": "from sklearn.cluster import AgglomerativeClustering\nfrom sklearn.metrics import silhouette_score\n\nX = [[1, 1], [1.5, 2], [2, 1], [8, 8], [8.5, 9], [9, 8], [1, 9], [2, 8.5], [1.5, 9.5]]\nscores = {}\nfor k in [2, 3, 4]:\n    labels = AgglomerativeClustering(n_clusters=k).fit_predict(X)\n    scores[k] = silhouette_score(X, labels)\nprint(max(scores, key=scores.get))",
+          "tests": {
+            "output": "3",
+            "asserts": [
+              {
+                "code": "sorted(scores) == [2, 3, 4]",
+                "msg": "`scores` needs the keys 2, 3 and 4.",
+                "msg_hi": "`scores` mein keys 2, 3 aur 4 chahiye."
+              },
+              {
+                "code": "max(scores, key=scores.get) == 3",
+                "msg": "k = 3 should get the best silhouette.",
+                "msg_hi": "k = 3 ko best silhouette milna chahiye."
+              }
+            ],
+            "mustContain": [
+              {
+                "text": "silhouette_score(",
+                "msg": "Use silhouette_score to score each k.",
+                "msg_hi": "Har k ko score karne ke liye silhouette_score use karo."
+              }
+            ]
+          },
+          "explain": "The data has three clear groups, so k = 3 gets the highest silhouette.",
+          "explain_hi": "Data mein teen saaf groups hain, toh k = 3 ko sabse zyada silhouette milta hai.",
+          "simpler": "Loop over k, fit_predict, score, store in the dict.",
+          "simpler_hi": "k pe loop, fit_predict, score, dict mein rakho.",
+          "hints": [
+            "for k in [2, 3, 4]:",
+            "    labels = AgglomerativeClustering(n_clusters=k).fit_predict(X) then scores[k] = silhouette_score(X, labels)"
+          ],
+          "hints_hi": [
+            "for k in [2, 3, 4]:",
+            "    labels = AgglomerativeClustering(n_clusters=k).fit_predict(X) phir scores[k] = silhouette_score(X, labels)"
+          ]
+        }
       ]
     }
   ],
@@ -1118,14 +4126,25 @@
         "type": "mcq",
         "intro": "The data has **visits per month** (1–20) and **yearly spend in €** (100–5 000). What must you do before k-means?",
         "intro_hi": "Data mein **visits per month** (1–20) aur **saalana kharch €** (100–5 000) hai. k-means se pehle kya karna zaroori hai?",
-        "options": ["Scale the features, or spend will dominate the distances", "Add labels", "Remove the visits column", "Nothing"],
+        "options": [
+          "Scale the features, or spend will dominate the distances",
+          "Add labels",
+          "Remove the visits column",
+          "Nothing"
+        ],
         "answer": 0,
         "explain": "k-means uses distances. Without scaling, euros (thousands) completely outweigh visits (tens).",
         "explain_hi": "k-means distances use karta hai. Scaling ke bina euros (hazaaron) visits (dahaiyon) ko poori tarah daba dete hain.",
         "simpler": "Put both features on the same scale.",
         "simpler_hi": "Dono features ko same scale pe lao.",
-        "hints": ["Compare the ranges.", "StandardScaler."],
-        "hints_hi": ["Ranges compare karo.", "StandardScaler."]
+        "hints": [
+          "Compare the ranges.",
+          "StandardScaler."
+        ],
+        "hints_hi": [
+          "Ranges compare karo.",
+          "StandardScaler."
+        ]
       },
       {
         "type": "number",
@@ -1138,8 +4157,14 @@
         "explain_hi": "Centroid har coordinate ka mean hai: y = 9 / 3 = 3 (aur x = 6 / 3 = 2).",
         "simpler": "Average of the second numbers.",
         "simpler_hi": "Doosre numbers ka average.",
-        "hints": ["Use the second number of each point.", "9 / 3"],
-        "hints_hi": ["Har point ka doosra number lo.", "9 / 3"]
+        "hints": [
+          "Use the second number of each point.",
+          "9 / 3"
+        ],
+        "hints_hi": [
+          "Har point ka doosra number lo.",
+          "9 / 3"
+        ]
       },
       {
         "type": "code",
@@ -1149,17 +4174,35 @@
         "solution": "from sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nX = [[2, 300], [3, 350], [1, 250], [15, 900], [18, 1000], [16, 950], [5, 4000], [6, 4500], [4, 4200]]\nXs = StandardScaler().fit_transform(X)\nkm = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Xs)\nscore = silhouette_score(Xs, km.labels_)\nprint(round(score, 2))",
         "tests": {
           "asserts": [
-            { "code": "abs(Xs.mean()) < 1e-9", "msg": "`Xs` should be the scaled data.", "msg_hi": "`Xs` scaled data hona chahiye." },
-            { "code": "len(set(km.labels_)) == 3", "msg": "Use n_clusters=3.", "msg_hi": "n_clusters=3 use karo." },
-            { "code": "abs(score - silhouette_score(Xs, km.labels_)) < 1e-9 and score > 0.7", "msg": "`score` should be silhouette_score(Xs, km.labels_).", "msg_hi": "`score` silhouette_score(Xs, km.labels_) hona chahiye." }
+            {
+              "code": "abs(Xs.mean()) < 1e-9",
+              "msg": "`Xs` should be the scaled data.",
+              "msg_hi": "`Xs` scaled data hona chahiye."
+            },
+            {
+              "code": "len(set(km.labels_)) == 3",
+              "msg": "Use n_clusters=3.",
+              "msg_hi": "n_clusters=3 use karo."
+            },
+            {
+              "code": "abs(score - silhouette_score(Xs, km.labels_)) < 1e-9 and score > 0.7",
+              "msg": "`score` should be silhouette_score(Xs, km.labels_).",
+              "msg_hi": "`score` silhouette_score(Xs, km.labels_) hona chahiye."
+            }
           ]
         },
         "explain": "Three clear groups appear: rare low spenders, frequent visitors, and rare big spenders. The high silhouette shows the groups are well separated.",
         "explain_hi": "Teen saaf groups milte hain: kabhi-kabhi aane wale kam kharche wale, aksar aane wale, aur kabhi-kabhi aane wale bade kharche wale. High silhouette dikhata hai groups achhe se alag hain.",
         "simpler": "Scale → KMeans → silhouette.",
         "simpler_hi": "Scale → KMeans → silhouette.",
-        "hints": ["Xs = StandardScaler().fit_transform(X)", "km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Xs) then score = silhouette_score(Xs, km.labels_)"],
-        "hints_hi": ["Xs = StandardScaler().fit_transform(X)", "km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Xs) phir score = silhouette_score(Xs, km.labels_)"]
+        "hints": [
+          "Xs = StandardScaler().fit_transform(X)",
+          "km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Xs) then score = silhouette_score(Xs, km.labels_)"
+        ],
+        "hints_hi": [
+          "Xs = StandardScaler().fit_transform(X)",
+          "km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(Xs) phir score = silhouette_score(Xs, km.labels_)"
+        ]
       }
     ]
   }

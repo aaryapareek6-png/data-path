@@ -98,7 +98,7 @@ export function TableView({ table, max = 50, small = false, highlightCols }) {
         <thead>
           <tr className="bg-slate-100">
             {table.columns.map((c, i) => (
-              <th key={i} className={`whitespace-nowrap px-3 py-2 font-extrabold ${highlightCols?.includes(c) ? 'text-sky-600' : 'text-slate-600'}`}>
+              <th key={i} className={`whitespace-nowrap ${small ? 'px-2' : 'px-3'} py-2 font-extrabold ${highlightCols?.includes(c) ? 'text-sky-600' : 'text-slate-600'}`}>
                 {c}
               </th>
             ))}
@@ -110,7 +110,7 @@ export function TableView({ table, max = 50, small = false, highlightCols }) {
               {r.map((v, j) => (
                 <td
                   key={j}
-                  className={`whitespace-nowrap px-3 py-1.5 font-mono ${table.index && j === 0 ? 'bg-slate-50 font-bold text-slate-400' : 'text-slate-700'}`}
+                  className={`whitespace-nowrap ${small ? 'px-2' : 'px-3'} py-1.5 font-mono ${table.index && j === 0 ? 'bg-slate-50 font-bold text-slate-400' : 'text-slate-700'}`}
                 >
                   {v === null ? (
                     <span className="italic text-slate-400">{table.index ? 'None' : 'NULL'}</span>

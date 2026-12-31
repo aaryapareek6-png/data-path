@@ -3,8 +3,8 @@
   "track": "ml",
   "title": "Project Skills",
   "title_hi": "Project Skills",
-  "subtitle": "Coursebook Chapter 7: baselines, cross-validation, tuning, advanced models",
-  "subtitle_hi": "Coursebook Chapter 7: baselines, cross-validation, tuning, advanced models",
+  "subtitle": "Baselines, cross-validation, tuning and stronger models",
+  "subtitle_hi": "Baselines, cross-validation, tuning aur stronger models",
   "lessons": [
     {
       "id": "ml-design",
@@ -51,79 +51,143 @@
           "explain_hi": "Saare 95 normal pe sahi: 95 / 100 = 0.95, aur zero fraud pakda.",
           "simpler": "It gets every normal one right.",
           "simpler_hi": "Har normal wala sahi.",
-          "hints": ["How many are normal?", "95 / 100"],
-          "hints_hi": ["Kitne normal hain?", "95 / 100"]
+          "hints": [
+            "How many are normal?",
+            "95 / 100"
+          ],
+          "hints_hi": [
+            "Kitne normal hain?",
+            "95 / 100"
+          ]
         },
         {
           "type": "mcq",
           "question": "Same data. Your model gets **96%** accuracy. What's the honest verdict?",
           "question_hi": "Wahi data. Tumhara model **96%** accuracy paata hai. Imaandaar faisla?",
-          "options": ["Only slightly better than the 95% baseline; check recall on fraud", "Excellent, ship it", "Worse than the baseline", "Accuracy is the perfect metric here"],
+          "options": [
+            "Only slightly better than the 95% baseline; check recall on fraud",
+            "Excellent, ship it",
+            "Worse than the baseline",
+            "Accuracy is the perfect metric here"
+          ],
           "answer": 0,
           "explain": "The baseline already gets 95%. With rare fraud, recall (how much fraud is caught) matters more than accuracy.",
           "explain_hi": "Baseline pehle hi 95% paata hai. Rare fraud ke saath recall (kitna fraud pakda) accuracy se zyada maayne rakhta hai.",
           "simpler": "Compare with the dumb model first.",
           "simpler_hi": "Pehle bewakoof model se compare karo.",
-          "hints": ["The baseline is 95%.", "Remember 'When 99% accuracy is useless'."],
-          "hints_hi": ["Baseline 95% hai.", "'Jab 99% accuracy bekaar hai' yaad karo."]
+          "hints": [
+            "The baseline is 95%.",
+            "Remember 'When 99% accuracy is useless'."
+          ],
+          "hints_hi": [
+            "Baseline 95% hai.",
+            "'Jab 99% accuracy bekaar hai' yaad karo."
+          ]
         },
         {
           "type": "arrange",
           "question": "Order the project steps (as comments).",
           "question_hi": "Project steps ko order mein lagao (comments ki tarah).",
-          "lines": ["# decide the question and the metric", "# split off the test set", "# compare models and a baseline on training data", "# evaluate the chosen model once on the test set"],
+          "lines": [
+            "# decide the question and the metric",
+            "# split off the test set",
+            "# compare models and a baseline on training data",
+            "# evaluate the chosen model once on the test set"
+          ],
           "explain": "Question → split → choose on training data → one final test.",
           "explain_hi": "Sawaal → split → training data pe chuno → ek final test.",
           "simpler": "The test set is used last.",
           "simpler_hi": "Test set sabse last mein.",
-          "hints": ["Start by deciding what you want.", "The test set comes last."],
-          "hints_hi": ["Pehle decide karo kya chahiye.", "Test set aakhir mein."]
+          "hints": [
+            "Start by deciding what you want.",
+            "The test set comes last."
+          ],
+          "hints_hi": [
+            "Pehle decide karo kya chahiye.",
+            "Test set aakhir mein."
+          ]
         },
         {
           "type": "mcq",
           "question": "Tom scales the **whole** dataset with StandardScaler and then splits it. What's wrong?",
           "question_hi": "Tom **poore** dataset ko StandardScaler se scale karta hai aur phir split karta hai. Kya galat hai?",
-          "options": ["Data leakage: the test rows influenced the mean and std", "Nothing", "Scaling must come after training", "StandardScaler only works on test data"],
+          "options": [
+            "Data leakage: the test rows influenced the mean and std",
+            "Nothing",
+            "Scaling must come after training",
+            "StandardScaler only works on test data"
+          ],
           "answer": 0,
           "explain": "The scaler learned from test rows too. Split first, then fit the scaler on training data (a pipeline does this for you).",
           "explain_hi": "Scaler ne test rows se bhi seekha. Pehle split, phir scaler training data pe fit (pipeline yeh khud karti hai).",
           "simpler": "The scaler peeked at the test set.",
           "simpler_hi": "Scaler ne test set mein jhaanka.",
-          "hints": ["Card 3.", "Which data did the scaler see?"],
-          "hints_hi": ["Card 3.", "Scaler ne kaunsa data dekha?"]
+          "hints": [
+            "Card 3.",
+            "Which data did the scaler see?"
+          ],
+          "hints_hi": [
+            "Card 3.",
+            "Scaler ne kaunsa data dekha?"
+          ]
         },
         {
           "type": "mcq",
           "question": "A hospital model screens for a disease. Missing a sick person is **very** costly. Which metric should guide the project?",
           "question_hi": "Hospital ka model ek beemari screen karta hai. Beemar insaan miss karna **bahut** mehnga hai. Project ko kaunsa metric guide kare?",
-          "options": ["Recall", "Accuracy", "Training score", "Inertia"],
+          "options": [
+            "Recall",
+            "Accuracy",
+            "Training score",
+            "Inertia"
+          ],
           "answer": 0,
           "explain": "Misses are false negatives, and recall measures how many sick people are caught.",
           "explain_hi": "Miss false negatives hain, aur recall naapta hai kitne beemar log pakde gaye.",
           "simpler": "Don't miss anyone → recall.",
           "simpler_hi": "Kisi ko miss mat karo → recall.",
-          "hints": ["Card 1.", "Misses = false negatives."],
-          "hints_hi": ["Card 1.", "Miss = false negatives."]
+          "hints": [
+            "Card 1.",
+            "Misses = false negatives."
+          ],
+          "hints_hi": [
+            "Card 1.",
+            "Miss = false negatives."
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "☕ Café baseline: fit `DummyRegressor()` (it predicts the training mean) on the sales and store its prediction for any day in `base_pred`, and its MSE on the same days in `base_mse`.",
-        "intro_hi": "☕ Café baseline: sales pe `DummyRegressor()` fit karo (yeh training mean predict karta hai) aur kisi bhi din ki prediction `base_pred` mein, aur usi din ki MSE `base_mse` mein rakho.",
-        "starter": "from sklearn.dummy import DummyRegressor\nfrom sklearn.metrics import mean_squared_error\n\nX = [[10], [15], [20], [25], [30]]\ny = [20, 32, 38, 52, 58]\n",
-        "solution": "from sklearn.dummy import DummyRegressor\nfrom sklearn.metrics import mean_squared_error\n\nX = [[10], [15], [20], [25], [30]]\ny = [20, 32, 38, 52, 58]\nbase = DummyRegressor().fit(X, y)\nbase_pred = base.predict([[22]])[0]\nbase_mse = mean_squared_error(y, base.predict(X))\nprint(base_pred, round(base_mse, 1))",
-        "tests": {
-          "asserts": [
-            { "code": "abs(base_pred - 40) < 1e-9", "msg": "`base_pred` should be the mean sales, 40.", "msg_hi": "`base_pred` mean sales hona chahiye, 40." },
-            { "code": "abs(base_mse - 187.2) < 1e-6", "msg": "`base_mse` should be mean_squared_error(y, base.predict(X)) = 187.2.", "msg_hi": "`base_mse` mean_squared_error(y, base.predict(X)) = 187.2 hona chahiye." }
-          ]
-        },
-        "explain": "The baseline always predicts 40, with an MSE of 187.2. The temperature line from Unit 1 has a far smaller MSE, so it's really learning something.",
-        "explain_hi": "Baseline hamesha 40 predict karta hai, MSE 187.2. Unit 1 ki temperature line ka MSE kahin chhota hai, toh woh sach mein kuch seekh rahi hai.",
-        "simpler": "Fit the dummy, predict, compute MSE.",
-        "simpler_hi": "Dummy fit karo, predict, MSE nikaalo.",
-        "hints": ["base = DummyRegressor().fit(X, y) and base_pred = base.predict([[22]])[0]", "base_mse = mean_squared_error(y, base.predict(X))"],
-        "hints_hi": ["base = DummyRegressor().fit(X, y) aur base_pred = base.predict([[22]])[0]", "base_mse = mean_squared_error(y, base.predict(X))"]
+        "type": "explain",
+        "question": "What is a **baseline**, and why do you need one? Use an example.",
+        "question_hi": "**Baseline** kya hai, aur kyun chahiye? Example do.",
+        "explain": "A score only means something next to a baseline.",
+        "explain_hi": "Score ka matlab sirf baseline ke saath hai.",
+        "simpler": "Beating a coin flip by 1% is not impressive.",
+        "simpler_hi": "Coin flip ko 1% se harana impressive nahi.",
+        "hints": [
+          "What does the laziest model do?",
+          "Think of the emails."
+        ],
+        "hints_hi": [
+          "Sabse lazy model kya karta hai?",
+          "Emails socho."
+        ],
+        "model": "A baseline is a **very simple model**, like \"always predict the most common class\". It shows what score you get **without any learning**. If 90% of the emails are normal, the baseline already gets 90%, so a model with 91% has hardly learned anything.",
+        "model_hi": "Baseline ek **bahut simple model** hai, jaise \"hamesha sabse common class predict karo\". Yeh dikhata hai **bina seekhe** kitna score milta hai. 90% emails normal hain toh baseline ko already 90% milta hai, toh 91% wale model ne kuch khaas nahi seekha.",
+        "checklist": [
+          {
+            "p": "A very simple model (most common class, or the mean)",
+            "p_hi": "Bahut simple model (sabse common class, ya mean)"
+          },
+          {
+            "p": "To compare: a real model must clearly beat it",
+            "p_hi": "Compare karne ke liye: asli model ko use clearly harana chahiye"
+          },
+          {
+            "p": "A fitting example",
+            "p_hi": "Ek sahi example"
+          }
+        ]
       },
       "recap": [
         "Start with the question and the **metric** that matches the costliest mistake.",
@@ -134,6 +198,41 @@
         "Sawaal aur sabse mehngi galti se match karne wale **metric** se shuru karo.",
         "Har model ko **baseline** (`DummyClassifier`, `DummyRegressor`) se compare karo.",
         "Pehle split; seekhne wali har cheez sirf training data use kare (pipelines). Test ek baar, end mein."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "☕ Café baseline: fit `DummyRegressor()` (it predicts the training mean) on the sales and store its prediction for any day in `base_pred`, and its MSE on the same days in `base_mse`.",
+          "intro_hi": "☕ Café baseline: sales pe `DummyRegressor()` fit karo (yeh training mean predict karta hai) aur kisi bhi din ki prediction `base_pred` mein, aur usi din ki MSE `base_mse` mein rakho.",
+          "starter": "from sklearn.dummy import DummyRegressor\nfrom sklearn.metrics import mean_squared_error\n\nX = [[10], [15], [20], [25], [30]]\ny = [20, 32, 38, 52, 58]\n",
+          "solution": "from sklearn.dummy import DummyRegressor\nfrom sklearn.metrics import mean_squared_error\n\nX = [[10], [15], [20], [25], [30]]\ny = [20, 32, 38, 52, 58]\nbase = DummyRegressor().fit(X, y)\nbase_pred = base.predict([[22]])[0]\nbase_mse = mean_squared_error(y, base.predict(X))\nprint(base_pred, round(base_mse, 1))",
+          "tests": {
+            "asserts": [
+              {
+                "code": "abs(base_pred - 40) < 1e-9",
+                "msg": "`base_pred` should be the mean sales, 40.",
+                "msg_hi": "`base_pred` mean sales hona chahiye, 40."
+              },
+              {
+                "code": "abs(base_mse - 187.2) < 1e-6",
+                "msg": "`base_mse` should be mean_squared_error(y, base.predict(X)) = 187.2.",
+                "msg_hi": "`base_mse` mean_squared_error(y, base.predict(X)) = 187.2 hona chahiye."
+              }
+            ]
+          },
+          "explain": "The baseline always predicts 40, with an MSE of 187.2. The temperature line from Unit 1 has a far smaller MSE, so it's really learning something.",
+          "explain_hi": "Baseline hamesha 40 predict karta hai, MSE 187.2. Unit 1 ki temperature line ka MSE kahin chhota hai, toh woh sach mein kuch seekh rahi hai.",
+          "simpler": "Fit the dummy, predict, compute MSE.",
+          "simpler_hi": "Dummy fit karo, predict, MSE nikaalo.",
+          "hints": [
+            "base = DummyRegressor().fit(X, y) and base_pred = base.predict([[22]])[0]",
+            "base_mse = mean_squared_error(y, base.predict(X))"
+          ],
+          "hints_hi": [
+            "base = DummyRegressor().fit(X, y) aur base_pred = base.predict([[22]])[0]",
+            "base_mse = mean_squared_error(y, base.predict(X))"
+          ]
+        }
       ]
     },
     {
@@ -154,7 +253,24 @@
           "title_hi": "k folds, k baariyan",
           "text": "Cut the training data into **k folds** (equal parts). Train on k − 1 folds and validate on the remaining one, k times, so each fold is validation exactly once. Report the **mean** score (and its spread).",
           "text_hi": "Training data ko **k folds** (barabar hisson) mein kaato. k − 1 folds pe train karo aur bache hue pe validate, k baar, taaki har fold theek ek baar validation bane. **Mean** score (aur uska phailaav) batao.",
-          "chart": { "type": "bar", "title": "5-fold scores of one model: mean = 0.80", "labels": ["fold 1", "fold 2", "fold 3", "fold 4", "fold 5"], "values": [0.8, 0.9, 0.7, 0.8, 0.8] }
+          "chart": {
+            "type": "bar",
+            "title": "5-fold scores of one model: mean = 0.80",
+            "labels": [
+              "fold 1",
+              "fold 2",
+              "fold 3",
+              "fold 4",
+              "fold 5"
+            ],
+            "values": [
+              0.8,
+              0.9,
+              0.7,
+              0.8,
+              0.8
+            ]
+          }
         },
         {
           "title": "cross_val_score",
@@ -163,6 +279,31 @@
           "text_hi": "`cross_val_score(model, X, y, cv=5)` saari k trainings karta hai aur k scores deta hai. Scalers pipeline ke andar daalo taaki har fold apne training hisse se scale ho. Asli test set ko isse bahar rakho.",
           "code": "from sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]\ny = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]\nscores = cross_val_score(KNeighborsClassifier(n_neighbors=3), X, y, cv=5)\nprint(len(scores), scores.mean())",
           "output": "5 0.9"
+        },
+        {
+          "table": {
+            "columns": [
+              "model",
+              "fold scores",
+              "mean"
+            ],
+            "rows": [
+              [
+                "A (100 trees)",
+                "0.75, 0.88, 0.80",
+                "0.81"
+              ],
+              [
+                "B (one small tree)",
+                "0.79, 0.81, 0.80",
+                "0.80"
+              ]
+            ]
+          },
+          "title": "Which model is really better?",
+          "title_hi": "Sach mein better model kaunsa hai?",
+          "text": "Model A scores 0.81 and B scores 0.80. Is that real, or luck? Compare **all the fold scores**: if they overlap a lot, the difference may be luck (a **t-test** puts a number on that), and then you take the **simpler** model, a rule called **Occam's razor**.",
+          "text_hi": "Model A ka score 0.81, B ka 0.80. Sach mein better, ya luck? **Saare fold scores** compare karo: bahut overlap ho toh farak luck ho sakta hai (**t-test** iska number deta hai), aur tab **simple** wala model lo, is rule ko **Occam's razor** kehte hain."
         }
       ],
       "practice": [
@@ -176,8 +317,14 @@
           "explain_hi": "4.0 / 5 = 0.8.",
           "simpler": "Add the five, divide by 5.",
           "simpler_hi": "Paancho jodo, 5 se divide.",
-          "hints": ["The sum is 4.0.", "4.0 / 5"],
-          "hints_hi": ["Sum 4.0 hai.", "4.0 / 5"]
+          "hints": [
+            "The sum is 4.0.",
+            "4.0 / 5"
+          ],
+          "hints_hi": [
+            "Sum 4.0 hai.",
+            "4.0 / 5"
+          ]
         },
         {
           "type": "number",
@@ -190,76 +337,237 @@
           "explain_hi": "200 / 5 = har fold mein 40; har round baaki 160 pe train karta hai.",
           "simpler": "Cut 200 into 5 equal parts.",
           "simpler_hi": "200 ko 5 barabar hisson mein kaato.",
-          "hints": ["Equal parts.", "200 / 5"],
-          "hints_hi": ["Barabar hisse.", "200 / 5"]
+          "hints": [
+            "Equal parts.",
+            "200 / 5"
+          ],
+          "hints_hi": [
+            "Barabar hisse.",
+            "200 / 5"
+          ]
         },
         {
           "type": "mcq",
           "question": "In k-fold CV, how often is each example used for **validation**?",
           "question_hi": "k-fold CV mein har example **validation** ke liye kitni baar use hota hai?",
-          "options": ["Exactly once", "k times", "Never", "k − 1 times"],
+          "options": [
+            "Exactly once",
+            "k times",
+            "Never",
+            "k − 1 times"
+          ],
           "answer": 0,
           "explain": "Each fold is the validation fold once; the other k − 1 times the example is used for training.",
           "explain_hi": "Har fold ek baar validation fold banta hai; baaki k − 1 baar example training mein use hota hai.",
           "simpler": "Everyone gets one turn.",
           "simpler_hi": "Sabko ek baari.",
-          "hints": ["Card 1.", "Each fold gets one turn."],
-          "hints_hi": ["Card 1.", "Har fold ki ek baari."]
+          "hints": [
+            "Card 1.",
+            "Each fold gets one turn."
+          ],
+          "hints_hi": [
+            "Card 1.",
+            "Har fold ki ek baari."
+          ]
         },
         {
           "type": "predict",
           "code": "from sklearn.model_selection import cross_val_score\nfrom sklearn.tree import DecisionTreeClassifier\n\nX = [[1], [2], [3], [4], [5], [6], [7], [8]]\ny = [0, 0, 0, 0, 1, 1, 1, 1]\nscores = cross_val_score(DecisionTreeClassifier(random_state=0), X, y, cv=4)\nprint(len(scores))",
-          "options": ["4", "8", "1", "5"],
+          "options": [
+            "4",
+            "8",
+            "1",
+            "5"
+          ],
           "answer": 0,
           "explain": "cv=4 → 4 trainings → 4 scores.",
           "explain_hi": "cv=4 → 4 trainings → 4 scores.",
           "simpler": "One score per fold.",
           "simpler_hi": "Har fold ka ek score.",
-          "hints": ["Look at cv=.", "One score per fold."],
-          "hints_hi": ["cv= dekho.", "Har fold ka ek score."]
+          "hints": [
+            "Look at cv=.",
+            "One score per fold."
+          ],
+          "hints_hi": [
+            "cv= dekho.",
+            "Har fold ka ek score."
+          ]
         },
         {
           "type": "mcq",
           "question": "Model A: CV scores 0.80 ± 0.01. Model B: 0.81 ± 0.12. Which is the safer choice?",
           "question_hi": "Model A: CV scores 0.80 ± 0.01. Model B: 0.81 ± 0.12. Kaunsa zyada safe choice hai?",
-          "options": ["A: almost the same mean, much more stable", "B: higher mean", "They're identical", "Neither can be judged"],
+          "options": [
+            "A: almost the same mean, much more stable",
+            "B: higher mean",
+            "They're identical",
+            "Neither can be judged"
+          ],
           "answer": 0,
           "explain": "The means differ by only 0.01, but B jumps around a lot between folds. A is more reliable.",
           "explain_hi": "Means mein sirf 0.01 ka farak hai, par B folds ke beech bahut uchhalta hai. A zyada bharosemand hai.",
           "simpler": "Steady beats lucky.",
           "simpler_hi": "Steady, lucky se behtar.",
-          "hints": ["± is the spread.", "A tiny gain with a huge spread isn't convincing."],
-          "hints_hi": ["± phailaav hai.", "Bade phailaav ke saath chhota fayda convincing nahi."]
+          "hints": [
+            "± is the spread.",
+            "A tiny gain with a huge spread isn't convincing."
+          ],
+          "hints_hi": [
+            "± phailaav hai.",
+            "Bade phailaav ke saath chhota fayda convincing nahi."
+          ]
+        },
+        {
+          "type": "mcq",
+          "question": "A huge model and a tiny model get **almost the same** CV scores. Which one do you choose?",
+          "question_hi": "Ek bade aur ek chhote model ke CV scores **lagbhag same** hain. Kaunsa chunoge?",
+          "options": [
+            "The tiny one (Occam's razor)",
+            "The huge one, bigger is better",
+            "Neither",
+            "Both, and add the scores"
+          ],
+          "answer": 0,
+          "explain": "If they are equally good, the simpler model is easier to explain and less likely to overfit.",
+          "explain_hi": "Dono barabar achhe hain toh simple model samjhana easy hai aur kam overfit karta hai.",
+          "simpler": "Same result? Take the easy one.",
+          "simpler_hi": "Same result? Easy wala lo.",
+          "hints": [
+            "Which one is easier to explain?",
+            "Occam's razor: simple wins a tie."
+          ],
+          "hints_hi": [
+            "Kaunsa samjhana easy hai?",
+            "Occam's razor: tie mein simple jeetta hai."
+          ]
+        },
+        {
+          "type": "steps",
+          "question": "You have only **60** examples and use **6-fold** cross-validation.",
+          "question_hi": "Sirf **60** examples hain aur **6-fold** cross-validation use karte ho.",
+          "explain": "Every example is used for validation once and for training 5 times.",
+          "explain_hi": "Har example ek baar validation aur 5 baar training mein.",
+          "simpler": "Six rounds, each time another group sits out.",
+          "simpler_hi": "Chhe rounds, har baar ek group bahar.",
+          "hints": [
+            "Divide the data by the number of folds.",
+            "One fold waits, the rest trains."
+          ],
+          "hints_hi": [
+            "Data ko folds se divide karo.",
+            "Ek fold wait karta hai, baaki train."
+          ],
+          "steps": [
+            {
+              "ask": "How many examples are in each fold?",
+              "ask_hi": "Har fold mein kitne examples hain?",
+              "answer": 10,
+              "calc": "print(60/6)",
+              "hint": "60 / 6",
+              "hint_hi": "60 / 6",
+              "why": "60 / 6 = 10",
+              "why_hi": "60 / 6 = 10"
+            },
+            {
+              "ask": "How many do you **train** on each time?",
+              "ask_hi": "Har baar kitne pe **train** karte ho?",
+              "answer": 50,
+              "calc": "print(60-10)",
+              "hint": "All folds except one",
+              "hint_hi": "Ek chhod ke saare folds",
+              "why": "60 − 10 = 50",
+              "why_hi": "60 − 10 = 50"
+            },
+            {
+              "ask": "How many models do you train in total?",
+              "ask_hi": "Total kitne models train hote hain?",
+              "answer": 6,
+              "calc": "print(6)",
+              "hint": "One for each fold",
+              "hint_hi": "Har fold ke liye ek",
+              "why": "One per fold = 6",
+              "why_hi": "Har fold ka ek = 6"
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "🔁 Compare kNN with **k = 1** and **k = 5** using 5-fold CV on the study data. Store the **mean** scores in `mean1` and `mean5`.",
-        "intro_hi": "🔁 Study data pe 5-fold CV se kNN **k = 1** aur **k = 5** compare karo. **Mean** scores `mean1` aur `mean5` mein rakho.",
-        "starter": "from sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h] for h in range(1, 21)]\ny = [0] * 10 + [1] * 10\ny[2] = 1\ny[16] = 0\n",
-        "solution": "from sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h] for h in range(1, 21)]\ny = [0] * 10 + [1] * 10\ny[2] = 1\ny[16] = 0\nmean1 = cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()\nmean5 = cross_val_score(KNeighborsClassifier(n_neighbors=5), X, y, cv=5).mean()\nprint(mean1, mean5)",
-        "tests": {
-          "asserts": [
-            { "code": "abs(mean1 - cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()) < 1e-9", "msg": "`mean1` should be the mean 5-fold score for k = 1.", "msg_hi": "`mean1` k = 1 ka mean 5-fold score hona chahiye." },
-            { "code": "abs(mean5 - cross_val_score(KNeighborsClassifier(n_neighbors=5), X, y, cv=5).mean()) < 1e-9", "msg": "`mean5` should be the mean 5-fold score for k = 5.", "msg_hi": "`mean5` k = 5 ka mean 5-fold score hona chahiye." }
-          ]
-        },
-        "explain": "Two noisy labels fool k = 1 more often. Comparing CV means is a fair way to choose k.",
-        "explain_hi": "Do noisy labels k = 1 ko zyada baar bewakoof banaate hain. CV means compare karna k chunne ka imaandaar tareeka hai.",
-        "simpler": "Two cross_val_score calls, each with .mean().",
-        "simpler_hi": "Do cross_val_score calls, har ek pe .mean().",
-        "hints": ["mean1 = cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()", "Same for n_neighbors=5."],
-        "hints_hi": ["mean1 = cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()", "n_neighbors=5 ke liye bhi wahi."]
+        "type": "explain",
+        "question": "You have a **small** dataset. Why is k-fold cross-validation better than **one** train/validation split?",
+        "question_hi": "Tumhara dataset **chhota** hai. k-fold cross-validation **ek** train/validation split se better kyun hai?",
+        "explain": "Little data → k-fold, with a fairly large k.",
+        "explain_hi": "Kam data → k-fold, thoda bada k.",
+        "simpler": "One quiz can be luck; the average of ten says more.",
+        "simpler_hi": "Ek quiz luck ho sakta hai; das ka average zyada batata hai.",
+        "hints": [
+          "What if the validation set is very easy by chance?",
+          "How often is each example used?"
+        ],
+        "hints_hi": [
+          "Agar validation set by chance bahut easy ho?",
+          "Har example kitni baar use hota hai?"
+        ],
+        "model": "With one split on little data, the score depends a lot on **which examples** happen to be in the validation set: it can be luck. In k-fold CV **every example is used for validation once** and also for training. The **average of k scores** is more reliable, and you waste no data.",
+        "model_hi": "Kam data pe ek split ka score bahut depend karta hai ki validation mein **kaunse examples** aaye: luck ho sakta hai. k-fold CV mein **har example ek baar validation** mein aur training mein bhi aata hai. **k scores ka average** zyada reliable hai, aur data waste nahi hota.",
+        "checklist": [
+          {
+            "p": "One split can be lucky or unlucky",
+            "p_hi": "Ek split lucky ya unlucky ho sakta hai"
+          },
+          {
+            "p": "Every example is used for both training and validation",
+            "p_hi": "Har example training aur validation dono mein aata hai"
+          },
+          {
+            "p": "The average of k scores is more reliable",
+            "p_hi": "k scores ka average zyada reliable hai"
+          }
+        ]
       },
       "recap": [
         "**k-fold CV**: k parts, each is validation once, average the k scores.",
         "`cross_val_score(model, X, y, cv=k)` returns k scores; report mean (and spread).",
-        "Use CV on training data to choose; keep the test set for the end."
+        "Scores almost the same? Take the **simpler** model (Occam's razor). Keep the test set for the end."
       ],
       "recap_hi": [
         "**k-fold CV**: k hisse, har ek ek baar validation, k scores ka average.",
         "`cross_val_score(model, X, y, cv=k)` k scores deta hai; mean (aur phailaav) batao.",
-        "Chunne ke liye training data pe CV; test set end ke liye rakho."
+        "Scores lagbhag same? **Simple** model lo (Occam's razor). Test set end ke liye rakho."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "🔁 Compare kNN with **k = 1** and **k = 5** using 5-fold CV on the study data. Store the **mean** scores in `mean1` and `mean5`.",
+          "intro_hi": "🔁 Study data pe 5-fold CV se kNN **k = 1** aur **k = 5** compare karo. **Mean** scores `mean1` aur `mean5` mein rakho.",
+          "starter": "from sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h] for h in range(1, 21)]\ny = [0] * 10 + [1] * 10\ny[2] = 1\ny[16] = 0\n",
+          "solution": "from sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h] for h in range(1, 21)]\ny = [0] * 10 + [1] * 10\ny[2] = 1\ny[16] = 0\nmean1 = cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()\nmean5 = cross_val_score(KNeighborsClassifier(n_neighbors=5), X, y, cv=5).mean()\nprint(mean1, mean5)",
+          "tests": {
+            "asserts": [
+              {
+                "code": "abs(mean1 - cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()) < 1e-9",
+                "msg": "`mean1` should be the mean 5-fold score for k = 1.",
+                "msg_hi": "`mean1` k = 1 ka mean 5-fold score hona chahiye."
+              },
+              {
+                "code": "abs(mean5 - cross_val_score(KNeighborsClassifier(n_neighbors=5), X, y, cv=5).mean()) < 1e-9",
+                "msg": "`mean5` should be the mean 5-fold score for k = 5.",
+                "msg_hi": "`mean5` k = 5 ka mean 5-fold score hona chahiye."
+              }
+            ]
+          },
+          "explain": "Two noisy labels fool k = 1 more often. Comparing CV means is a fair way to choose k.",
+          "explain_hi": "Do noisy labels k = 1 ko zyada baar bewakoof banaate hain. CV means compare karna k chunne ka imaandaar tareeka hai.",
+          "simpler": "Two cross_val_score calls, each with .mean().",
+          "simpler_hi": "Do cross_val_score calls, har ek pe .mean().",
+          "hints": [
+            "mean1 = cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()",
+            "Same for n_neighbors=5."
+          ],
+          "hints_hi": [
+            "mean1 = cross_val_score(KNeighborsClassifier(n_neighbors=1), X, y, cv=5).mean()",
+            "n_neighbors=5 ke liye bhi wahi."
+          ]
+        }
       ]
     },
     {
@@ -309,8 +617,14 @@
           "explain_hi": "12 combinations × 5 folds = 60 trainings.",
           "simpler": "Combinations times folds.",
           "simpler_hi": "Combinations guna folds.",
-          "hints": ["3 × 4 = 12 combinations.", "12 × 5"],
-          "hints_hi": ["3 × 4 = 12 combinations.", "12 × 5"]
+          "hints": [
+            "3 × 4 = 12 combinations.",
+            "12 × 5"
+          ],
+          "hints_hi": [
+            "3 × 4 = 12 combinations.",
+            "12 × 5"
+          ]
         },
         {
           "type": "number",
@@ -323,74 +637,180 @@
           "explain_hi": "10 random combinations × 3 folds = 30, poora grid kitna bhi bada ho.",
           "simpler": "n_iter times folds.",
           "simpler_hi": "n_iter guna folds.",
-          "hints": ["It only tries n_iter combinations.", "10 × 3"],
-          "hints_hi": ["Sirf n_iter combinations try karta hai.", "10 × 3"]
+          "hints": [
+            "It only tries n_iter combinations.",
+            "10 × 3"
+          ],
+          "hints_hi": [
+            "Sirf n_iter combinations try karta hai.",
+            "10 × 3"
+          ]
         },
         {
           "type": "match",
           "question": "Match each attribute with its meaning.",
           "question_hi": "Har attribute ko uske matlab se milao.",
           "pairs": [
-            ["best_params_", "the winning settings"],
-            ["best_score_", "the winner's mean CV score"],
-            ["param_grid", "the settings to try"],
-            ["n_iter", "how many random combinations"]
+            [
+              "best_params_",
+              "the winning settings"
+            ],
+            [
+              "best_score_",
+              "the winner's mean CV score"
+            ],
+            [
+              "param_grid",
+              "the settings to try"
+            ],
+            [
+              "n_iter",
+              "how many random combinations"
+            ]
           ],
           "explain": "param_grid goes in, best_params_ and best_score_ come out; n_iter belongs to random search.",
           "explain_hi": "param_grid andar jaata hai, best_params_ aur best_score_ bahar aate hain; n_iter random search ka hai.",
           "simpler": "\"best\" things are results.",
           "simpler_hi": "\"best\" wali cheezein results hain.",
-          "hints": ["The grid is the input.", "n_iter is for random search."],
-          "hints_hi": ["Grid input hai.", "n_iter random search ke liye."]
+          "hints": [
+            "The grid is the input.",
+            "n_iter is for random search."
+          ],
+          "hints_hi": [
+            "Grid input hai.",
+            "n_iter random search ke liye."
+          ]
         },
         {
           "type": "fill",
           "question": "Tune `n_neighbors` inside a pipeline.",
           "question_hi": "Pipeline ke andar `n_neighbors` tune karo.",
           "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.model_selection import GridSearchCV\nX = [[1], [2], [3], [4], [5], [6], [7], [8], [9]]\ny = [0, 0, 0, 0, 1, 1, 1, 1, 1]\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier())\ngrid = GridSearchCV(pipe, {'___': [1, 3]}, cv=3).fit(X, y)\nprint(len(grid.cv_results_['params']))",
-          "options": ["kneighborsclassifier__n_neighbors", "n_neighbors", "knn.n_neighbors", "pipeline__k"],
-          "answers": ["kneighborsclassifier__n_neighbors"],
+          "options": [
+            "kneighborsclassifier__n_neighbors",
+            "n_neighbors",
+            "knn.n_neighbors",
+            "pipeline__k"
+          ],
+          "answers": [
+            "kneighborsclassifier__n_neighbors"
+          ],
           "output": "2",
           "explain": "Pipeline settings are named step__setting; make_pipeline names the step after the class in lowercase.",
           "explain_hi": "Pipeline settings ka naam step__setting hota hai; make_pipeline step ka naam class ke lowercase naam pe rakhta hai.",
           "simpler": "Step name, two underscores, setting.",
           "simpler_hi": "Step ka naam, do underscores, setting.",
-          "hints": ["Card 3.", "Two underscores between the parts."],
-          "hints_hi": ["Card 3.", "Hisson ke beech do underscores."]
+          "hints": [
+            "Card 3.",
+            "Two underscores between the parts."
+          ],
+          "hints_hi": [
+            "Card 3.",
+            "Hisson ke beech do underscores."
+          ]
         },
         {
           "type": "mcq",
           "question": "Your grid has **10 000** combinations and each training takes a minute. What's a sensible move?",
           "question_hi": "Tumhare grid mein **10 000** combinations hain aur har training ek minute leti hai. Samajhdaar kadam?",
-          "options": ["Use RandomizedSearchCV with a reasonable n_iter", "Run the full grid on the test set", "Pick settings by training score", "Give up on tuning"],
+          "options": [
+            "Use RandomizedSearchCV with a reasonable n_iter",
+            "Run the full grid on the test set",
+            "Pick settings by training score",
+            "Give up on tuning"
+          ],
           "answer": 0,
           "explain": "Random search covers a big space with far fewer trainings and often finds nearly-as-good settings.",
           "explain_hi": "Random search bahut kam trainings mein bada space cover karta hai aur aksar lagbhag utni achhi settings dhoondh leta hai.",
           "simpler": "Sample instead of trying everything.",
           "simpler_hi": "Sab try karne ki jagah sample karo.",
-          "hints": ["Card 3.", "Fewer combinations."],
-          "hints_hi": ["Card 3.", "Kam combinations."]
+          "hints": [
+            "Card 3.",
+            "Fewer combinations."
+          ],
+          "hints_hi": [
+            "Card 3.",
+            "Kam combinations."
+          ]
+        },
+        {
+          "type": "explain",
+          "question": "When would you choose **random search** instead of **grid search**?",
+          "question_hi": "**Grid search** ki jagah **random search** kab chunoge?",
+          "explain": "Small grid → grid search. Huge grid → random search.",
+          "explain_hi": "Chhota grid → grid search. Bada grid → random search.",
+          "simpler": "Tasting every dish, or a few random ones.",
+          "simpler_hi": "Har dish taste karo, ya kuch random.",
+          "hints": [
+            "How long does 10 000 combinations take?",
+            "Do you need to try them all?"
+          ],
+          "hints_hi": [
+            "10 000 combinations mein kitna time?",
+            "Kya sab try karna zaroori hai?"
+          ],
+          "model": "When there are **many combinations**, because grid search tries them **all** and that takes very long. Random search tries only a fixed number of random combinations, so it is **much faster** and often finds a setting that is nearly as good.",
+          "model_hi": "Jab **bahut saare combinations** hon, kyunki grid search **saare** try karta hai aur bahut time lagta hai. Random search sirf fixed number ke random combinations try karta hai, toh **bahut fast** hai aur aksar lagbhag utni hi achhi setting mil jaati hai.",
+          "checklist": [
+            {
+              "p": "Grid search tries every combination",
+              "p_hi": "Grid search har combination try karta hai"
+            },
+            {
+              "p": "Random search tries only some, so it is faster with many settings",
+              "p_hi": "Random search sirf kuch try karta hai, toh zyada settings mein fast"
+            }
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "🎯 Tune kNN on the training data: `GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5)`. Fit it on `X_train, y_train`, store the winning k in `best_k` and the **test** score of the search in `test_score`.",
-        "intro_hi": "🎯 Training data pe kNN tune karo: `GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5)`. Ise `X_train, y_train` pe fit karo, winning k `best_k` mein aur search ka **test** score `test_score` mein rakho.",
-        "starter": "from sklearn.model_selection import GridSearchCV, train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h, s] for h in range(1, 9) for s in (5, 6, 7, 8)]\ny = [1 if h + s / 2 >= 7 else 0 for h in range(1, 9) for s in (5, 6, 7, 8)]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n",
-        "solution": "from sklearn.model_selection import GridSearchCV, train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h, s] for h in range(1, 9) for s in (5, 6, 7, 8)]\ny = [1 if h + s / 2 >= 7 else 0 for h in range(1, 9) for s in (5, 6, 7, 8)]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\ngrid = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5)\ngrid.fit(X_train, y_train)\nbest_k = grid.best_params_['n_neighbors']\ntest_score = grid.score(X_test, y_test)\nprint(best_k, test_score)",
-        "tests": {
-          "asserts": [
-            { "code": "best_k == grid.best_params_['n_neighbors'] and best_k in [1, 3, 5, 7]", "msg": "`best_k` should be grid.best_params_['n_neighbors'].", "msg_hi": "`best_k` grid.best_params_['n_neighbors'] hona chahiye." },
-            { "code": "abs(test_score - grid.score(X_test, y_test)) < 1e-9", "msg": "`test_score` should be grid.score(X_test, y_test).", "msg_hi": "`test_score` grid.score(X_test, y_test) hona chahiye." }
-          ],
-          "mustContain": [{ "text": "fit(X_train, y_train)", "msg": "Search on the training data only.", "msg_hi": "Sirf training data pe search karo." }]
-        },
-        "explain": "The search picks k by CV on training data only; the test set is used once at the end for an honest score.",
-        "explain_hi": "Search sirf training data pe CV se k chunta hai; test set end mein ek baar imaandaar score ke liye use hota hai.",
-        "simpler": "Build grid → fit(train) → best_params_ → score(test).",
-        "simpler_hi": "Grid banao → fit(train) → best_params_ → score(test).",
-        "hints": ["grid = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5) then grid.fit(X_train, y_train)", "best_k = grid.best_params_['n_neighbors'] and test_score = grid.score(X_test, y_test)"],
-        "hints_hi": ["grid = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5) phir grid.fit(X_train, y_train)", "best_k = grid.best_params_['n_neighbors'] aur test_score = grid.score(X_test, y_test)"]
+        "type": "steps",
+        "question": "A grid: **3** values of C and **2** kernels, with **5-fold** CV.",
+        "question_hi": "Grid: C ki **3** values aur **2** kernels, **5-fold** CV ke saath.",
+        "explain": "Multiply everything: values × values × folds.",
+        "explain_hi": "Sab multiply karo: values × values × folds.",
+        "simpler": "Outfits: shirts × trousers × shoes.",
+        "simpler_hi": "Outfits: shirts × trousers × shoes.",
+        "hints": [
+          "Combinations first.",
+          "Then times the folds."
+        ],
+        "hints_hi": [
+          "Pehle combinations.",
+          "Phir × folds."
+        ],
+        "steps": [
+          {
+            "ask": "How many **combinations** are there?",
+            "ask_hi": "Kitne **combinations** hain?",
+            "answer": 6,
+            "calc": "print(3*2)",
+            "hint": "3 × 2",
+            "hint_hi": "3 × 2",
+            "why": "3 × 2 = 6",
+            "why_hi": "3 × 2 = 6"
+          },
+          {
+            "ask": "How many **trainings** in total?",
+            "ask_hi": "Total kitni **trainings**?",
+            "answer": 30,
+            "calc": "print(3*2*5)",
+            "hint": "Every combination is trained once per fold.",
+            "hint_hi": "Har combination har fold pe ek baar train hota hai.",
+            "why": "6 × 5 = 30",
+            "why_hi": "6 × 5 = 30"
+          },
+          {
+            "ask": "You add a third setting with **4** values. How many trainings now?",
+            "ask_hi": "Teesri setting **4** values ke saath jodo. Ab kitni trainings?",
+            "answer": 120,
+            "calc": "print(3*2*4*5)",
+            "hint": "30 × 4",
+            "hint_hi": "30 × 4",
+            "why": "30 × 4 = 120: grids grow fast!",
+            "why_hi": "30 × 4 = 120: grids jaldi badhte hain!"
+          }
+        ]
       },
       "recap": [
         "**GridSearchCV** tries every combination in **param_grid** with CV; read `best_params_` and `best_score_`.",
@@ -401,6 +821,48 @@
         "**GridSearchCV** **param_grid** ka har combination CV se try karta hai; `best_params_` aur `best_score_` padho.",
         "Trainings = combinations × folds. **RandomizedSearchCV** sirf `n_iter` combinations try karta hai.",
         "Pipeline settings: `step__setting`. Training data pe search; winner ko ek baar test."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "🎯 Tune kNN on the training data: `GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5)`. Fit it on `X_train, y_train`, store the winning k in `best_k` and the **test** score of the search in `test_score`.",
+          "intro_hi": "🎯 Training data pe kNN tune karo: `GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5)`. Ise `X_train, y_train` pe fit karo, winning k `best_k` mein aur search ka **test** score `test_score` mein rakho.",
+          "starter": "from sklearn.model_selection import GridSearchCV, train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h, s] for h in range(1, 9) for s in (5, 6, 7, 8)]\ny = [1 if h + s / 2 >= 7 else 0 for h in range(1, 9) for s in (5, 6, 7, 8)]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\n",
+          "solution": "from sklearn.model_selection import GridSearchCV, train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX = [[h, s] for h in range(1, 9) for s in (5, 6, 7, 8)]\ny = [1 if h + s / 2 >= 7 else 0 for h in range(1, 9) for s in (5, 6, 7, 8)]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)\ngrid = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5)\ngrid.fit(X_train, y_train)\nbest_k = grid.best_params_['n_neighbors']\ntest_score = grid.score(X_test, y_test)\nprint(best_k, test_score)",
+          "tests": {
+            "asserts": [
+              {
+                "code": "best_k == grid.best_params_['n_neighbors'] and best_k in [1, 3, 5, 7]",
+                "msg": "`best_k` should be grid.best_params_['n_neighbors'].",
+                "msg_hi": "`best_k` grid.best_params_['n_neighbors'] hona chahiye."
+              },
+              {
+                "code": "abs(test_score - grid.score(X_test, y_test)) < 1e-9",
+                "msg": "`test_score` should be grid.score(X_test, y_test).",
+                "msg_hi": "`test_score` grid.score(X_test, y_test) hona chahiye."
+              }
+            ],
+            "mustContain": [
+              {
+                "text": "fit(X_train, y_train)",
+                "msg": "Search on the training data only.",
+                "msg_hi": "Sirf training data pe search karo."
+              }
+            ]
+          },
+          "explain": "The search picks k by CV on training data only; the test set is used once at the end for an honest score.",
+          "explain_hi": "Search sirf training data pe CV se k chunta hai; test set end mein ek baar imaandaar score ke liye use hota hai.",
+          "simpler": "Build grid → fit(train) → best_params_ → score(test).",
+          "simpler_hi": "Grid banao → fit(train) → best_params_ → score(test).",
+          "hints": [
+            "grid = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5) then grid.fit(X_train, y_train)",
+            "best_k = grid.best_params_['n_neighbors'] and test_score = grid.score(X_test, y_test)"
+          ],
+          "hints_hi": [
+            "grid = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 3, 5, 7]}, cv=5) phir grid.fit(X_train, y_train)",
+            "best_k = grid.best_params_['n_neighbors'] aur test_score = grid.score(X_test, y_test)"
+          ]
+        }
       ]
     },
     {
@@ -433,8 +895,8 @@
         {
           "title": "Ensembles",
           "title_hi": "Ensembles",
-          "text": "An **ensemble** combines many models. A **random forest** trains many trees, each on a random sample of the data and features, and lets them vote: less overfitting than one tree. **Boosting** trains trees one after another, each fixing the previous ones' mistakes.",
-          "text_hi": "**Ensemble** kai models ko jodta hai. **Random forest** kai trees train karta hai, har ek data aur features ke random sample pe, aur unhe vote karne deta hai: ek tree se kam overfitting. **Boosting** trees ek ke baad ek train karta hai, har ek pichhlon ki galtiyan theek karta hai.",
+          "text": "An **ensemble** combines many models. A **random forest** trains many trees on random samples of the rows, with a few random features at each split, and lets them vote: less overfitting than one tree. **Boosting** trains trees one after another, each fixing the previous ones' mistakes.",
+          "text_hi": "**Ensemble** kai models ko jodta hai. **Random forest** rows ke random samples pe kai trees train karta hai, har split pe kuch random features ke saath, aur vote karvata hai: ek tree se kam overfitting. **Boosting** trees ek ke baad ek train karta hai, har ek pichhle ki galtiyan theek karta hai.",
           "code": "from sklearn.ensemble import RandomForestClassifier\n\nX = [[1, 5], [2, 6], [3, 5], [6, 7], [7, 8], [8, 6]]\ny = [0, 0, 0, 1, 1, 1]\nforest = RandomForestClassifier(n_estimators=50, random_state=0).fit(X, y)\nprint(len(forest.estimators_), forest.predict([[7, 7]])[0])",
           "output": "50 1"
         }
@@ -451,8 +913,14 @@
           "explain_hi": "9 + 16 = 25, aur 0.1 × 25 = 2.5.",
           "simpler": "Square, add, times λ.",
           "simpler_hi": "Square, jodo, λ se guna.",
-          "hints": ["3² + 4² = 25", "0.1 × 25"],
-          "hints_hi": ["3² + 4² = 25", "0.1 × 25"]
+          "hints": [
+            "3² + 4² = 25",
+            "0.1 × 25"
+          ],
+          "hints_hi": [
+            "3² + 4² = 25",
+            "0.1 × 25"
+          ]
         },
         {
           "type": "number",
@@ -465,71 +933,131 @@
           "explain_hi": "|3| + |−4| = 7, aur 0.1 × 7 = 0.7.",
           "simpler": "Drop the minus signs, add, times λ.",
           "simpler_hi": "Minus sign hatao, jodo, λ se guna.",
-          "hints": ["|−4| = 4", "0.1 × 7"],
-          "hints_hi": ["|−4| = 4", "0.1 × 7"]
+          "hints": [
+            "|−4| = 4",
+            "0.1 × 7"
+          ],
+          "hints_hi": [
+            "|−4| = 4",
+            "0.1 × 7"
+          ]
         },
         {
           "type": "match",
           "question": "Match each technique with what it does.",
           "question_hi": "Har technique ko uske kaam se milao.",
           "pairs": [
-            ["Ridge", "shrinks all weights"],
-            ["Lasso", "can set weights to exactly 0"],
-            ["kernel SVM", "curved boundaries"],
-            ["random forest", "many trees vote"]
+            [
+              "Ridge",
+              "shrinks all weights"
+            ],
+            [
+              "Lasso",
+              "can set weights to exactly 0"
+            ],
+            [
+              "kernel SVM",
+              "curved boundaries"
+            ],
+            [
+              "random forest",
+              "many trees vote"
+            ]
           ],
           "explain": "Ridge (Σw²) shrinks, Lasso (Σ|w|) zeroes out, kernels curve, forests vote.",
           "explain_hi": "Ridge (Σw²) chhota karta hai, Lasso (Σ|w|) zero karta hai, kernels mod-te hain, forests vote karte hain.",
           "simpler": "Lasso = lasso-rope that pulls weights to 0.",
           "simpler_hi": "Lasso = rassi jo weights ko 0 tak kheenchti hai.",
-          "hints": ["Only one of them makes exact zeros.", "Forests are made of trees."],
-          "hints_hi": ["Sirf ek exact zero banata hai.", "Forests trees se bante hain."]
+          "hints": [
+            "Only one of them makes exact zeros.",
+            "Forests are made of trees."
+          ],
+          "hints_hi": [
+            "Sirf ek exact zero banata hai.",
+            "Forests trees se bante hain."
+          ]
         },
         {
           "type": "mcq",
           "question": "Class A sits in a small circle; class B forms a ring around it. Which model can separate them?",
           "question_hi": "Class A ek chhote circle mein hai; class B uske chaaron taraf ring banati hai. Kaunsa model unhe alag kar sakta hai?",
-          "options": ["SVC(kernel='rbf')", "SVC(kernel='linear')", "LinearRegression", "Lasso"],
+          "options": [
+            "SVC(kernel='rbf')",
+            "SVC(kernel='linear')",
+            "LinearRegression",
+            "Lasso"
+          ],
           "answer": 0,
           "explain": "A straight line can't cut a ring from its centre. An RBF kernel lets the boundary curve around the circle.",
           "explain_hi": "Seedhi line ring ko uske centre se alag nahi kar sakti. RBF kernel boundary ko circle ke chaaron taraf modne deta hai.",
           "simpler": "Curved problem → curved boundary.",
           "simpler_hi": "Curved problem → curved boundary.",
-          "hints": ["Can a straight line do it?", "Card 2."],
-          "hints_hi": ["Kya seedhi line kar sakti hai?", "Card 2."]
+          "hints": [
+            "Can a straight line do it?",
+            "Card 2."
+          ],
+          "hints_hi": [
+            "Kya seedhi line kar sakti hai?",
+            "Card 2."
+          ]
         },
         {
           "type": "mcq",
           "question": "Why does a random forest usually overfit **less** than one deep tree?",
           "question_hi": "Random forest aksar ek gehre tree se **kam** overfit kyun karta hai?",
-          "options": ["Each tree sees different random data; their mistakes average out in the vote", "Its trees are always shallow", "It uses no data", "It only has one tree"],
+          "options": [
+            "Each tree sees different random data; their mistakes average out in the vote",
+            "Its trees are always shallow",
+            "It uses no data",
+            "It only has one tree"
+          ],
           "answer": 0,
           "explain": "Different trees make different mistakes, and voting cancels many of them: lower variance.",
           "explain_hi": "Alag trees alag galtiyan karte hain, aur voting kai galtiyan cancel kar deta hai: kam variance.",
           "simpler": "A crowd guesses better than one person.",
           "simpler_hi": "Bheed ek insaan se behtar guess karti hai.",
-          "hints": ["Card 3.", "Think of a vote."],
-          "hints_hi": ["Card 3.", "Vote socho."]
+          "hints": [
+            "Card 3.",
+            "Think of a vote."
+          ],
+          "hints_hi": [
+            "Card 3.",
+            "Vote socho."
+          ]
         }
       ],
       "apply": {
-        "type": "code",
-        "intro": "⭕ Ring data: class 0 near the centre, class 1 around it. Fit `linear = SVC(kernel='linear')` and `curvy = SVC(kernel='rbf')` on all of X, y and store their **training** accuracies in `lin_acc` and `rbf_acc` (here we just compare how well each can fit the shape).",
-        "intro_hi": "⭕ Ring data: class 0 centre ke paas, class 1 uske chaaron taraf. Poore X, y pe `linear = SVC(kernel='linear')` aur `curvy = SVC(kernel='rbf')` fit karo aur unki **training** accuracies `lin_acc` aur `rbf_acc` mein rakho (yahan bas dekh rahe hain kaun shape fit kar sakta hai).",
-        "starter": "from sklearn.svm import SVC\n\nX = [[0, 0], [0.5, 0.5], [-0.5, 0.5], [0.5, -0.5], [-0.5, -0.5], [0, 0.6], [3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, 2], [2, -2], [-2, -2]]\ny = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]\n",
-        "solution": "from sklearn.svm import SVC\n\nX = [[0, 0], [0.5, 0.5], [-0.5, 0.5], [0.5, -0.5], [-0.5, -0.5], [0, 0.6], [3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, 2], [2, -2], [-2, -2]]\ny = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]\nlinear = SVC(kernel='linear').fit(X, y)\ncurvy = SVC(kernel='rbf').fit(X, y)\nlin_acc = linear.score(X, y)\nrbf_acc = curvy.score(X, y)\nprint(round(lin_acc, 2), rbf_acc)",
-        "tests": {
-          "asserts": [
-            { "code": "rbf_acc == 1.0", "msg": "The rbf SVM should fit the ring perfectly (rbf_acc = 1.0).", "msg_hi": "rbf SVM ko ring perfectly fit karni chahiye (rbf_acc = 1.0)." },
-            { "code": "lin_acc < 1.0 and abs(lin_acc - linear.score(X, y)) < 1e-9", "msg": "`lin_acc` should be linear.score(X, y), which is below 1.", "msg_hi": "`lin_acc` linear.score(X, y) hona chahiye, jo 1 se kam hai." }
-          ]
-        },
-        "explain": "No straight line separates a ring from its centre, so the linear SVM can't reach 100%; the RBF kernel curves around it.",
-        "explain_hi": "Koi seedhi line ring ko uske centre se alag nahi karti, toh linear SVM 100% tak nahi pahunchta; RBF kernel uske chaaron taraf mudta hai.",
-        "simpler": "Two SVMs, two scores.",
-        "simpler_hi": "Do SVMs, do scores.",
-        "hints": ["linear = SVC(kernel='linear').fit(X, y) and curvy = SVC(kernel='rbf').fit(X, y)", "lin_acc = linear.score(X, y) and rbf_acc = curvy.score(X, y)"],
-        "hints_hi": ["linear = SVC(kernel='linear').fit(X, y) aur curvy = SVC(kernel='rbf').fit(X, y)", "lin_acc = linear.score(X, y) aur rbf_acc = curvy.score(X, y)"]
+        "type": "explain",
+        "question": "Choose the tool: (1) a linear model with **far too big weights**, (2) two classes shaped like a **ring around a dot**. What do you use for each, and why?",
+        "question_hi": "Tool chuno: (1) linear model jiske **weights bahut bade** hain, (2) do classes **dot ke around ring** jaisi. Dono ke liye kya use karoge, aur kyun?",
+        "explain": "Big weights → penalty. Curved groups → kernel.",
+        "explain_hi": "Bade weights → penalty. Curved groups → kernel.",
+        "simpler": "Calm it down, or let it bend.",
+        "simpler_hi": "Shaant karo, ya mudne do.",
+        "hints": [
+          "Card 1 for the first, card 2 for the second.",
+          "Can one straight line cut out a circle?"
+        ],
+        "hints_hi": [
+          "Pehle ke liye card 1, doosre ke liye card 2.",
+          "Kya ek seedhi line circle ko alag kar sakti hai?"
+        ],
+        "model": "(1) **Ridge** (or Lasso): the penalty λ makes the weights smaller, so the model overfits less. (2) A **kernel SVM**, for example with the rbf kernel: a straight line can't split a ring from its centre, but a kernel lets the boundary **curve**.",
+        "model_hi": "(1) **Ridge** (ya Lasso): penalty λ weights ko chhota karti hai, toh kam overfitting. (2) **Kernel SVM**, jaise rbf kernel: seedhi line ring ko centre se alag nahi kar sakti, par kernel se boundary **curve** ho sakti hai.",
+        "checklist": [
+          {
+            "p": "(1) Ridge or Lasso: a penalty on big weights",
+            "p_hi": "(1) Ridge ya Lasso: bade weights pe penalty"
+          },
+          {
+            "p": "(2) Kernel SVM (rbf)",
+            "p_hi": "(2) Kernel SVM (rbf)"
+          },
+          {
+            "p": "A straight line can't separate a ring, a curve can",
+            "p_hi": "Seedhi line ring ko alag nahi kar sakti, curve kar sakta hai"
+          }
+        ]
       },
       "recap": [
         "**Ridge** (+λΣw²) shrinks weights; **Lasso** (+λΣ|w|) can zero them out (feature selection).",
@@ -540,6 +1068,41 @@
         "**Ridge** (+λΣw²) weights chhote karta hai; **Lasso** (+λΣ|w|) unhe zero kar sakta hai (feature selection).",
         "**Kernel SVMs** (`kernel='rbf'`) curved boundaries banate hain.",
         "**Ensembles**: random forests kai random trees ka vote; boosting step by step galtiyan theek karta hai."
+      ],
+      "bonus": [
+        {
+          "type": "code",
+          "intro": "⭕ Ring data: class 0 near the centre, class 1 around it. Fit `linear = SVC(kernel='linear')` and `curvy = SVC(kernel='rbf')` on all of X, y and store their **training** accuracies in `lin_acc` and `rbf_acc` (here we just compare how well each can fit the shape).",
+          "intro_hi": "⭕ Ring data: class 0 centre ke paas, class 1 uske chaaron taraf. Poore X, y pe `linear = SVC(kernel='linear')` aur `curvy = SVC(kernel='rbf')` fit karo aur unki **training** accuracies `lin_acc` aur `rbf_acc` mein rakho (yahan bas dekh rahe hain kaun shape fit kar sakta hai).",
+          "starter": "from sklearn.svm import SVC\n\nX = [[0, 0], [0.5, 0.5], [-0.5, 0.5], [0.5, -0.5], [-0.5, -0.5], [0, 0.6], [3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, 2], [2, -2], [-2, -2]]\ny = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]\n",
+          "solution": "from sklearn.svm import SVC\n\nX = [[0, 0], [0.5, 0.5], [-0.5, 0.5], [0.5, -0.5], [-0.5, -0.5], [0, 0.6], [3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, 2], [2, -2], [-2, -2]]\ny = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]\nlinear = SVC(kernel='linear').fit(X, y)\ncurvy = SVC(kernel='rbf').fit(X, y)\nlin_acc = linear.score(X, y)\nrbf_acc = curvy.score(X, y)\nprint(round(lin_acc, 2), rbf_acc)",
+          "tests": {
+            "asserts": [
+              {
+                "code": "rbf_acc == 1.0",
+                "msg": "The rbf SVM should fit the ring perfectly (rbf_acc = 1.0).",
+                "msg_hi": "rbf SVM ko ring perfectly fit karni chahiye (rbf_acc = 1.0)."
+              },
+              {
+                "code": "lin_acc < 1.0 and abs(lin_acc - linear.score(X, y)) < 1e-9",
+                "msg": "`lin_acc` should be linear.score(X, y), which is below 1.",
+                "msg_hi": "`lin_acc` linear.score(X, y) hona chahiye, jo 1 se kam hai."
+              }
+            ]
+          },
+          "explain": "No straight line separates a ring from its centre, so the linear SVM can't reach 100%; the RBF kernel curves around it.",
+          "explain_hi": "Koi seedhi line ring ko uske centre se alag nahi karti, toh linear SVM 100% tak nahi pahunchta; RBF kernel uske chaaron taraf mudta hai.",
+          "simpler": "Two SVMs, two scores.",
+          "simpler_hi": "Do SVMs, do scores.",
+          "hints": [
+            "linear = SVC(kernel='linear').fit(X, y) and curvy = SVC(kernel='rbf').fit(X, y)",
+            "lin_acc = linear.score(X, y) and rbf_acc = curvy.score(X, y)"
+          ],
+          "hints_hi": [
+            "linear = SVC(kernel='linear').fit(X, y) aur curvy = SVC(kernel='rbf').fit(X, y)",
+            "lin_acc = linear.score(X, y) aur rbf_acc = curvy.score(X, y)"
+          ]
+        }
       ]
     }
   ],
@@ -554,14 +1117,25 @@
         "type": "mcq",
         "intro": "70% of students pass. A teammate proudly reports a model with **72% test accuracy**. What do you say?",
         "intro_hi": "70% students pass hote hain. Ek teammate garv se **72% test accuracy** wala model dikhata hai. Tum kya kahoge?",
-        "options": ["That's barely above the 70% baseline; let's check recall on the students who fail", "Great, we're done", "Let's tune it on the test set", "Accuracy can't be compared"],
+        "options": [
+          "That's barely above the 70% baseline; let's check recall on the students who fail",
+          "Great, we're done",
+          "Let's tune it on the test set",
+          "Accuracy can't be compared"
+        ],
         "answer": 0,
         "explain": "Always predicting 'pass' already gives 70%. The centre cares about finding students who will fail, so look at their recall.",
         "explain_hi": "Hamesha 'pass' predict karna pehle hi 70% deta hai. Centre ko fail hone wale students dhoondhne hain, toh unka recall dekho.",
         "simpler": "Compare with the dumb model.",
         "simpler_hi": "Bewakoof model se compare karo.",
-        "hints": ["What does the baseline score?", "Which students matter most here?"],
-        "hints_hi": ["Baseline ka score kya hai?", "Yahan kaun se students sabse zaroori hain?"]
+        "hints": [
+          "What does the baseline score?",
+          "Which students matter most here?"
+        ],
+        "hints_hi": [
+          "Baseline ka score kya hai?",
+          "Yahan kaun se students sabse zaroori hain?"
+        ]
       },
       {
         "type": "number",
@@ -575,8 +1149,14 @@
         "explain_hi": "10 combinations × 4 folds = 40 trainings.",
         "simpler": "Combinations times folds.",
         "simpler_hi": "Combinations guna folds.",
-        "hints": ["5 × 2 = 10", "10 × 4"],
-        "hints_hi": ["5 × 2 = 10", "10 × 4"]
+        "hints": [
+          "5 × 2 = 10",
+          "10 × 4"
+        ],
+        "hints_hi": [
+          "5 × 2 = 10",
+          "10 × 4"
+        ]
       },
       {
         "type": "code",
@@ -586,21 +1166,47 @@
         "solution": "from sklearn.model_selection import train_test_split, GridSearchCV\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.dummy import DummyClassifier\n\nX = [[h, s] for h in range(1, 11) for s in (4, 5, 6, 7, 8)]\ny = [1 if 2 * h + s >= 14 else 0 for h in range(1, 11) for s in (4, 5, 6, 7, 8)]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier())\ngrid = GridSearchCV(pipe, {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7]}, cv=4)\ngrid.fit(X_train, y_train)\ntest_score = grid.score(X_test, y_test)\nbase = DummyClassifier(strategy='most_frequent').fit(X_train, y_train)\nbase_score = base.score(X_test, y_test)\nprint(test_score, base_score)",
         "tests": {
           "asserts": [
-            { "code": "abs(test_score - grid.score(X_test, y_test)) < 1e-9", "msg": "`test_score` should be grid.score(X_test, y_test).", "msg_hi": "`test_score` grid.score(X_test, y_test) hona chahiye." },
-            { "code": "abs(base_score - DummyClassifier(strategy='most_frequent').fit(X_train, y_train).score(X_test, y_test)) < 1e-9", "msg": "`base_score` should be the baseline's score on the test set.", "msg_hi": "`base_score` test set pe baseline ka score hona chahiye." },
-            { "code": "test_score > base_score", "msg": "Your tuned pipeline should beat the baseline.", "msg_hi": "Tumhari tuned pipeline ko baseline harana chahiye." }
+            {
+              "code": "abs(test_score - grid.score(X_test, y_test)) < 1e-9",
+              "msg": "`test_score` should be grid.score(X_test, y_test).",
+              "msg_hi": "`test_score` grid.score(X_test, y_test) hona chahiye."
+            },
+            {
+              "code": "abs(base_score - DummyClassifier(strategy='most_frequent').fit(X_train, y_train).score(X_test, y_test)) < 1e-9",
+              "msg": "`base_score` should be the baseline's score on the test set.",
+              "msg_hi": "`base_score` test set pe baseline ka score hona chahiye."
+            },
+            {
+              "code": "test_score > base_score",
+              "msg": "Your tuned pipeline should beat the baseline.",
+              "msg_hi": "Tumhari tuned pipeline ko baseline harana chahiye."
+            }
           ],
           "mustContain": [
-            { "text": "StandardScaler()", "msg": "Put StandardScaler in the pipeline.", "msg_hi": "Pipeline mein StandardScaler daalo." },
-            { "text": "fit(X_train, y_train)", "msg": "Search on the training data only.", "msg_hi": "Sirf training data pe search karo." }
+            {
+              "text": "StandardScaler()",
+              "msg": "Put StandardScaler in the pipeline.",
+              "msg_hi": "Pipeline mein StandardScaler daalo."
+            },
+            {
+              "text": "fit(X_train, y_train)",
+              "msg": "Search on the training data only.",
+              "msg_hi": "Sirf training data pe search karo."
+            }
           ]
         },
         "explain": "Split → pipeline (scaler + kNN) → grid search with CV on training data → one test score, compared with a baseline. That's a complete, leak-free ML project. 🎉",
         "explain_hi": "Split → pipeline (scaler + kNN) → training data pe CV ke saath grid search → ek test score, baseline se compare. Yeh ek poora, leak-free ML project hai. 🎉",
         "simpler": "Every step from this unit, in order.",
         "simpler_hi": "Is unit ka har step, order mein.",
-        "hints": ["pipe = make_pipeline(StandardScaler(), KNeighborsClassifier()) and grid = GridSearchCV(pipe, {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7]}, cv=4)", "grid.fit(X_train, y_train); test_score = grid.score(X_test, y_test); base = DummyClassifier(strategy='most_frequent').fit(X_train, y_train); base_score = base.score(X_test, y_test)"],
-        "hints_hi": ["pipe = make_pipeline(StandardScaler(), KNeighborsClassifier()) aur grid = GridSearchCV(pipe, {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7]}, cv=4)", "grid.fit(X_train, y_train); test_score = grid.score(X_test, y_test); base = DummyClassifier(strategy='most_frequent').fit(X_train, y_train); base_score = base.score(X_test, y_test)"]
+        "hints": [
+          "pipe = make_pipeline(StandardScaler(), KNeighborsClassifier()) and grid = GridSearchCV(pipe, {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7]}, cv=4)",
+          "grid.fit(X_train, y_train); test_score = grid.score(X_test, y_test); base = DummyClassifier(strategy='most_frequent').fit(X_train, y_train); base_score = base.score(X_test, y_test)"
+        ],
+        "hints_hi": [
+          "pipe = make_pipeline(StandardScaler(), KNeighborsClassifier()) aur grid = GridSearchCV(pipe, {'kneighborsclassifier__n_neighbors': [1, 3, 5, 7]}, cv=4)",
+          "grid.fit(X_train, y_train); test_score = grid.score(X_test, y_test); base = DummyClassifier(strategy='most_frequent').fit(X_train, y_train); base_score = base.score(X_test, y_test)"
+        ]
       }
     ]
   }

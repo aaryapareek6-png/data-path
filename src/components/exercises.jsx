@@ -1,11 +1,12 @@
 // All exercise types, plus how to check each one.
 import { Fragment, useEffect, useMemo, useState } from 'react'
-import { Code, TableView, highlight } from './ui.jsx'
+import { Code, Rich, TableView, highlight } from './ui.jsx'
 import CodeEditor from './CodeEditor.jsx'
 import { shuffle } from '../lib/fx.js'
 import { explainError, gradePython, needsPackages, preloadPython, preparePackages, runPython } from '../lib/python.js'
 import { explainSqlError, getTable, gradeSql, loadSql, runSql } from '../lib/sqlEngine.js'
-import { t } from '../lib/i18n.js'
+import { t, tx } from '../lib/i18n.js'
+import { numTol, parseNumber, stepOk } from '../lib/steps.js'
 import { useApp } from '../context.jsx'
 
 export const TYPE_LABEL = {
@@ -19,6 +20,8 @@ export const TYPE_LABEL = {
     code: 'Write the code',
     sql: 'Write the query',
     number: 'Calculate it',
+    explain: 'Explain it in your own words',
+    steps: 'Work it out by hand',
   },
   hi: {
     mcq: 'Sahi answer chuno',
@@ -30,6 +33,8 @@ export const TYPE_LABEL = {
     code: 'Code likho',
     sql: 'Query likho',
     number: 'Calculate karo',
+    explain: 'Apne words mein samjhao',
+    steps: 'Haath se solve karo',
   },
 }
 
@@ -53,23 +58,31 @@ export function initialValue(ex) {
   if (ex.type === 'bug') return { line: null, fix: null }
   if (ex.type === 'code' || ex.type === 'sql') return ex.starter || ''
   if (ex.type === 'number') return ''
+  if (ex.type === 'explain') return { text: '', paper: false, revealed: false, ticks: ex.checklist.map(() => false) }
+  if (ex.type === 'steps') return { at: 0, tries: 0, slips: 0, vals: ex.steps.map(() => ''), res: ex.steps.map(() => null) }
   return null
 }
 
-// Reads what you typed as a number: "0,48", "0.48", " .48 ", "48%" (→ 0.48 if ex.percent) all work.
-export function parseNumber(s, ex = {}) {
-  let t = String(s ?? '').trim().replace(/\s+/g, '').replace(',', '.')
-  const pct = t.endsWith('%')
-  if (pct) t = t.slice(0, -1)
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return NaN
-  let v = parseFloat(t)
-  if (pct && !ex.percent) v = v / 100
-  return v
+
+export { stepOk }
+export const stepFilled = (v) => typeof v === 'number' || String(v ?? '').trim() !== ''
+export const stepAnswer = (s) => (s.options ? s.options[s.answer] : String(s.answer))
+
+// Checks the current step. Right → next step. Wrong twice → the answer is shown and you move on.
+export function advanceStep(ex, v) {
+  const ok = stepOk(ex.steps[v.at], v.vals[v.at])
+  if (!ok && v.tries === 0) return { ...v, tries: 1, slips: v.slips + 1 }
+  const res = [...v.res]
+  res[v.at] = ok ? 'ok' : 'shown'
+  return { ...v, res, at: v.at + 1, tries: 0 }
 }
-const numTol = (ex) => (ex.tolerance != null ? ex.tolerance : 0.01)
 
 export function canCheck(ex, v) {
   switch (ex.type) {
+    case 'explain':
+      return v.revealed || v.paper || v.text.trim().length >= 10
+    case 'steps':
+      return v.at < ex.steps.length && stepFilled(v.vals[v.at])
     case 'mcq':
     case 'predict':
       return v != null
@@ -114,6 +127,12 @@ export function check(ex, v, lang) {
       break
     case 'match':
       return { correct: true, perfect: v.wrong === 0 }
+    case 'explain': {
+      const n = v.ticks.filter(Boolean).length
+      return { correct: n > 0, perfect: n === v.ticks.length }
+    }
+    case 'steps':
+      return { correct: true, perfect: v.slips === 0 }
     case 'number': {
       const n = parseNumber(v, ex)
       if (Number.isNaN(n)) {
@@ -128,7 +147,7 @@ export function check(ex, v, lang) {
 }
 
 // The correct answer, shown when you get it wrong or ask for it.
-export function answerText(ex) {
+export function answerText(ex, lang) {
   switch (ex.type) {
     case 'mcq':
       return { text: ex.options[ex.answer], code: false }
@@ -149,6 +168,10 @@ export function answerText(ex) {
       return { text: ex.solution, code: true }
     case 'number':
       return { text: `${ex.answer}${ex.unit ? ' ' + ex.unit : ''}${ex.working ? '\n' + ex.working : ''}`, code: false, pre: true }
+    case 'explain':
+      return { text: tx(ex, 'model', lang), code: false }
+    case 'steps':
+      return { text: ex.steps.map((s, i) => `${i + 1}) ${stepAnswer(s)}`).join('\n'), code: false, pre: true }
     default:
       return null
   }
@@ -650,8 +673,164 @@ function NumberEx({ ex, value, onChange, locked }) {
   )
 }
 
+/* ---------- Exam-style: explain in words ---------- */
+
+// The points you'd get marks for. You tick them yourself: the app can't read your text.
+export function Checklist({ ex, ticks, onToggle, locked }) {
+  const { lang } = useApp()
+  return (
+    <div className="space-y-2">
+      {ex.checklist.map((c, i) => (
+        <button
+          key={i}
+          role="checkbox"
+          aria-checked={!!ticks[i]}
+          disabled={locked}
+          onClick={() => onToggle(i)}
+          className={`flex w-full items-start gap-3 rounded-2xl border-2 px-3 py-2.5 text-left text-sm font-bold ${ticks[i] ? 'border-lime-400 bg-lime-50 text-lime-800' : 'border-slate-300 bg-white text-slate-600'}`}
+        >
+          <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 text-xs ${ticks[i] ? 'border-lime-500 bg-lime-500 text-white' : 'border-slate-300 bg-white'}`}>{ticks[i] ? '✓' : ''}</span>
+          <span>
+            <Rich text={tx(c, 'p', lang)} />
+          </span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function AnswerArea({ value, onChange, disabled }) {
+  const { lang } = useApp()
+  const hi = lang === 'hi'
+  return (
+    <div className="kb-block space-y-2">
+      <textarea
+        rows={5}
+        value={value.text}
+        disabled={disabled}
+        onChange={(e) => onChange({ ...value, text: e.target.value })}
+        aria-label={hi ? 'Tumhara jawab' : 'Your answer'}
+        placeholder={hi ? '1–3 simple sentences likho, jaise exam mein.' : 'Write 1–3 simple sentences, like in the exam.'}
+        className="w-full rounded-2xl border-2 border-slate-300 bg-white px-4 py-3 text-base text-slate-800 outline-none placeholder:text-slate-400 focus:border-sky-400 disabled:bg-slate-50"
+      />
+      {!disabled && (
+        <label className="flex items-center gap-2 text-sm font-bold text-slate-500">
+          <input type="checkbox" checked={value.paper} onChange={(e) => onChange({ ...value, paper: e.target.checked })} className="h-4 w-4" />
+          ✍️ {hi ? 'Maine paper pe likha (exam jaisa)' : 'I wrote it on paper (like in the exam)'}
+        </label>
+      )}
+    </div>
+  )
+}
+
+function ExplainEx({ ex, value, onChange, locked }) {
+  const { lang } = useApp()
+  const hi = lang === 'hi'
+  return (
+    <div className="space-y-4">
+      <AnswerArea value={value} onChange={onChange} disabled={locked || value.revealed} />
+      {value.revealed && (
+        <div className="space-y-3 animate-pop">
+          <div className="rounded-2xl border-2 border-violet-200 bg-violet-50 p-4">
+            <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-violet-600">{hi ? 'Model answer' : 'Model answer'}</div>
+            <p className="text-slate-700">
+              <Rich text={tx(ex, 'model', lang)} />
+            </p>
+          </div>
+          <p className="text-sm font-extrabold text-slate-700">{hi ? 'Tumhare jawab mein kya tha? Sach sach tick karo:' : 'Which points were in your answer? Tick them honestly:'}</p>
+          <Checklist ex={ex} ticks={value.ticks} locked={locked} onToggle={(i) => onChange({ ...value, ticks: value.ticks.map((x, j) => (j === i ? !x : x)) })} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- Exam-style: calculate by hand, step by step ---------- */
+
+export function StepInput({ step, value, onChange, locked, tone }) {
+  const { lang } = useApp()
+  // random order, so the right option isn't always in the same place
+  const order = useMemo(() => shuffle([...(step.options || []).keys()]), [step])
+  if (step.options)
+    return (
+      <div className="flex flex-wrap gap-2">
+        {order.map((i) => [step.options[i], i]).map(([o, i]) => (
+          <button
+            key={i}
+            disabled={locked}
+            onClick={() => onChange(i)}
+            className={`rounded-xl border-2 border-b-4 px-3 py-2 text-left text-sm font-bold ${value === i ? (tone ? STATE_CLS[tone] : STATE_CLS.selected) : STATE_CLS.idle}`}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+    )
+  return (
+    <input
+      type="text"
+      inputMode="text"
+      autoComplete="off"
+      value={value}
+      disabled={locked}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={lang === 'hi' ? 'Number' : 'Number'}
+      aria-label={tx(step, 'ask', lang)}
+      className={`w-36 rounded-xl border-2 border-b-4 px-3 py-2 text-center font-mono text-lg font-black outline-none focus:border-sky-400 ${tone ? STATE_CLS[tone] : 'border-slate-300 bg-white text-slate-800'}`}
+    />
+  )
+}
+
+function StepsEx({ ex, value, onChange, locked }) {
+  const { lang } = useApp()
+  const hi = lang === 'hi'
+  return (
+    <div className="space-y-3">
+      {ex.formula && <div className="rounded-2xl bg-violet-50 px-4 py-3 text-center font-mono text-base font-bold text-violet-800">{ex.formula}</div>}
+      {ex.steps.map((s, i) => {
+        if (i > value.at) return null
+        const res = value.res[i]
+        const now = i === value.at && !locked
+        return (
+          <div key={i} className={`kb-block rounded-2xl border-2 bg-white p-4 ${now ? 'border-sky-300 animate-pop' : 'border-slate-200'}`}>
+            <div className="mb-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              {hi ? 'Step' : 'Step'} {i + 1} / {ex.steps.length}
+            </div>
+            <p className="mb-3 font-bold text-slate-700">
+              <Rich text={tx(s, 'ask', lang)} />
+            </p>
+            <StepInput
+              step={s}
+              value={value.vals[i]}
+              locked={!now}
+              tone={res === 'ok' ? 'correct' : res === 'shown' || (now && value.tries > 0) ? 'wrong' : null}
+              onChange={(x) => onChange({ ...value, vals: value.vals.map((y, j) => (j === i ? x : y)) })}
+            />
+            {now && value.tries > 0 && (
+              <p className="mt-2 text-sm font-bold text-rose-600">
+                {hi ? 'Thoda galat. ' : 'Not quite. '}
+                <Rich text={tx(s, 'hint', lang) || (hi ? 'Ek baar aur try karo.' : 'Try once more.')} />
+              </p>
+            )}
+            {res && (
+              <p className={`mt-2 text-sm font-bold ${res === 'ok' ? 'text-lime-700' : 'text-rose-600'}`}>
+                {res === 'ok' ? '✓ ' : `${hi ? 'Jawab' : 'Answer'}: ${stepAnswer(s)}. `}
+                <Rich text={tx(s, 'why', lang) || ''} />
+              </p>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export function ExerciseView(props) {
   switch (props.ex.type) {
+    case 'explain':
+      return <ExplainEx {...props} />
+    case 'steps':
+      return <StepsEx {...props} />
     case 'number':
       return <NumberEx {...props} />
     case 'mcq':

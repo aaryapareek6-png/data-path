@@ -211,9 +211,38 @@ function checkExercise(where, ex, lang) {
       }
       break
     }
+    case 'explain':
+      if (!ex.model || !ex.model_hi) err(where, 'explain needs model + model_hi')
+      if (!(ex.checklist?.length >= 2)) err(where, 'explain needs at least 2 checklist points')
+      else if (ex.checklist.some((c) => !c.p || !c.p_hi)) err(where, 'checklist point missing text or Hinglish')
+      break
+    case 'steps':
+      if (!(ex.steps?.length >= 2)) err(where, 'steps needs at least 2 steps')
+      ;(ex.steps || []).forEach((s, i) => {
+        const w = `${where} step ${i + 1}`
+        if (!s.ask || !s.ask_hi) err(w, 'missing ask / ask_hi')
+        if (s.options) {
+          if (!(s.answer >= 0 && s.answer < s.options.length)) err(w, 'answer index out of range')
+          if (new Set(s.options).size !== s.options.length) err(w, 'duplicate options')
+          if (s.calc) checkCalc(w, s, (r) => r.stdout.trim() === String(s.options[s.answer]))
+        } else checkCalc(w, s, (r) => Math.abs(parseFloat(r.stdout) - s.answer) <= (s.tolerance ?? 0.01))
+      })
+      break
     default:
       err(where, 'unknown type ' + ex.type)
   }
+}
+
+// The `calc` Python of a step must give the step's answer.
+function checkCalc(where, s, ok) {
+  if (!s.calc) return err(where, 'step needs a `calc`')
+  pyJobs.push({
+    code: s.calc,
+    onResult: (r) => {
+      if (r.error) err(where, `calc raises ${r.error.type}: ${r.error.message}`)
+      else if (!ok(r)) err(where, `calc prints ${JSON.stringify(r.stdout)} but answer is ${JSON.stringify(s.options ? s.options[s.answer] : s.answer)}`)
+    },
+  })
 }
 
 // Runs a full program built from a tap exercise (fill / arrange / bug).
@@ -285,6 +314,10 @@ for (const file of fs.readdirSync(unitDir).filter((f) => f.endsWith('.json'))) {
       exCount++
       checkExercise(`${W} apply(${l.apply.type})`, l.apply, l.apply.lang || lang)
     } else warn(W, 'no apply task')
+    ;(l.bonus || []).forEach((ex, i) => {
+      exCount++
+      checkExercise(`${W} bonus #${i}(${ex.type})`, ex, ex.lang || lang)
+    })
   }
   if (unit.boss)
     unit.boss.tasks.forEach((ex, i) => {
@@ -292,6 +325,20 @@ for (const file of fs.readdirSync(unitDir).filter((f) => f.endsWith('.json'))) {
       checkExercise(`${unit.id}/boss #${i}(${ex.type})`, ex, ex.lang || lang)
     })
   else warn(unit.id, 'no boss')
+}
+
+// ---------- practice exams ----------
+const examDir = path.join(root, 'src/content/exams')
+for (const file of fs.existsSync(examDir) ? fs.readdirSync(examDir) : []) {
+  if (only && !file.includes(only)) continue
+  const exam = JSON.parse(fs.readFileSync(path.join(examDir, file), 'utf8'))
+  const total = exam.questions.reduce((s, q) => s + q.points, 0)
+  if (total !== exam.total) err(file, `points add up to ${total}, not ${exam.total}`)
+  exam.questions.forEach((q, i) => {
+    exCount++
+    if (!exam.topics[q.topic]) err(`${file} Q${i + 1}`, 'unknown topic ' + q.topic)
+    checkExercise(`${file} Q${i + 1}(${q.type})`, q, 'python')
+  })
 }
 
 // ---------- run all Python jobs in one go ----------

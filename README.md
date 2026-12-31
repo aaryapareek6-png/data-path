@@ -30,8 +30,8 @@ I'm studying Applied Data Science & AI. I wanted one place to practise the whole
 | | |
 |---|---|
 | **Tracks** | Python → SQL → Pandas → Machine Learning |
-| **Content** | 66 lessons, 13 boss challenges, 490 exercises |
-| **Exercise types** | 9: multiple choice, predict the output, fill the gap, arrange the lines, find the bug, matching, write code, write SQL, number answer |
+| **Content** | 72 lessons, 13 boss challenges, 598 exercises, 1 practice exam (ML) |
+| **Exercise types** | 11: multiple choice, predict the output, fill the gap, arrange the lines, find the bug, matching, write code, write SQL, number answer, calculate by hand (step by step), explain in your own words |
 | **Runs** | 100% in the browser: real Python (Pyodide/WebAssembly) and real SQLite (sql.js) |
 | **Data** | Progress stays in `localStorage`, with JSON backup and restore |
 | **Languages** | English and Hinglish |
@@ -59,7 +59,7 @@ Wrong values are still rejected, but with a **specific hint** (for example `Clos
 ### 3. Content as data, checked automatically
 Every unit is a JSON file in [`src/content/units`](src/content/units). [`scripts/verify.mjs`](scripts/verify.mjs) checks the whole course in one command. It:
 - checks the structure of every lesson and exercise (2–4 learn cards, 5–8 exercises, max 3 sentences per card, hints, translations)
-- **runs every reference solution in real Python and SQLite** (486 Python runs) and checks that it passes its own hidden tests
+- **runs every reference solution in real Python and SQLite** (604 Python runs) and checks that it passes its own hidden tests
 - checks that the **starter code does *not* already pass**, and that every "predict the output" answer is what Python really prints
 
 So a typo in a lesson is caught before anyone sees it.
@@ -70,7 +70,12 @@ So a typo in a lesson is caught before anyone sees it.
 - **Never tested on anything not taught yet:** lessons go Hook → Learn → Try it (easy → hard) → Apply → Recap.
 - **Everyday examples** (cafés, shops, phones, students), plus interactive charts for ML concepts such as regression lines, kNN and confusion matrices.
 
-### 5. Works well on a phone
+### 5. A practice exam for the ML track
+- 17 questions, 46 points: explain, calculate by hand and choose, without code.
+- Numbers and choices are checked automatically. Written answers are **self-marked** against a model answer and a checklist, so no AI service or server is needed.
+- At the end: a grade, points per topic and which lessons to repeat. Unfinished exams are saved on the device.
+
+### 6. Works well on a phone
 - A custom keyboard-inset hook keeps the code editor and the Check button visible above the on-screen keyboard.
 - Respects `prefers-reduced-motion`.
 - Hosting-agnostic: it is a static site, so it deploys to Netlify or GitHub Pages, at the root or in a sub-folder.
@@ -117,6 +122,7 @@ src/
   content/
     course.json   tracks and units
     units/*.json  one file per unit (lessons + boss challenge)
+    exams/*.json  practice exams
     db/shop.sql   practice database for the SQL track
 scripts/verify.mjs  content checker (runs every solution)
 ```

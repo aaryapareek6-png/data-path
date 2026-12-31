@@ -24,6 +24,7 @@ for (const raw of Object.values(unitModules)) {
             learn: l.learn.map((c) => withLang(c, lang)),
             practice: l.practice.map((e) => withLang(e, lang)),
             apply: withLang(l.apply, lang),
+            bonus: (l.bonus || []).map((e) => withLang(e, lang)), // optional code tasks after the lesson
           }
         : { ...l, unitId: raw.id },
     ),
@@ -47,12 +48,19 @@ for (const u of Object.values(units)) {
       exercisesByKey[`${l.id}#${i}`] = { ...ex, lessonId: l.id, lessonTitle: l.title }
     })
     if (l.apply) exercisesByKey[`${l.id}#apply`] = { ...l.apply, lessonId: l.id, lessonTitle: l.title }
+    l.bonus.forEach((ex, i) => {
+      exercisesByKey[`${l.id}#code${i}`] = { ...ex, lessonId: l.id, lessonTitle: l.title }
+    })
   }
   if (u.boss)
     u.boss.tasks.forEach((ex, i) => {
       exercisesByKey[`boss:${u.id}#${i}`] = { ...ex, lessonId: `boss:${u.id}`, lessonTitle: u.boss.title }
     })
 }
+
+// Practice exams, one JSON file each.
+const examModules = import.meta.glob('../content/exams/*.json', { eager: true, import: 'default' })
+export const exams = Object.values(examModules)
 
 export const trackLessons = (track) => track.units.flatMap((u) => u.lessons.filter(isPlayable))
 
@@ -88,7 +96,7 @@ export function trackDone(trackId, completed) {
 export function itemFromKey(key) {
   const ex = exercisesByKey[key]
   if (!ex) return null
-  return { key, ex, stage: key.endsWith('#apply') ? 'apply' : key.startsWith('boss:') ? 'boss' : 'practice' }
+  return { key, ex, stage: /#(apply|code\d+)$/.test(key) ? 'apply' : key.startsWith('boss:') ? 'boss' : 'practice' }
 }
 
 // Exercises for a "test out" quiz: tap-style questions from every lesson of the unit.
@@ -96,6 +104,6 @@ export function testOutKeys(unit) {
   return unit.lessons
     .filter(isPlayable)
     .flatMap((l) => l.practice.map((ex, i) => ({ key: `${l.id}#${i}`, type: ex.type })))
-    .filter((x) => x.type !== 'code' && x.type !== 'sql')
+    .filter((x) => x.type !== 'code' && x.type !== 'sql' && x.type !== 'explain')
     .map((x) => x.key)
 }

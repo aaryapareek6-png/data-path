@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { DEFAULTS, MISTAKE_GAPS, isMistake, loadProgress, migrate, saveProgress, todayKey, xpFor } from './lib/progress.js'
 import { levelInfo } from './lib/levels.js'
-import { lessonsById, tracks, units } from './lib/content.js'
+import { exams, lessonsById, tracks, units } from './lib/content.js'
 import { BADGES } from './lib/badges.js'
 import { celebrate, playSound } from './lib/fx.js'
 import { AppCtx } from './context.jsx'
@@ -9,6 +9,7 @@ import { useKeyboardInset } from './lib/keyboard.js'
 import { Bar, Btn } from './components/ui.jsx'
 import Lesson from './components/Lesson.jsx'
 import Session from './components/Session.jsx'
+import Exam from './components/Exam.jsx'
 import { HomeTab, PracticeTab, SettingsTab, StatsTab } from './components/tabs.jsx'
 
 const TABS = [
@@ -23,6 +24,7 @@ export default function App() {
   const [tab, setTab] = useState('home')
   const [lessonId, setLessonId] = useState(null)
   const [session, setSession] = useState(null)
+  const [examId, setExamId] = useState(null)
   const [popup, setPopup] = useState(null) // { kind: 'level' | 'badge', ... }
 
   // Keep the editor and buttons above the phone keyboard.
@@ -107,6 +109,14 @@ export default function App() {
     bossDone(unitId) {
       update((s) => bumpIn({ ...s, completed: { ...s.completed, ['boss:' + unitId]: { at: Date.now() } } }, 'bossesBeaten'))
     },
+    examDone(id, result) {
+      api.award(Math.round(result.points))
+      update((s) => {
+        const old = s.exams[id]
+        const best = old && old.best.points >= result.points ? old.best : result
+        return { ...s, exams: { ...s.exams, [id]: { best, last: result, times: (old?.times || 0) + 1, at: Date.now() } } }
+      })
+    },
     // Passing a test-out marks every lesson up to and including that unit as done.
     testOut(trackId, unitId) {
       const tr = tracks.find((x) => x.id === trackId)
@@ -123,6 +133,7 @@ export default function App() {
     },
     reset() {
       prevLevel.current = 0
+      exams.forEach((e) => localStorage.removeItem(`datapath-exam-${e.id}`))
       setProgress(migrate({ ...DEFAULTS }))
     },
     // Load progress from a backup file (no level-up party for restored XP).
@@ -154,6 +165,8 @@ export default function App() {
   let screen
   if (lessonId && lessonsById[lessonId]) {
     screen = <Lesson key={lessonId} lesson={lessonsById[lessonId]} onExit={() => setLessonId(null)} />
+  } else if (examId && exams.some((e) => e.id === examId)) {
+    screen = <Exam key={examId} exam={exams.find((e) => e.id === examId)} onExit={() => setExamId(null)} />
   } else if (session) {
     screen = <Session session={session} onExit={() => setSession(null)} />
   } else {
@@ -182,8 +195,8 @@ export default function App() {
         </header>
 
         <main className="mx-auto max-w-xl px-4 py-6">
-          {tab === 'home' && <HomeTab progress={progress} onStartLesson={setLessonId} onStartSession={setSession} />}
-          {tab === 'practice' && <PracticeTab progress={progress} onStart={setSession} />}
+          {tab === 'home' && <HomeTab progress={progress} onStartLesson={setLessonId} onStartSession={setSession} onStartExam={setExamId} />}
+          {tab === 'practice' && <PracticeTab progress={progress} onStart={setSession} onStartExam={setExamId} />}
           {tab === 'stats' && <StatsTab progress={progress} />}
           {tab === 'settings' && <SettingsTab progress={progress} />}
         </main>

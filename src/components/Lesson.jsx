@@ -7,6 +7,7 @@ import { celebrate, playSound } from '../lib/fx.js'
 import { t, tx } from '../lib/i18n.js'
 import { needsPackages, preloadPython, preparePackages, runPython } from '../lib/python.js'
 import Chart from './Chart.jsx'
+import { Charts } from './Exam.jsx'
 
 // "📖 Ch 1.8 · p. 11" – where this lesson lives in the coursebook.
 export function BookTag({ book }) {
@@ -122,6 +123,9 @@ export default function Lesson({ lesson, onExit }) {
     if (all.includes('sql') || lesson.learn.some((c) => c.showTable)) loadSql().catch(() => {})
   }, [items])
 
+  const bonusItems = useMemo(() => lesson.bonus.map((ex, i) => ({ key: `${lesson.id}#code${i}`, ex, stage: 'practice' })), [lesson])
+  const [bonusDone, setBonusDone] = useState(false)
+
   const cards = lesson.learn.length
   const total = 1 + cards + flow[1] + 1
   const done = stage === 'hook' ? 0 : stage === 'learn' ? 1 + card : stage === 'practice' ? 1 + cards + flow[0] : total
@@ -147,7 +151,7 @@ export default function Lesson({ lesson, onExit }) {
   }
 
   const close = () => {
-    if (stage === 'recap' || window.confirm(t(lang, 'leaveLesson'))) onExit()
+    if (stage === 'recap' || stage === 'bonus' || window.confirm(t(lang, 'leaveLesson'))) onExit()
   }
 
   const c = lesson.learn[card]
@@ -194,6 +198,7 @@ export default function Lesson({ lesson, onExit }) {
             {c.visual?.type === 'box' && <BoxVisual name={c.visual.name} value={c.visual.value} />}
             {c.visual?.type === 'list' && <ListVisual items={c.visual.items} />}
             {c.chart && <Chart chart={c.chart} />}
+            {c.charts && <Charts list={c.charts} />}
             {c.showTable && <DbTable name={c.showTable} />}
             {c.table && <TableView table={c.table} small />}
             {c.code && <Code code={c.code} output={c.liveTable ? undefined : c.output} lang={c.lang} />}
@@ -220,6 +225,20 @@ export default function Lesson({ lesson, onExit }) {
       )}
 
       {stage === 'practice' && <ExerciseFlow items={items} onResult={onResult} onFinish={finish} onProgress={(d, tot) => setFlow([d, tot])} />}
+
+      {stage === 'bonus' && (
+        <ExerciseFlow
+          items={bonusItems}
+          onResult={(item, r, hints) => {
+            const gain = api.answer(item, r, hints, 'lesson')
+            setXp((x) => x + gain)
+          }}
+          onFinish={() => {
+            setBonusDone(true)
+            setStage('recap')
+          }}
+        />
+      )}
 
       {stage === 'recap' && (
         <div className="mx-auto max-w-xl px-4 pb-10 pt-4 text-center animate-pop">
@@ -257,6 +276,18 @@ export default function Lesson({ lesson, onExit }) {
               ))}
             </ul>
           </div>
+          {bonusItems.length > 0 && !bonusDone && (
+            <button
+              onClick={() => {
+                preloadPython().catch(() => {})
+                setStage('bonus')
+              }}
+              className="mt-4 w-full rounded-3xl border-2 border-b-4 border-sky-300 bg-sky-50 px-4 py-3 text-left text-sm font-bold text-sky-800"
+            >
+              💻 {lang === 'hi' ? 'Extra (optional): yahi cheez code mein karo' : 'Extra (optional): now do it in code'}
+              <span className="block text-xs font-bold text-sky-600">{lang === 'hi' ? 'Exam mein code nahi aata, par project ke liye kaam aayega.' : "Code isn't in the exam, but it helps for your project."}</span>
+            </button>
+          )}
           <Btn className="mt-8 w-full max-w-xs" onClick={onExit}>
             {t(lang, 'continue')}
           </Btn>
